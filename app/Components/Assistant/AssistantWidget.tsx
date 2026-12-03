@@ -135,30 +135,37 @@ function offlineAnswer(body: MessageRequest): AssistantMessageResponse | null {
   };
 }
 
-function describeError(err: unknown): string {
-  if (err instanceof ApiError) {
-    if (err.status === 401) {
-      return "This chat session ended. Send your message again to start a fresh chat.";
-    }
-    if (err.status === 429) {
-      return "You're sending messages a bit too quickly - please wait a moment and try again.";
-    }
-    if (err.status === 503) {
-      return "The assistant is temporarily unavailable. Please try again later.";
-    }
-    // Surface the accurate reason (e.g. backend `detail` or a connectivity
-    // failure) instead of a misleading blanket message; fall through only
-    // when there's nothing concrete to show.
-    if (err.message) {
-      return err.message;
-    }
-  }
-  return "Something went wrong reaching the assistant. Please check your connection and try again.";
+function offlineFallbackResponse(body: MessageRequest): AssistantMessageResponse {
+  const value = body.text?.trim().toLowerCase() ?? "";
+  const isGreeting = /^(hi|hello|hey|good (morning|afternoon|evening)|greetings)[.! ]*$/.test(value);
+  const text = isGreeting
+    ? "Hi! I'm the Zoiko Local Assistant. I can help you find a local number, understand calling and AI Receptionist, compare plans and pricing, start a port, or check getting-started guidance. What would you like to do?"
+    : "The approved source service is unavailable right now. I can help with local numbers, calling, AI Receptionist, video, plans and pricing, porting, activation, privacy, and emergency calling. Try a suggested topic or contact support.";
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: body.client_message_id ?? null,
+    response_type: "answer",
+    intent_id: body.intent_id ?? null,
+    text,
+    claims: [],
+    sources: [],
+    actions: [],
+    suggestions: [],
+    flow_step: null,
+    verifiability_status: "none",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
 }
 
 function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
   const isUrgent = response.response_type === "safety_urgent";
   const isBlocked = response.response_type === "sensitive_blocked";
+  const answerText =
+    response.text?.trim() ||
+    response.claims.map((claim) => claim.text).filter(Boolean).join(" ").trim() ||
+    "I can't verify that from approved Zoiko Local sources yet. Please try a suggested topic or contact support.";
 
   const bubbleClass = isUrgent
     ? "w-full rounded-2xl rounded-bl-md border-2 border-[#C2421F] bg-[#FDF1EE] px-4 py-3 dark:border-red-800 dark:bg-red-950"
@@ -185,7 +192,7 @@ function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
               : "text-slate-800 dark:text-slate-100"
           }`}
         >
-          {response.text}
+          {answerText}
         </p>
         {response.sources.length > 0 && (
           <div className="mt-3 border-t border-[#E5DDD3] pt-2 dark:border-slate-700">
@@ -331,12 +338,10 @@ export default function AssistantWidget() {
         // Never leave the user with only "try again" for a question we can
         // answer accurately offline: degrade to the approved product content.
         const offline = offlineAnswer(body);
-        if (offline !== null) {
-          setTurns((prev) => [...prev, { role: "assistant", response: offline }]);
-          setError(null);
-        } else {
-          setError(describeError(err));
-        }
+        const response = offline ?? offlineFallbackResponse(body);
+        setSession(null);
+        setTurns((prev) => [...prev, { role: "assistant", response }]);
+        setError(null);
       } finally {
         setSending(false);
       }
