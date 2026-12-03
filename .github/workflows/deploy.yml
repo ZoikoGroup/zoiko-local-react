@@ -56,6 +56,10 @@ jobs:
             cd /var/www/zoiko-local/app
             git pull origin main
             npm install
-            npm run build
+            # NEXT_PUBLIC_* values are compiled into the browser bundle at
+            # build time. Set it explicitly so the deployed site never falls
+            # back to a localhost API origin (which makes the assistant and
+            # account calls fail in visitors' browsers).
+            NEXT_PUBLIC_API_URL=https://api.zoikolocal.com npm run build
             pm2 restart zoiko-local
             pm2 save

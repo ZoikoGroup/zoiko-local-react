@@ -1,6 +1,16 @@
 import { ApiError } from "./api";
 
-const API_ROOT = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/api/v1/assistant`;
+// Base URL of the Zoiko Local backend API origin (no trailing slash).
+// NEXT_PUBLIC_API_URL is baked in at build time by the deploy workflow. The
+// fallback is environment-aware so a production build never ships a
+// localhost URL if the build env is missing/blank: production uses the real
+// API origin, local `make dev` uses the backend on :8010. Strip any trailing
+// slashes so `<origin>/api/v1/assistant` can't become
+// `<origin>//api/v1/assistant`.
+const DEFAULT_API_ORIGIN =
+  process.env.NODE_ENV === "production" ? "https://api.zoikolocal.com" : "http://localhost:8010";
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_ORIGIN).replace(/\/+$/, "");
+const API_ROOT = `${API_ORIGIN}/api/v1/assistant`;
 
 export type QuickStartAction = {
   intent_id: string;
@@ -106,7 +116,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(detail || `Assistant service error (${res.status})`, res.status);
   }
-  return (await res.json()) as T;
+  // A 2xx with an empty or non-JSON body must surface as a clear ApiError
+  // instead of a raw SyntaxError - the widget's generic "something went
+  // wrong" fallback hides the real cause otherwise.
+  try {
+    return (await res.json()) as T;
+  } catch {
+    throw new ApiError("Assistant service returned an unreadable response", res.status);
+  }
 }
 
 export function fetchBootstrap(): Promise<Bootstrap> {

@@ -92,6 +92,49 @@ function newClientMessageId(): string {
   return `msg-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
+// Approved product content (mirrors the backend's RECEPTIONIST_OVERVIEW
+// sourced answer in app.assistant.content) used only when the assistant
+// service can't be reached - no fabrication, no live-data claims.
+const OFFLINE_RECEPTIONIST_TEXT =
+  "The AI Receptionist is a per-number feature that answers calls to your Zoiko Local number, greets callers, asks what they need, takes messages, and can escalate urgent calls to a team member you nominate. The receptionist is enabled and configured from your account dashboard after you sign up. This assistant can explain how it works and show a fictional example, but it cannot set up, test, or change your receptionist.";
+
+function offlineAnswer(body: MessageRequest): AssistantMessageResponse | null {
+  const wantsReceptionist =
+    body.intent_id === "RECEPTIONIST_OVERVIEW" ||
+    (body.text !== undefined && /receptionist/i.test(body.text));
+  if (!wantsReceptionist) return null;
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: null,
+    response_type: "answer",
+    intent_id: "RECEPTIONIST_OVERVIEW",
+    text: `${OFFLINE_RECEPTIONIST_TEXT}\n\n(Shown from approved product content because the assistant service can't be reached right now.)`,
+    claims: [
+      { text: OFFLINE_RECEPTIONIST_TEXT, source_slugs: ["ai-receptionist-product-page"] },
+    ],
+    sources: [
+      {
+        slug: "ai-receptionist-product-page",
+        title: "AI Receptionist - Zoiko Local",
+        publisher: "Zoiko Local",
+        canonical_url: "https://zoikolocal.com/ai-receptionist",
+        authority_class: "a3_product_content",
+        content_version: "offline-fallback",
+        reviewed_at: null,
+      },
+    ],
+    actions: [
+      { destination_key: "AI_RECEPTIONIST", label: "AI Receptionist", url: "/ai-receptionist", style: "primary" },
+    ],
+    suggestions: [{ label: "Show me an example", value: "RECEPTIONIST_EXAMPLE", kind: "intent" }],
+    flow_step: null,
+    verifiability_status: "qualified",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
+}
+
 function describeError(err: unknown): string {
   if (err instanceof ApiError) {
     if (err.status === 401) {
@@ -102,6 +145,12 @@ function describeError(err: unknown): string {
     }
     if (err.status === 503) {
       return "The assistant is temporarily unavailable. Please try again later.";
+    }
+    // Surface the accurate reason (e.g. backend `detail` or a connectivity
+    // failure) instead of a misleading blanket message; fall through only
+    // when there's nothing concrete to show.
+    if (err.message) {
+      return err.message;
     }
   }
   return "Something went wrong reaching the assistant. Please check your connection and try again.";
@@ -277,7 +326,17 @@ export default function AssistantWidget() {
           }
         }
       } catch (err) {
-        setError(describeError(err));
+        // Keep the raw cause visible in the browser console for diagnosis.
+        console.error("[assistant] request failed", err);
+        // Never leave the user with only "try again" for a question we can
+        // answer accurately offline: degrade to the approved product content.
+        const offline = offlineAnswer(body);
+        if (offline !== null) {
+          setTurns((prev) => [...prev, { role: "assistant", response: offline }]);
+          setError(null);
+        } else {
+          setError(describeError(err));
+        }
       } finally {
         setSending(false);
       }
