@@ -54,7 +54,8 @@ jobs:
           script: |
             set -e
             cd /var/www/zoiko-local/app
-            git pull origin main
+            git fetch origin main
+            git reset --hard origin/main
             npm install
             # NEXT_PUBLIC_* values are compiled into the browser bundle at
             # build time. Set it explicitly so the deployed site never falls
