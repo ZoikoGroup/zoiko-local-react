@@ -540,7 +540,7 @@ export default function AssistantWidget() {
             {open ? <FiX size={13} aria-hidden="true" /> : <FiMessageSquare size={12} aria-hidden="true" />}
           </span>
         </span>
-        <span>{open ? "Close chat" : "Chat with Zoiko Local"}</span>
+        <span>{open ? "Close chat" : "Chat with ZoikoLocal"}</span>
       </button>
 
       {open && (
@@ -569,10 +569,9 @@ export default function AssistantWidget() {
                 disabled={sending}
                 aria-label="Start a new chat"
                 title="New chat"
-                className="flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <FiPlus size={14} aria-hidden="true" />
-                New chat
+                <FiPlus size={17} aria-hidden="true" />
               </button>
               <button
                 type="button"
