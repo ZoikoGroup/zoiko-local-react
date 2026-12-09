@@ -12,10 +12,13 @@ import {
 import {
   FiAlertTriangle,
   FiArrowRight,
+  FiCheck,
+  FiCopy,
   FiExternalLink,
   FiLock,
   FiLogOut,
   FiMessageSquare,
+  FiPlus,
   FiSend,
   FiTrash2,
   FiX,
@@ -98,11 +101,58 @@ function newClientMessageId(): string {
 const OFFLINE_RECEPTIONIST_TEXT =
   "The AI Receptionist is a per-number feature that answers calls to your Zoiko Local number, greets callers, asks what they need, takes messages, and can escalate urgent calls to a team member you nominate. The receptionist is enabled and configured from your account dashboard after you sign up. This assistant can explain how it works and show a fictional example, but it cannot set up, test, or change your receptionist.";
 
+function wantsFindLocalNumber(body: MessageRequest): boolean {
+  const value = body.text?.trim().toLowerCase() ?? "";
+  return (
+    body.intent_id === "NUMBER_DISCOVERY" ||
+    /\bhow (to|do i|can i) find\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
+    /\bhow (to|do i|can i) (get|buy|purchase|find)\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
+    /\b(find|get) ((a|the|my)\s+)?local number\b/.test(value)
+  );
+}
+
+function offlineFindLocalNumberAnswer(body: MessageRequest): AssistantMessageResponse {
+  const text = `To find a local number:
+
+1. Open Get a Local Number.
+2. Choose the country you need a local presence in, then business or personal use.
+3. Check available number type (such as local or toll-free where offered), any verification requirements, and indicative rental cost.
+4. Search and pick a number only after checking live availability; final costs are shown during secure checkout.
+5. Complete verification/activation shown for your market, then make your first call.
+
+(Shown from approved product content because the assistant service can't be reached right now; live inventory and final checkout still need checking.)`;
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: body.client_message_id ?? null,
+    response_type: "answer",
+    intent_id: "NUMBER_DISCOVERY",
+    text,
+    claims: [
+      { text: "Zoiko Local offers local phone numbers in the countries it operates in; check current countries, number types, indicative rental costs, verification, and availability.", source_slugs: ["get-local-number-product-page", "global-coverage-page", "verification-help-overview"] },
+    ],
+    sources: [
+      { slug: "get-local-number-product-page", title: "Get a Local Number - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/get-local-number", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
+      { slug: "global-coverage-page", title: "Global Coverage - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/global-coverage", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
+    ],
+    actions: [
+      { destination_key: "GET_LOCAL_NUMBER", label: "Get a Local Number", url: "/get-local-number", style: "primary" },
+      { destination_key: "GLOBAL_COVERAGE", label: "Global Coverage", url: "/global-coverage", style: "secondary" },
+    ],
+    suggestions: [{ label: "Talk to a person", value: "CONTACT_HANDOFF", kind: "intent" }],
+    flow_step: null,
+    verifiability_status: "qualified",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
+}
+
 function offlineAnswer(body: MessageRequest): AssistantMessageResponse | null {
   const wantsReceptionist =
     body.intent_id === "RECEPTIONIST_OVERVIEW" ||
     (body.text !== undefined && /receptionist/i.test(body.text));
-  if (!wantsReceptionist) return null;
+  if (!wantsReceptionist && !wantsFindLocalNumber(body)) return null;
+  if (wantsFindLocalNumber(body)) return offlineFindLocalNumberAnswer(body);
 
   return {
     message_id: `offline-${Date.now()}`,
@@ -159,6 +209,34 @@ function offlineFallbackResponse(body: MessageRequest): AssistantMessageResponse
   };
 }
 
+function CopyAnswerButton({ text }: { text: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+
+  const copyAnswer = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+    window.setTimeout(() => setState("idle"), 2000);
+  };
+
+  const label = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy";
+  return (
+    <button
+      type="button"
+      onClick={() => void copyAnswer()}
+      aria-label="Copy answer"
+      title="Copy answer"
+      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200/60 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+    >
+      {state === "copied" ? <FiCheck size={13} aria-hidden="true" /> : <FiCopy size={13} aria-hidden="true" />}
+      {label}
+    </button>
+  );
+}
+
 function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
   const isUrgent = response.response_type === "safety_urgent";
   const isBlocked = response.response_type === "sensitive_blocked";
@@ -194,6 +272,9 @@ function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
         >
           {answerText}
         </p>
+        <div className="mt-1.5 flex justify-end">
+          <CopyAnswerButton text={answerText} />
+        </div>
         {response.sources.length > 0 && (
           <div className="mt-3 border-t border-[#E5DDD3] pt-2 dark:border-slate-700">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -335,13 +416,21 @@ export default function AssistantWidget() {
       } catch (err) {
         // Keep the raw cause visible in the browser console for diagnosis.
         console.error("[assistant] request failed", err);
-        // Never leave the user with only "try again" for a question we can
-        // answer accurately offline: degrade to the approved product content.
-        const offline = offlineAnswer(body);
-        const response = offline ?? offlineFallbackResponse(body);
-        setSession(null);
-        setTurns((prev) => [...prev, { role: "assistant", response }]);
-        setError(null);
+        if (err instanceof ApiError && err.status === 429) {
+          // Rate-limited does NOT mean source-unavailable, and it must never
+          // trigger an offline answer pretending the real answer was checked.
+          setError(
+            "You're sending messages too quickly. Wait a moment and try again - your question wasn't answered yet.",
+          );
+        } else {
+          // Never leave the user with only "try again" for a question we can
+          // answer accurately offline: degrade to the approved product content.
+          const offline = offlineAnswer(body);
+          const response = offline ?? offlineFallbackResponse(body);
+          setSession(null);
+          setTurns((prev) => [...prev, { role: "assistant", response }]);
+          setError(null);
+        }
       } finally {
         setSending(false);
       }
@@ -391,6 +480,22 @@ export default function AssistantWidget() {
     setTurns([]);
     setError(null);
     setPrivacyOpen(false);
+  };
+
+  const startNewChat = () => {
+    if (sending) return;
+    setPrivacyOpen(false);
+    if (session !== null) {
+      const current = session;
+      void endAssistantSession(current).catch(() => undefined);
+    }
+    setSession(null);
+    setTurns([]);
+    setInput("");
+    setError(null);
+    lastPayloadRef.current = null;
+    // Return focus to the composer for an immediate fresh question.
+    window.setTimeout(() => textareaRef.current?.focus(), 0);
   };
 
   const endChat = () => {
@@ -457,6 +562,17 @@ export default function AssistantWidget() {
               </div>
             </div>
             <div className="relative flex items-center gap-1">
+              <button
+                type="button"
+                onClick={startNewChat}
+                disabled={sending}
+                aria-label="Start a new chat"
+                title="New chat"
+                className="flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <FiPlus size={14} aria-hidden="true" />
+                New chat
+              </button>
               <button
                 type="button"
                 onClick={() => setPrivacyOpen((prev) => !prev)}
