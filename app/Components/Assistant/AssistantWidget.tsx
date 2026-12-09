@@ -532,14 +532,15 @@ export default function AssistantWidget() {
         aria-label={
           open ? "Close Zoiko Local Assistant chat" : "Open Zoiko Local Assistant chat"
         }
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#0D5C54] text-white shadow-lg transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        className="fixed bottom-5 right-5 z-50 flex min-h-[56px] items-center justify-center gap-2.5 rounded-full bg-[#0D5C54] px-3 py-2 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
       >
-        <span className="relative flex h-full w-full items-center justify-center">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
           <Image src="/zoiko-local-icon.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-xl bg-white p-1" />
           <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#0D5C54] shadow">
             {open ? <FiX size={13} aria-hidden="true" /> : <FiMessageSquare size={12} aria-hidden="true" />}
           </span>
         </span>
+        <span>{open ? "Close chat" : "Chat with Zoiko Local"}</span>
       </button>
 
       {open && (
