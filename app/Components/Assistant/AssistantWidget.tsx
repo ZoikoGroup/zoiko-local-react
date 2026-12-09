@@ -12,10 +12,13 @@ import {
 import {
   FiAlertTriangle,
   FiArrowRight,
+  FiCheck,
+  FiCopy,
   FiExternalLink,
   FiLock,
   FiLogOut,
   FiMessageSquare,
+  FiPlus,
   FiSend,
   FiTrash2,
   FiX,
@@ -92,24 +95,155 @@ function newClientMessageId(): string {
   return `msg-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-function describeError(err: unknown): string {
-  if (err instanceof ApiError) {
-    if (err.status === 401) {
-      return "This chat session ended. Send your message again to start a fresh chat.";
+// Approved product content (mirrors the backend's RECEPTIONIST_OVERVIEW
+// sourced answer in app.assistant.content) used only when the assistant
+// service can't be reached - no fabrication, no live-data claims.
+const OFFLINE_RECEPTIONIST_TEXT =
+  "The AI Receptionist is a per-number feature that answers calls to your Zoiko Local number, greets callers, asks what they need, takes messages, and can escalate urgent calls to a team member you nominate. The receptionist is enabled and configured from your account dashboard after you sign up. This assistant can explain how it works and show a fictional example, but it cannot set up, test, or change your receptionist.";
+
+function wantsFindLocalNumber(body: MessageRequest): boolean {
+  const value = body.text?.trim().toLowerCase() ?? "";
+  return (
+    body.intent_id === "NUMBER_DISCOVERY" ||
+    /\bhow (to|do i|can i) find\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
+    /\bhow (to|do i|can i) (get|buy|purchase|find)\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
+    /\b(find|get) ((a|the|my)\s+)?local number\b/.test(value)
+  );
+}
+
+function offlineFindLocalNumberAnswer(body: MessageRequest): AssistantMessageResponse {
+  const text = `To find a local number:
+
+1. Open Get a Local Number.
+2. Choose the country you need a local presence in, then business or personal use.
+3. Check available number type (such as local or toll-free where offered), any verification requirements, and indicative rental cost.
+4. Search and pick a number only after checking live availability; final costs are shown during secure checkout.
+5. Complete verification/activation shown for your market, then make your first call.
+
+(Shown from approved product content because the assistant service can't be reached right now; live inventory and final checkout still need checking.)`;
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: body.client_message_id ?? null,
+    response_type: "answer",
+    intent_id: "NUMBER_DISCOVERY",
+    text,
+    claims: [
+      { text: "Zoiko Local offers local phone numbers in the countries it operates in; check current countries, number types, indicative rental costs, verification, and availability.", source_slugs: ["get-local-number-product-page", "global-coverage-page", "verification-help-overview"] },
+    ],
+    sources: [
+      { slug: "get-local-number-product-page", title: "Get a Local Number - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/get-local-number", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
+      { slug: "global-coverage-page", title: "Global Coverage - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/global-coverage", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
+    ],
+    actions: [
+      { destination_key: "GET_LOCAL_NUMBER", label: "Get a Local Number", url: "/get-local-number", style: "primary" },
+      { destination_key: "GLOBAL_COVERAGE", label: "Global Coverage", url: "/global-coverage", style: "secondary" },
+    ],
+    suggestions: [{ label: "Talk to a person", value: "CONTACT_HANDOFF", kind: "intent" }],
+    flow_step: null,
+    verifiability_status: "qualified",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
+}
+
+function offlineAnswer(body: MessageRequest): AssistantMessageResponse | null {
+  const wantsReceptionist =
+    body.intent_id === "RECEPTIONIST_OVERVIEW" ||
+    (body.text !== undefined && /receptionist/i.test(body.text));
+  if (!wantsReceptionist && !wantsFindLocalNumber(body)) return null;
+  if (wantsFindLocalNumber(body)) return offlineFindLocalNumberAnswer(body);
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: null,
+    response_type: "answer",
+    intent_id: "RECEPTIONIST_OVERVIEW",
+    text: `${OFFLINE_RECEPTIONIST_TEXT}\n\n(Shown from approved product content because the assistant service can't be reached right now.)`,
+    claims: [
+      { text: OFFLINE_RECEPTIONIST_TEXT, source_slugs: ["ai-receptionist-product-page"] },
+    ],
+    sources: [
+      {
+        slug: "ai-receptionist-product-page",
+        title: "AI Receptionist - Zoiko Local",
+        publisher: "Zoiko Local",
+        canonical_url: "https://zoikolocal.com/ai-receptionist",
+        authority_class: "a3_product_content",
+        content_version: "offline-fallback",
+        reviewed_at: null,
+      },
+    ],
+    actions: [
+      { destination_key: "AI_RECEPTIONIST", label: "AI Receptionist", url: "/ai-receptionist", style: "primary" },
+    ],
+    suggestions: [{ label: "Show me an example", value: "RECEPTIONIST_EXAMPLE", kind: "intent" }],
+    flow_step: null,
+    verifiability_status: "qualified",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
+}
+
+function offlineFallbackResponse(body: MessageRequest): AssistantMessageResponse {
+  const value = body.text?.trim().toLowerCase() ?? "";
+  const isGreeting = /^(hi|hello|hey|good (morning|afternoon|evening)|greetings)[.! ]*$/.test(value);
+  const text = isGreeting
+    ? "Hi! I'm the Zoiko Local Assistant. I can help you find a local number, understand calling and AI Receptionist, compare plans and pricing, start a port, or check getting-started guidance. What would you like to do?"
+    : "The approved source service is unavailable right now. I can help with local numbers, calling, AI Receptionist, video, plans and pricing, porting, activation, privacy, and emergency calling. Try a suggested topic or contact support.";
+
+  return {
+    message_id: `offline-${Date.now()}`,
+    client_message_id: body.client_message_id ?? null,
+    response_type: "answer",
+    intent_id: body.intent_id ?? null,
+    text,
+    claims: [],
+    sources: [],
+    actions: [],
+    suggestions: [],
+    flow_step: null,
+    verifiability_status: "none",
+    locale_used: "en-US",
+    content_version: "offline-fallback",
+  };
+}
+
+function CopyAnswerButton({ text }: { text: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+
+  const copyAnswer = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState("copied");
+    } catch {
+      setState("failed");
     }
-    if (err.status === 429) {
-      return "You're sending messages a bit too quickly - please wait a moment and try again.";
-    }
-    if (err.status === 503) {
-      return "The assistant is temporarily unavailable. Please try again later.";
-    }
-  }
-  return "Something went wrong reaching the assistant. Please check your connection and try again.";
+    window.setTimeout(() => setState("idle"), 2000);
+  };
+
+  const label = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy";
+  return (
+    <button
+      type="button"
+      onClick={() => void copyAnswer()}
+      aria-label="Copy answer"
+      title="Copy answer"
+      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200/60 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+    >
+      {state === "copied" ? <FiCheck size={13} aria-hidden="true" /> : <FiCopy size={13} aria-hidden="true" />}
+      {label}
+    </button>
+  );
 }
 
 function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
   const isUrgent = response.response_type === "safety_urgent";
   const isBlocked = response.response_type === "sensitive_blocked";
+  const answerText =
+    response.text?.trim() ||
+    response.claims.map((claim) => claim.text).filter(Boolean).join(" ").trim() ||
+    "I can't verify that from approved Zoiko Local sources yet. Please try a suggested topic or contact support.";
 
   const bubbleClass = isUrgent
     ? "w-full rounded-2xl rounded-bl-md border-2 border-[#C2421F] bg-[#FDF1EE] px-4 py-3 dark:border-red-800 dark:bg-red-950"
@@ -136,8 +270,11 @@ function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
               : "text-slate-800 dark:text-slate-100"
           }`}
         >
-          {response.text}
+          {answerText}
         </p>
+        <div className="mt-1.5 flex justify-end">
+          <CopyAnswerButton text={answerText} />
+        </div>
         {response.sources.length > 0 && (
           <div className="mt-3 border-t border-[#E5DDD3] pt-2 dark:border-slate-700">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -277,7 +414,23 @@ export default function AssistantWidget() {
           }
         }
       } catch (err) {
-        setError(describeError(err));
+        // Keep the raw cause visible in the browser console for diagnosis.
+        console.error("[assistant] request failed", err);
+        if (err instanceof ApiError && err.status === 429) {
+          // Rate-limited does NOT mean source-unavailable, and it must never
+          // trigger an offline answer pretending the real answer was checked.
+          setError(
+            "You're sending messages too quickly. Wait a moment and try again - your question wasn't answered yet.",
+          );
+        } else {
+          // Never leave the user with only "try again" for a question we can
+          // answer accurately offline: degrade to the approved product content.
+          const offline = offlineAnswer(body);
+          const response = offline ?? offlineFallbackResponse(body);
+          setSession(null);
+          setTurns((prev) => [...prev, { role: "assistant", response }]);
+          setError(null);
+        }
       } finally {
         setSending(false);
       }
@@ -329,6 +482,22 @@ export default function AssistantWidget() {
     setPrivacyOpen(false);
   };
 
+  const startNewChat = () => {
+    if (sending) return;
+    setPrivacyOpen(false);
+    if (session !== null) {
+      const current = session;
+      void endAssistantSession(current).catch(() => undefined);
+    }
+    setSession(null);
+    setTurns([]);
+    setInput("");
+    setError(null);
+    lastPayloadRef.current = null;
+    // Return focus to the composer for an immediate fresh question.
+    window.setTimeout(() => textareaRef.current?.focus(), 0);
+  };
+
   const endChat = () => {
     setPrivacyOpen(false);
     if (session !== null) {
@@ -363,14 +532,15 @@ export default function AssistantWidget() {
         aria-label={
           open ? "Close Zoiko Local Assistant chat" : "Open Zoiko Local Assistant chat"
         }
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#0D5C54] text-white shadow-lg transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        className="fixed bottom-5 right-5 z-50 flex min-h-[56px] items-center justify-center gap-2.5 rounded-full bg-[#0D5C54] px-3 py-2 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
       >
-        <span className="relative flex h-full w-full items-center justify-center">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
           <Image src="/zoiko-local-icon.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-xl bg-white p-1" />
           <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#0D5C54] shadow">
             {open ? <FiX size={13} aria-hidden="true" /> : <FiMessageSquare size={12} aria-hidden="true" />}
           </span>
         </span>
+        <span>{open ? "Close chat" : "Chat with ZoikoLocal"}</span>
       </button>
 
       {open && (
@@ -393,6 +563,16 @@ export default function AssistantWidget() {
               </div>
             </div>
             <div className="relative flex items-center gap-1">
+              <button
+                type="button"
+                onClick={startNewChat}
+                disabled={sending}
+                aria-label="Start a new chat"
+                title="New chat"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <FiPlus size={17} aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={() => setPrivacyOpen((prev) => !prev)}

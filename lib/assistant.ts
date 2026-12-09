@@ -1,10 +1,15 @@
 import { ApiError } from "./api";
 
 // Base URL of the Zoiko Local backend API origin (no trailing slash).
-// Falls back to the local backend `make dev` runs on :8010 when
-// NEXT_PUBLIC_API_URL isn't set. Strip any trailing slashes so
-// `<origin>/api/v1/assistant` can't become `<origin>//api/v1/assistant`.
-const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8010").replace(/\/+$/, "");
+// NEXT_PUBLIC_API_URL is baked in at build time by the deploy workflow. The
+// fallback is environment-aware so a production build never ships a
+// localhost URL if the build env is missing/blank: production uses the real
+// API origin, local `make dev` uses the backend on :8010. Strip any trailing
+// slashes so `<origin>/api/v1/assistant` can't become
+// `<origin>//api/v1/assistant`.
+const DEFAULT_API_ORIGIN =
+  process.env.NODE_ENV === "production" ? "https://api.zoikolocal.com" : "http://localhost:8010";
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_ORIGIN).replace(/\/+$/, "");
 const API_ROOT = `${API_ORIGIN}/api/v1/assistant`;
 
 export type QuickStartAction = {
