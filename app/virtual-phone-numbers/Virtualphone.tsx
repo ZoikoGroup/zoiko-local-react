@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { FiCheck, FiMapPin, FiPhone, FiMic, } from "react-icons/fi";
 import Faq from '../Components/Faq';
 
@@ -99,7 +100,7 @@ export default function Virtualphone() {
                             {/* Buttons */}
 
                             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-                                   <a href="/get-local-number"> <button
+                                   <Link href="/get-local-number"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -110,9 +111,8 @@ export default function Virtualphone() {
                         transition-all duration-300"
                                 >
                                     Get a Local Number →
-                                </button>
-</a>
-                                <a href="/about-us"><button
+                                </Link>
+                                <a href="/about-us"
                                     className="h-12 px-8 rounded-xl
                         border border-[#0F6660]
                         dark:border-slate-600
@@ -127,7 +127,7 @@ export default function Virtualphone() {
                         transition-all duration-300"
                                 >
                                     How it works
-                                </button></a>
+                                </a>
                             </div>
 
                             {/* Helper */}
@@ -295,7 +295,7 @@ export default function Virtualphone() {
 
                             {/* Button */}
 
-                               <a href="/get-local-number"> <button
+                               <Link href="/get-local-number"
                                 className="mt-10 h-12 px-8 rounded-xl
                     bg-[#EB643F]
                     text-white
@@ -307,7 +307,7 @@ export default function Virtualphone() {
                     transition-all duration-300"
                             >
                                 Get a Local Number →
-                            </button></a>
+                            </Link>
                         </div>
 
                         {/* Right */}
@@ -403,7 +403,7 @@ export default function Virtualphone() {
 
                                 {/* Primary */}
 
-                                   <a href="/get-local-number"><button
+                                   <Link href="/get-local-number"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -417,11 +417,9 @@ export default function Virtualphone() {
 
                                     Get a Local Number →
 
-                                </button>
-</a> 
+                                </Link> 
                                 {/* Secondary */}
-<a href="/pricing">
-                                <button
+<Link href="/pricing#core-plans"
                                     className="h-12 px-8 rounded-xl
                         border border-white/20
                         text-white
@@ -434,11 +432,11 @@ export default function Virtualphone() {
 
                                     See Pricing
 
-                                </button></a>
+                                </Link>
 
                                 {/* Third */}
 
-                             <a href="/contact-sales">   <button
+                             <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                         border border-white/20
                         text-white
@@ -451,7 +449,7 @@ export default function Virtualphone() {
 
                                     Talk to Sales
 
-                                </button></a>
+                                </Link>
 
                             </div>
 

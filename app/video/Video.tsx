@@ -287,18 +287,18 @@ export default function Video() {
 
                         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
                             <Link href="/start-free">
-                                <button className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition">
+                                <Link href="/start-free" className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition">
 
                                     Start Video Meetings →
 
-                                </button>
+                                </Link>
                             </Link>
                             <Link href="/switch-from-skype">
-                                <button className="h-11 px-8 rounded-full border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                                <Link href="/switch-from-skype" className="h-11 px-8 rounded-full border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                                     Switch from Skype
 
-                                </button>
+                                </Link>
                             </Link>
                         </div>
 
@@ -308,11 +308,11 @@ export default function Video() {
 
                             Already have Zoiko Local numbers?
 
-                            <button className="ml-1 text-[#EB643F] font-medium hover:underline">
+                            <Link href="/start-free#start-form" className="ml-1 text-[#EB643F] font-medium hover:underline">
 
                                 Add video to your workspace →
 
-                            </button>
+                            </Link>
 
                         </p>
 
@@ -649,11 +649,11 @@ export default function Video() {
                     {/* ---------- CTA ---------- */}
                     <div className="mt-12 flex justify-center">
 
-                        <button className="h-10 px-8 rounded-full bg-[#EB643F] text-white text-[13px] font-semibold hover:bg-[#D95B38] transition-all duration-300 shadow-md hover:shadow-lg">
+                        <Link href="/video" className="h-10 px-8 rounded-full bg-[#EB643F] text-white text-[13px] font-semibold hover:bg-[#D95B38] transition-all duration-300 shadow-md hover:shadow-lg">
 
                             Create a Video Meeting
 
-                        </button>
+                        </Link>
 
                     </div>
                 </div>
@@ -755,11 +755,11 @@ export default function Video() {
 
                                     </div>
 
-                                    <button className="mt-3 w-full h-11 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition">
+                                    <Link href="/video" className="mt-3 w-full h-11 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition">
 
                                         Move to Video
 
-                                    </button>
+                                    </Link>
 
                                 </div>
 
@@ -929,11 +929,11 @@ export default function Video() {
 
                     <div className="mt-12 flex justify-center">
 
-                        <button className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-[13px] font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
+                        <Link href="/contact-sales#request-sales-consultation" className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-[13px] font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
 
                             Start a Demo Call
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1097,11 +1097,11 @@ export default function Video() {
                     </div>
 
                     <div className="flex justify-center">
-                        <button className="mt-10 h-10 px-7 rounded-full bg-[#EB643F] text-white text-[13px] font-semibold hover:bg-[#D95B38] transition shadow-md">
+                        <Link href="/video" className="mt-10 h-10 px-7 rounded-full bg-[#EB643F] text-white text-[13px] font-semibold hover:bg-[#D95B38] transition shadow-md">
 
                             See Meeting Follow-Up
 
-                        </button>
+                        </Link>
                     </div>
 
                 </div>
@@ -1228,15 +1228,15 @@ export default function Video() {
 
                     <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
                         <Link href="/switch-from-skype">
-                            <button className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition shadow-md">
+                            <Link href="/switch-from-skype" className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95B38] transition shadow-md">
                                 Switch from Skype
-                            </button>
+                            </Link>
                         </Link>
-                        <button className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/pricing#core-plans" className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold hover:bg-[#0F6660] hover:text-white transition">
 
                             Compare Zoiko Local
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1324,11 +1324,11 @@ export default function Video() {
 
                     <div className="mt-12 flex justify-center">
 
-                        <button className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-[13px] font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
+                        <Link href="/contact-sales#request-sales-consultation" className="h-11 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-[13px] font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
 
                             Review Video Availability
 
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -1414,8 +1414,8 @@ export default function Video() {
                                 </p>
 
                                 {/* Button */}
-                                <Link href="/pricing">
-                                    <button
+                                <Link href="/pricing#core-plans">
+                                    <Link href={(plan.button) === "Talk to Sales" ? "/contact-sales#request-sales-consultation" : "/start-free#start-form"}
                                         className={`mt-8 w-full h-11 rounded-full text-sm font-semibold transition-all duration-300
                         ${plan.featured
                                                 ? "bg-[#EB643F] text-white hover:bg-[#D95B38] shadow-md"
@@ -1423,7 +1423,7 @@ export default function Video() {
                                             }`}
                                     >
                                         {plan.button}
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 
@@ -1498,29 +1498,29 @@ export default function Video() {
 
                                 {/* Primary */}
                                 <Link href="/start-free">
-                                    <button className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg transition-all duration-300 hover:bg-[#D95835] hover:scale-[1.02]">
+                                    <Link href="/start-free" className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg transition-all duration-300 hover:bg-[#D95835] hover:scale-[1.02]">
 
                                         Start Video Meetings
 
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* Secondary */}
                                 <Link href="/switch-from-skype">
-                                    <button className="h-12 px-8 rounded-full bg-white text-[#123533] text-sm font-semibold transition-all duration-300 hover:bg-gray-100">
+                                    <Link href="/switch-from-skype" className="h-12 px-8 rounded-full bg-white text-[#123533] text-sm font-semibold transition-all duration-300 hover:bg-gray-100">
 
                                         Switch from Skype
 
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* Outline */}
                                 <Link href="/contact-support">
-                                    <button className="h-12 px-8 rounded-full border border-white/40 text-white text-sm font-semibold transition-all duration-300 hover:bg-white hover:text-[#123533]">
+                                    <Link href="/contact-sales#request-sales-consultation" className="h-12 px-8 rounded-full border border-white/40 text-white text-sm font-semibold transition-all duration-300 hover:bg-white hover:text-[#123533]">
 
                                         Talk to Sales
 
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 

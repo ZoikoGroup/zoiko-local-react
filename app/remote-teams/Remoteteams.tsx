@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import Image from "next/image";
 
 /**
@@ -188,9 +189,9 @@ function Remoteteams() {
               anywhere.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3">
-              <button className={coralBtn}>Build Your Remote Team Phone System</button>
+              <Link href="/start-free#start-form" className={coralBtn}>Build Your Remote Team Phone System</Link>
               <div className="flex flex-wrap gap-3">
-                <button className={lightBtn}>Get a Local Number</button>
+                <Link href="/get-local-number" className={lightBtn}>Get a Local Number</Link>
                 <a href="#" className="inline-flex items-center px-3 py-3.5 text-sm font-semibold text-[#1c2b26] hover:underline dark:text-white">
                   See Pricing →
                 </a>
@@ -304,7 +305,7 @@ function Remoteteams() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={coralBtn}>Build Your Remote Team Phone System</button>
+            <Link href="/start-free#start-form" className={coralBtn}>Build Your Remote Team Phone System</Link>
           </div>
         </div>
       </section>
@@ -323,7 +324,7 @@ function Remoteteams() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={lightBtn}>Get a Local Number</button>
+            <Link href="/get-local-number" className={lightBtn}>Get a Local Number</Link>
           </div>
         </div>
       </section>
@@ -387,7 +388,7 @@ function Remoteteams() {
               </div>
             ))}
             <div className="bg-[#f3efe7] py-6 text-center dark:bg-gray-800">
-              <button className={coralBtn}>Replace Personal Numbers with Zoiko Local</button>
+              <Link href="/start-free#start-form" className={coralBtn}>Replace Personal Numbers with Zoiko Local</Link>
             </div>
           </div>
         </div>
@@ -415,8 +416,8 @@ function Remoteteams() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={lightBtn}>Explore Global Coverage</button>
-            <button className={outlineDarkBtn}>Request a Market</button>
+            <Link href="/global-coverage" className={lightBtn}>Explore Global Coverage</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineDarkBtn}>Request a Market</Link>
           </div>
         </div>
       </section>
@@ -441,7 +442,7 @@ function Remoteteams() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={coralBtn}>See Pricing</button>
+            <Link href="/pricing#core-plans" className={coralBtn}>See Pricing</Link>
           </div>
         </div>
       </section>
@@ -486,9 +487,9 @@ function Remoteteams() {
             routing, and AI Receptionist support — all built around the markets your customers trust.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={lightBtn}>Build Your Remote Team Phone System</button>
-            <button className={outlineDarkBtn}>Get a Local Number</button>
-            <button className={outlineDarkBtn}>See Pricing</button>
+            <Link href="/start-free#start-form" className={lightBtn}>Build Your Remote Team Phone System</Link>
+            <Link href="/get-local-number" className={outlineDarkBtn}>Get a Local Number</Link>
+            <Link href="/pricing#core-plans" className={outlineDarkBtn}>See Pricing</Link>
           </div>
           <p className="mt-6 text-sm text-white/70">
             Replacing Skype Number?{" "}

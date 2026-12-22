@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import Link from 'next/link';
 import { FiCheck, FiGlobe, FiActivity, FiVideo, FiPlus, FiMinus } from "react-icons/fi";
 
 const fitChecklist = [
@@ -101,7 +102,7 @@ export default function Openphonealternative() {
                             {/* Buttons */}
 
                             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-                                <a href="/get-local-number"><button
+                                <Link href="/get-local-number"
                                     className="h-12 px-8 rounded-xl
                               bg-[#EB643F]
                               text-white
@@ -112,9 +113,9 @@ export default function Openphonealternative() {
                                 >
 
                                     Get a Local Number →
-                                </button></a>
+                                </Link>
 
-                                <a href=""><button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                               border border-[#0F6660]
                               dark:border-slate-600
@@ -129,7 +130,7 @@ export default function Openphonealternative() {
                                 >
 
                                     See if Zoiko Local Fits
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Migration */}
@@ -243,7 +244,7 @@ export default function Openphonealternative() {
                                 ))}
                             </div>
 
-                            <a href="get-a-local-number">   <button
+                            <Link href="/get-local-number"
                                 className="mt-10 h-12 px-8 rounded-xl
                                 bg-[#EB643F]
                                 text-white
@@ -254,7 +255,7 @@ export default function Openphonealternative() {
                             >
 
                                 Get a Local Number →
-                            </button></a>
+                            </Link>
                         </div>
 
                         {/* RIGHT */}
@@ -470,7 +471,7 @@ export default function Openphonealternative() {
 
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                                 {/* Primary */}
-                                <a href="/get-local-number"> <button
+                                <Link href="/get-local-number"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -482,10 +483,9 @@ export default function Openphonealternative() {
                                 >
 
                                     Get a Local Number →
-                                </button>
-                                </a>
+                                </Link>
                                 {/* Secondary */}
-                                <a href="/pricing"><button
+                                <Link href="/pricing#core-plans"
                                     className="h-12 px-8 rounded-xl
                         bg-white
                         text-[#123533]
@@ -496,10 +496,10 @@ export default function Openphonealternative() {
                                 >
 
                                     See Pricing
-                                </button></a>
+                                </Link>
 
                                 {/* Outline */}
-                                <a href="/contact-sales"> <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                         border border-white/25
                         text-white
@@ -511,7 +511,7 @@ export default function Openphonealternative() {
                                 >
 
                                     Talk to Sales
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Footer Text */}

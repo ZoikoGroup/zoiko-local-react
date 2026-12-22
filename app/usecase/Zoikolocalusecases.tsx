@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import {
   FiArrowRight, FiCheck, FiPlus, FiMinus,
   FiBriefcase, FiHash, FiUsers, FiGlobe, FiMapPin, FiHeadphones, FiUser,
@@ -141,8 +142,8 @@ function ZoikoLocalUseCases() {
               Sound local. Reach anywhere.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button className={coralBtn}>Find Your Solution <FiArrowRight /></button>
-              <button className={outlineBtn}>Get a Local Number</button>
+              <Link href="/solutions" className={coralBtn}>Find Your Solution <FiArrowRight /></Link>
+              <Link href="/get-local-number" className={outlineBtn}>Get a Local Number</Link>
             </div>
             <p className="mt-5 text-sm text-gray-600 dark:text-gray-400">
               Replacing a Skype Number? <a href="#" className="font-semibold text-[#d9603f] hover:underline">Switch from Skype →</a>
@@ -226,7 +227,7 @@ function ZoikoLocalUseCases() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={coralBtn}>Get a Local Number <FiArrowRight /></button>
+            <Link href="/get-local-number" className={coralBtn}>Get a Local Number <FiArrowRight /></Link>
           </div>
         </div>
       </section>
@@ -268,7 +269,7 @@ function ZoikoLocalUseCases() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={coralBtn}>Find Your Solution <FiArrowRight /></button>
+            <Link href="/solutions" className={coralBtn}>Find Your Solution <FiArrowRight /></Link>
           </div>
         </div>
       </section>
@@ -288,8 +289,8 @@ function ZoikoLocalUseCases() {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button className={outlineBtnDark}>Explore Global Coverage</button>
-              <button className={coralBtn}>Request a Market <FiArrowRight /></button>
+              <Link href="/global-coverage" className={outlineBtnDark}>Explore Global Coverage</Link>
+              <Link href="/contact-sales#request-sales-consultation" className={coralBtn}>Request a Market <FiArrowRight /></Link>
             </div>
           </div>
         </div>
@@ -306,7 +307,7 @@ function ZoikoLocalUseCases() {
               routing. An expanding company may add new markets. Zoiko Local is designed to grow from a single solution
               into a long-term communication layer.
             </p>
-            <button className={`${coralBtn} mt-8`}>See Pricing <FiArrowRight /></button>
+            <Link href="/pricing#core-plans" className={`${coralBtn} mt-8`}>See Pricing <FiArrowRight /></Link>
           </div>
 
           <div className="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5 dark:bg-gray-900 dark:ring-white/10">
@@ -357,9 +358,9 @@ function ZoikoLocalUseCases() {
               calling, video, routing, and AI Receptionist when you&apos;re ready.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button className={coralBtn}>Find Your Solution <FiArrowRight /></button>
-              <button className={outlineBtnDark}>Get a Local Number</button>
-              <button className={outlineBtnDark}>See Pricing</button>
+              <Link href="/solutions" className={coralBtn}>Find Your Solution <FiArrowRight /></Link>
+              <Link href="/get-local-number" className={outlineBtnDark}>Get a Local Number</Link>
+              <Link href="/pricing#core-plans" className={outlineBtnDark}>See Pricing</Link>
             </div>
             <p className="mt-6 text-sm text-white/70">
               Replacing a Skype Number? <a href="#" className="font-semibold text-[#e9a98f] hover:underline">Switch from Skype →</a>

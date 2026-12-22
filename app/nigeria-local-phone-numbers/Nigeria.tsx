@@ -238,12 +238,11 @@ export default function NigeriaLocalNumbers() {
                 placeholder="e.g. Lagos, Abuja, Port Harcourt, or an access code"
                 className="h-12 flex-1 rounded-lg border border-[#E4E0D6] bg-white px-4 text-[13.5px] text-[#16130F] placeholder:text-[#A79C86] focus:border-[#E85D3C] focus:outline-none"
               />
-              <button
-                type="button"
+              <Link href="/get-local-number"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#E85D3C] px-7 text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]"
               >
                 <FiSearch aria-hidden /> Search
-              </button>
+              </Link>
             </div>
 
             <p className="mt-4 text-[11.5px] leading-5 text-[#8C8271]">

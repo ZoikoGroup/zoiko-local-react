@@ -34,7 +34,7 @@ const plans: PricingPlan[] = [
     pricingSubtext: "First 3 months · standard pricing after",
     discountBadge: "Save 25% · first 3 months*",
     ctaText: "Get Started",
-    ctaHref: "/pricing",
+    ctaHref: "/pricing#core-plans",
     features: [
       "One eligible local number",
       "Inbound & outbound calling",
@@ -95,7 +95,7 @@ const plans: PricingPlan[] = [
     customSubtitle: "Tailored to your markets",
     secondaryTag: "Volume pricing",
     ctaText: "Talk to Sales",
-    ctaHref: "/contact-sales",
+    ctaHref: "/contact-sales#request-sales-consultation",
     features: [
       "Everything in Growth",
       "Advanced controls & support",

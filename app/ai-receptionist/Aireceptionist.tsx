@@ -409,19 +409,19 @@ export default function Aireceptionist() {
 
                             <div className="mt-10 flex flex-wrap gap-4">
 
-                                <button className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                                <Link href="/ai-receptionist" className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg hover:bg-[#D95A37] transition">
 
                                     Activate AI Receptionist
 
                                     <FiArrowRight className="inline ml-2" />
 
-                                </button>
+                                </Link>
 
-                                <button className="h-12 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold hover:bg-[#0F6660] hover:text-white transition">
+                                <Link href="/ai-receptionist" className="h-12 px-8 rounded-full border border-[#0F6660] bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold hover:bg-[#0F6660] hover:text-white transition">
 
                                     See How It Works
 
-                                </button>
+                                </Link>
 
                             </div>
 
@@ -780,11 +780,11 @@ export default function Aireceptionist() {
                         ))}
                     </div>
                     <div className="mt-12 flex justify-center">
-                        <button className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95A37] transition">
+                        <Link href="/ai-receptionist" className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95A37] transition">
 
                             Set Up AI Receptionist →
 
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -838,11 +838,11 @@ export default function Aireceptionist() {
                                 </div>
                             ))}
                         </div>
-                        <button className="mt-10 h-11 px-8 rounded-lg border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/contact-sales#request-sales-consultation" className="mt-10 h-11 px-8 rounded-lg border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                             Design My Call Flow
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1223,11 +1223,11 @@ export default function Aireceptionist() {
                     </div>
 
                     <div className="mt-12 flex justify-center">
-                        <button className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95A37] transition">
+                        <Link href="/start-free#start-form" className="h-11 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold hover:bg-[#D95A37] transition">
 
                             Connect AI to My Local Number →
 
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -1513,11 +1513,11 @@ export default function Aireceptionist() {
 
                     <div className="mt-12 flex justify-center">
                         <Link href="/switch-from-skype">
-                            <button className="h-12 px-10 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                            <Link href="/switch-from-skype" className="h-12 px-10 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
 
                                 Switch from Skype to Zoiko Local →
 
-                            </button>
+                            </Link>
                         </Link>
                     </div>
                 </div>
@@ -1581,7 +1581,7 @@ export default function Aireceptionist() {
 
                                     </p>
 
-                                    <button
+                                    <Link href={(plan.button) === "Talk to Sales" ? "/contact-sales#request-sales-consultation" : "/start-free#start-form"}
                                         className={`mt-8 h-12 w-full rounded-xl text-sm font-semibold transition-all duration-300
                             ${plan.primary
                                                 ? "bg-[#EB643F] text-white shadow-lg hover:bg-[#D95A37]"
@@ -1591,7 +1591,7 @@ export default function Aireceptionist() {
 
                                         {plan.button}
 
-                                    </button>
+                                    </Link>
                                 </div>
                             </div>
                         ))}
@@ -1658,27 +1658,27 @@ export default function Aireceptionist() {
 
                             {/* Primary */}
 
-                            <button className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                            <Link href="/ai-receptionist" className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold shadow-lg hover:bg-[#D95A37] transition">
 
                                 Activate AI Receptionist →
 
-                            </button>
+                            </Link>
 
                             {/* Secondary */}
-                        <Link href="/contact-sales">
-                            <button className="h-12 px-8 rounded-full bg-white text-[#123533] text-sm font-semibold hover:bg-gray-100 transition">
+                        <Link href="/contact-sales#request-sales-consultation">
+                            <Link href="/contact-sales#request-sales-consultation" className="h-12 px-8 rounded-full bg-white text-[#123533] text-sm font-semibold hover:bg-gray-100 transition">
 
                                 Talk to Sales
 
-                            </button>
+                            </Link>
                         </Link>
                             {/* Outline */}
                         <Link href="/switch-from-skype">
-                            <button className="h-12 px-8 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white hover:text-[#123533] transition">
+                            <Link href="/switch-from-skype" className="h-12 px-8 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white hover:text-[#123533] transition">
 
                                 Switch from Skype
 
-                            </button>
+                            </Link>
                         </Link>
                         </div>
 

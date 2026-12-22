@@ -209,12 +209,12 @@ export default function MobileApps() {
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button type="button" className={btnOrange}>
+              <Link href="/contact-sales#request-sales-consultation" className={btnOrange}>
                 <FiBell aria-hidden /> Get mobile app updates
-              </button>
-              <button type="button" className={btnOutline}>
+              </Link>
+              <Link href="/start-free#start-form" className={btnOutline}>
                 Use Zoiko Local on the web
-              </button>
+              </Link>
             </div>
 
             <div className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-[#8C8271]">
@@ -335,12 +335,11 @@ export default function MobileApps() {
               ))}
             </ul>
             <Link href="/get-local-number">
-              <button
-                type="button"
+              <Link href="/get-local-number"
                 className="mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-[#D9D2C4] bg-white px-6 text-sm font-semibold text-[#0E2A21] transition hover:border-[#0E2A21]"
               >
                 Explore local numbers <FiArrowRight aria-hidden />
-              </button>
+              </Link>
             </Link>
           </div>
 
@@ -552,12 +551,11 @@ export default function MobileApps() {
               />
             </div>
 
-            <button
-              type="button"
+            <Link href="/platform"
               className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#0E2A21] transition hover:bg-[#F1EDE6]"
             >
               Explore the platform <FiArrowRight aria-hidden />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -607,14 +605,14 @@ export default function MobileApps() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/ai-receptionist">
-                <button type="button" className={btnOrange}>
+                <Link href="/ai-receptionist" className={btnOrange}>
                   Explore AI Receptionist
-                </button>
+                </Link>
               </Link>
-              <Link href="/pricing">
-                <button type="button" className={btnOutline}>
+              <Link href="/pricing#core-plans">
+                <Link href="/pricing#core-plans" className={btnOutline}>
                   Compare plans
-                </button>
+                </Link>
               </Link>
             </div>
           </div>
@@ -655,9 +653,9 @@ export default function MobileApps() {
                   className="h-12 w-full rounded-full border border-[#E4DED0] bg-white pl-11 pr-4 text-sm text-[#0E2A21] placeholder:text-[#8C8271] focus:border-[#E85D3C] focus:outline-none focus:ring-2 focus:ring-[#E85D3C]/25"
                 />
               </div>
-              <button type="button" className={btnOrange}>
+              <Link href="/get-local-number" className={btnOrange}>
                 Check availability
-              </button>
+              </Link>
             </div>
             <p className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-[#8C8271]">
               <FiInfo className="mt-0.5 shrink-0" aria-hidden />
@@ -690,15 +688,14 @@ export default function MobileApps() {
               </div>
             ))}
 
-            <button
-              type="button"
+            <Link href="/global-coverage"
               className="flex flex-col items-start justify-center gap-2 rounded-2xl border border-[#CBDDD5] bg-[#E4EFE9] p-5 text-left transition hover:bg-[#D8E8E0]"
             >
               <span className="text-[13.5px] font-bold leading-tight text-[#0E2A21]">
                 View all supported locations
               </span>
               <FiArrowRight className="text-[#0E5C4E]" aria-hidden />
-            </button>
+            </Link>
           </div>
 
           <p className="mt-6 text-center text-[12px] text-[#8C8271]">
@@ -773,15 +770,15 @@ export default function MobileApps() {
               </ul>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/pricing">
-                  <button type="button" className={btnOrange}>
+                <Link href="/pricing#core-plans">
+                  <Link href="/pricing#core-plans" className={btnOrange}>
                     Compare plans
-                  </button>
+                  </Link>
                 </Link>
                 <Link href="/start-free">
-                  <button type="button" className={btnOutline}>
+                  <Link href="/start-free#start-form" className={btnOutline}>
                     Start free
-                  </button>
+                  </Link>
                 </Link>
               </div>
             </div>
@@ -853,16 +850,15 @@ export default function MobileApps() {
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <button type="button" className={btnOrange}>
+              <Link href="/contact-sales#request-sales-consultation" className={btnOrange}>
                 <FiBell aria-hidden /> Get mobile app updates
-              </button>
-              <Link href="/pricing">
-                <button
-                  type="button"
+              </Link>
+              <Link href="/pricing#core-plans">
+                <Link href="/pricing#core-plans"
                   className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#0E2A21] transition hover:bg-[#F1EDE6]"
                 >
                   Compare plans
-                </button>
+                </Link>
               </Link>
             </div>
           </div>

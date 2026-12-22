@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link';
 import {
     FiPhone,
     FiPhoneCall,
@@ -466,17 +467,17 @@ export default function Calling() {
 
                         <div className="mt-10 flex flex-col sm:flex-row gap-4">
 
-                            <button className="h-12 px-7 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#d85a39] transition">
+                            <Link href="/start-free" className="h-12 px-7 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#d85a39] transition">
 
                                 Start Calling →
 
-                            </button>
+                            </Link>
 
-                            <button className="h-12 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                            <Link href="/get-local-number" className="h-12 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                                 Get a Local Number
 
-                            </button>
+                            </Link>
 
                         </div>
 
@@ -486,11 +487,11 @@ export default function Calling() {
 
                             Replacing Skype Calling?
 
-                            <button className="ml-2 font-semibold text-[#EB643F] hover:underline">
+                            <Link href="/switch-from-skype" className="ml-2 font-semibold text-[#EB643F] hover:underline">
 
                                 Switch from Skype →
 
-                            </button>
+                            </Link>
 
                         </div>
 
@@ -769,11 +770,11 @@ export default function Calling() {
 
                         </div>
 
-                        <button className="mt-10 h-12 px-7 rounded-full bg-[#EB643F] hover:bg-[#d85a39] text-white font-semibold transition">
+                        <Link href="/start-free#start-form" className="mt-10 h-12 px-7 rounded-full bg-[#EB643F] hover:bg-[#d85a39] text-white font-semibold transition">
 
                             Start Receiving Calls →
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -891,17 +892,17 @@ export default function Calling() {
 
                     <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
 
-                        <button className="h-12 md:h-14 px-7 py-4 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#d85a39] transition">
+                        <Link href="/start-free" className="h-12 md:h-14 px-7 py-4 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#d85a39] transition">
 
                             Start Calling →
 
-                        </button>
+                        </Link>
 
-                        <button className="h-12 md:h-14 px-7 py-4 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/pricing#core-plans" className="h-12 md:h-14 px-7 py-4 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                             View Calling Plans
 
-                        </button>
+                        </Link>
 
                     </div>
                 </div>
@@ -967,11 +968,11 @@ export default function Calling() {
 
                             </div>
 
-                            <button className="mt-10 h-11 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                            <Link href="/calling" className="mt-10 h-11 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                                 Set Up Call Forwarding
 
-                            </button>
+                            </Link>
 
                         </div>
 
@@ -1079,11 +1080,11 @@ export default function Calling() {
 
                             </p>
 
-                            <button className="mt-10 h-11 px-7 rounded-xl bg-[#EB643F] text-white hover:bg-[#d85b39] transition">
+                            <Link href="/calling" className="mt-10 h-11 px-7 rounded-xl bg-[#EB643F] text-white hover:bg-[#d85b39] transition">
 
                                 See Team Routing →
 
-                            </button>
+                            </Link>
 
                         </div>
 
@@ -1216,11 +1217,11 @@ export default function Calling() {
 
                                 </p>
 
-                                <button className="mt-5 text-[#EB643F] text-sm font-medium hover:underline">
+                                <Link href="/contact-support#support-form" className="mt-5 text-[#EB643F] text-sm font-medium hover:underline">
 
                                     {card.link}
 
-                                </button>
+                                </Link>
 
                             </div>
 
@@ -1285,11 +1286,11 @@ export default function Calling() {
 
                         </div>
 
-                        <button className="mt-10 h-11 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/calling" className="mt-10 h-11 px-7 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                             View Call History
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1446,11 +1447,11 @@ export default function Calling() {
 
                     <div className="mt-10 flex justify-center">
 
-                        <button className="h-11 px-8 rounded-full border border-[#D7D0C6] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/pricing#core-plans" className="h-11 px-8 rounded-full border border-[#D7D0C6] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
 
                             Explore Calling Add-ons
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1512,11 +1513,11 @@ export default function Calling() {
 
                                 </p>
 
-                                <button className="mt-5 text-sm font-medium text-[#EB643F] hover:underline">
+                                <Link href="/contact-support#support-form" className="mt-5 text-sm font-medium text-[#EB643F] hover:underline">
 
                                     {item.link}
 
-                                </button>
+                                </Link>
 
                             </div>
 
@@ -1634,17 +1635,17 @@ export default function Calling() {
 
                     <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
 
-                        <button className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#D95B38] transition">
+                        <Link href="/switch-from-skype" className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold hover:bg-[#D95B38] transition">
 
                             Switch from Skype →
 
-                        </button>
+                        </Link>
 
-                        <button className="h-12 px-8 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
+                        <Link href="/switch-from-skype" className="h-12 px-8 rounded-xl border border-[#0F6660] text-[#123533] dark:text-white hover:bg-[#0F6660] hover:text-white transition">
 
                             Read Migration Guide
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1732,17 +1733,17 @@ export default function Calling() {
 
                     <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
 
-                        <button className="h-11 px-8 rounded-full border border-[#D7D0C6] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:border-[#0F6660] hover:text-white">
+                        <Link href="/global-coverage" className="h-11 px-8 rounded-full border border-[#D7D0C6] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:border-[#0F6660] hover:text-white">
 
                             Check Country Rules
 
-                        </button>
+                        </Link>
 
-                        <button className="h-11 px-8 rounded-full border border-[#0F6660] text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
+                        <Link href="/contact-sales#request-sales-consultation" className="h-11 px-8 rounded-full border border-[#0F6660] text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#0F6660] hover:text-white">
 
                             Talk to Sales
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1829,7 +1830,7 @@ export default function Calling() {
 
                                 {/* Button */}
 
-                                <button
+                                <Link href={(plan.button) === "Talk to Sales" ? "/contact-sales#request-sales-consultation" : "/start-free#start-form"}
                                     className={`mt-8 h-11 w-full rounded-xl text-sm font-semibold transition-all duration-300
                                         ${plan.primary
                                             ? "bg-[#EB643F] text-white hover:bg-[#D95B38]"
@@ -1837,7 +1838,7 @@ export default function Calling() {
                                         }`}
                                 >
                                     {plan.button}
-                                </button>
+                                </Link>
 
                             </div>
 
@@ -1851,12 +1852,12 @@ export default function Calling() {
 
                         {pricingLinks.map((link) => (
 
-                            <button
+                            <Link href={link === "Talk to Sales" ? "/contact-sales#request-sales-consultation" : "/pricing#core-plans"}
                                 key={link}
                                 className="text-[13px] font-medium text-[#EB643F] hover:underline"
                             >
                                 {link}
-                            </button>
+                            </Link>
 
                         ))}
 
@@ -1906,33 +1907,33 @@ export default function Calling() {
                             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
 
                                 {/* Primary */}
-                                <button
+                                <Link href="/start-free"
                                     className="h-11 px-7 rounded-full bg-[#EB643F] text-white text-sm font-semibold transition-all duration-300 hover:bg-[#D95A38] hover:shadow-lg"
                                 >
                                     Start Calling →
-                                </button>
+                                </Link>
 
                                 {/* Secondary */}
-                                <button
+                                <Link href="/get-local-number"
                                     className="h-11 px-7 rounded-full bg-white text-[#123533] text-sm font-semibold transition-all duration-300 hover:bg-gray-100"
                                 >
                                     Get a Local Number
-                                </button>
+                                </Link>
 
                                 {/* Outline */}
-                                <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-11 px-7 rounded-full border border-[#5E8C88] text-white text-sm font-semibold transition-all duration-300 hover:border-white hover:bg-white/10"
                                 >
                                     Talk to Sales
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Bottom Link */}
                             <p className="mt-8 text-[12px] text-gray-300">
                                 Replacing Skype Calling?
-                                <button className="ml-1 text-[#EB643F] font-medium hover:underline">
+                                <Link href="/switch-from-skype" className="ml-1 text-[#EB643F] font-medium hover:underline">
                                     Switch from Skype →
-                                </button>
+                                </Link>
                             </p>
                         </div>
                     </div>

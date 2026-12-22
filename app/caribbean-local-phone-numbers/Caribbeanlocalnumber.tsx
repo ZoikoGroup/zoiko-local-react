@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import Image from "next/image";
 
 /**
@@ -240,8 +241,8 @@ function CaribbeanLocalNumbers() {
             </p>
 
             <div className="mt-8 flex flex-col items-start gap-3">
-              <button className={coralBtn}>Explore Caribbean Coverage →</button>
-              <button className={outlineTealBtn}>Check Number Availability</button>
+              <Link href="/global-coverage" className={coralBtn}>Explore Caribbean Coverage →</Link>
+              <Link href="/get-local-number" className={outlineTealBtn}>Check Number Availability</Link>
             </div>
 
             <p className="mt-5 text-sm text-gray-600 dark:text-gray-400">
@@ -389,8 +390,8 @@ function CaribbeanLocalNumbers() {
             the country or city you need and we&rsquo;ll review availability.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={coralBtn}>Request a Market →</button>
-            <button className={outlineTealBtn}>Talk to Sales</button>
+            <Link href="/contact-sales#request-sales-consultation" className={coralBtn}>Request a Market →</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineTealBtn}>Talk to Sales</Link>
           </div>
         </div>
       </section>
@@ -454,9 +455,9 @@ function CaribbeanLocalNumbers() {
             workspace.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={coralBtn}>Explore Caribbean Coverage →</button>
-            <button className={lightBtn}>Request a Market</button>
-            <button className={lightBtn}>Talk to Sales</button>
+            <Link href="/global-coverage" className={coralBtn}>Explore Caribbean Coverage →</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={lightBtn}>Request a Market</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={lightBtn}>Talk to Sales</Link>
           </div>
           <p className="mt-6 text-sm text-white/70">
             Replacing a Skype Number?{" "}

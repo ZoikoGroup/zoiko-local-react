@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 
 
 // ─── ICONS ───────────────────────────────────────────────────────────────────
@@ -408,12 +409,12 @@ function InternationalExpansion() {
             </p>
 
             <div className="mt-8">
-              <a href="/get-local-number"><button className={coralBtn}>Start Expanding with a Local Number</button></a>
+              <a href="/get-local-number" className={coralBtn}>Start Expanding with a Local Number</a>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href="/global-coverage"><button className={whiteBtn}>Explore Global Coverage</button></a>
-              <a href="/pricing" className={orangeLink}>
+              <Link href="/global-coverage" className={whiteBtn}>Explore Global Coverage</Link>
+              <a href="/pricing#core-plans" className={orangeLink}>
                 See Pricing →
               </a>
             </div>
@@ -554,7 +555,7 @@ function InternationalExpansion() {
             ))}
           </div>
           <div className="mt-11 text-center">
-            <a href="/get-local-number"> <button className={coralBtn}>Start Expanding with a Local Number</button></a>
+            <a href="/get-local-number" className={coralBtn}>Start Expanding with a Local Number</a>
           </div>
         </div>
       </section>
@@ -658,7 +659,7 @@ function InternationalExpansion() {
               </tbody>
             </table>
             <div className="border-t border-[#f1f1f5] bg-[#fafafc] p-7 text-center dark:border-white/5 dark:bg-white/[0.02]">
-              <a href="/get-local-number"> <button className={coralBtn}>Create Local Presence Before You Open an Office</button></a>
+              <a href="/get-local-number" className={coralBtn}>Create Local Presence Before You Open an Office</a>
             </div>
           </div>
         </div>
@@ -699,9 +700,9 @@ function InternationalExpansion() {
           </div>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href="/global-coverage"> <button className={whiteBtnGreen}>Explore Global Coverage</button></a>
-            <a href="/resources"> <button className={ghostBtn}>Request a Market</button></a>
-            <a href="/pricing"> <button className={ghostBtn}>See Pricing</button></a>
+            <Link href="/global-coverage" className={whiteBtnGreen}>Explore Global Coverage</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={ghostBtn}>Request a Market</Link>
+            <Link href="/pricing#core-plans" className={ghostBtn}>See Pricing</Link>
           </div>
         </div>
       </section>
@@ -754,9 +755,9 @@ function InternationalExpansion() {
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href="/get-local-number"> <button className={whiteBtnGreen}>Start Expanding with a Local Number</button></a>
-            <a href="/global-coverage"> <button className={ghostBtn}>Explore Global Coverage</button></a>
-            <a href="/pricing"> <button className={ghostBtn}>See Pricing</button></a>
+            <a href="/get-local-number" className={whiteBtnGreen}>Start Expanding with a Local Number</a>
+            <Link href="/global-coverage" className={ghostBtn}>Explore Global Coverage</Link>
+            <Link href="/pricing#core-plans" className={ghostBtn}>See Pricing</Link>
           </div>
 
           <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3">

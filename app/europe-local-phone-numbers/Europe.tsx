@@ -168,14 +168,14 @@ export default function Europe() {
                             {/* Buttons */}
                             <div className="mt-10 flex flex-wrap gap-4">
                                 <Link href="#">
-                                    <button className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                                    <Link href="/global-coverage" className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
                                         Explore Europe Coverage
-                                    </button>
+                                    </Link>
                                 </Link>
                                 <Link href="#">
-                                    <button className="h-12 px-8 rounded-xl border border-[#0F6660] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
+                                    <Link href="/get-local-number" className="h-12 px-8 rounded-xl border border-[#0F6660] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
                                         Check Number Availability
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 
@@ -185,10 +185,10 @@ export default function Europe() {
                                     Replacing a Skype Number across markets?
                                 </span>
                                 <Link href="/switch-from-skype">
-                                    <button className="ml-2 text-[#EB643F] font-semibold inline-flex items-center gap-1">
+                                    <Link href="/switch-from-skype" className="ml-2 text-[#EB643F] font-semibold inline-flex items-center gap-1">
                                         Switch from Skype
                                         <FiArrowRight size={14} />
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 
@@ -331,7 +331,7 @@ export default function Europe() {
 
                                 {/* CTA */}
                                 <Link href={market.href}>
-                                    <button
+                                    <Link href="/get-local-number"
                                         className="mt-8
                         inline-flex
                         items-center
@@ -343,7 +343,7 @@ export default function Europe() {
                                     >
                                         {market.action}
                                         <span>→</span>
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
                         ))}
@@ -552,7 +552,7 @@ export default function Europe() {
 
                         <div className="mt-10 flex flex-wrap justify-center gap-4">
                             <Link href="/contact-support">
-                                <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                     bg-[#EB643F]
                     text-white
@@ -564,11 +564,11 @@ export default function Europe() {
 
                                     Request a Market
 
-                                </button>
+                                </Link>
                             </Link>
 
-                            <Link href="/contact-sales">
-                                <button
+                            <Link href="/contact-sales#request-sales-consultation">
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                     border border-[#0F6660]
                     dark:border-slate-700
@@ -583,7 +583,7 @@ export default function Europe() {
 
                                     Talk to Sales
 
-                                </button>
+                                </Link>
                             </Link>
                         </div>
 
@@ -709,7 +709,7 @@ export default function Europe() {
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                                 {/* Primary */}
                                 <Link href="#">
-                                    <button
+                                    <Link href="/global-coverage"
                                         className="h-12 px-8 rounded-xl
                                                 bg-[#EB643F]
                                                 text-white
@@ -721,11 +721,11 @@ export default function Europe() {
                                     >
 
                                         Explore Europe Coverage  →
-                                    </button>
+                                    </Link>
                                 </Link>
                                 {/* Secondary */}
                                 <Link href="/contact-support">
-                                    <button
+                                    <Link href="/contact-sales#request-sales-consultation"
                                         className="h-12 px-8 rounded-xl
                                                 bg-white
                                                 text-[#123533]
@@ -736,12 +736,12 @@ export default function Europe() {
                                     >
 
                                         Request a Market
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* Outline */}
-                                <Link href="/contact-sales">
-                                    <button
+                                <Link href="/contact-sales#request-sales-consultation">
+                                    <Link href="/contact-sales#request-sales-consultation"
                                         className="h-12 px-8 rounded-xl
                                                 border border-white/25
                                                 text-white
@@ -753,7 +753,7 @@ export default function Europe() {
                                     >
 
                                         Talk to Sales
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 

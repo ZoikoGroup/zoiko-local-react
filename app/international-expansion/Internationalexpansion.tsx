@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from 'next/link';
 import {
     FiArrowRight, FiCheck, FiGlobe,
     FiMapPin, FiPhoneCall, FiShield,
@@ -382,18 +383,18 @@ export default function Internationalexpansion() {
 
                             {/* CTA */}
                             <div className="mt-10 flex flex-wrap gap-4">
-                                <button className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                                <Link href="/get-local-number" className="h-12 px-8 rounded-xl bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
                                     Start Expanding with a Local Number
-                                </button>
+                                </Link>
 
-                                <button className="h-12 px-8 rounded-xl border border-[#0F6660] bg-white dark:bg-slate-800 dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
+                                <Link href="/global-coverage" className="h-12 px-8 rounded-xl border border-[#0F6660] bg-white dark:bg-slate-800 dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:bg-[#0F6660] hover:text-white transition">
                                     Explore Global Coverage
-                                </button>
+                                </Link>
 
-                                <button className="text-[#EB643F] font-semibold flex items-center gap-2">
+                                <Link href="/pricing#core-plans" className="text-[#EB643F] font-semibold flex items-center gap-2">
                                     See Pricing
                                     <FiArrowRight />
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Helper Card */}
@@ -402,9 +403,9 @@ export default function Internationalexpansion() {
                                     Replacing Skype Number for international market presence?
                                 </span>
 
-                                <button className="text-[#EB643F] font-semibold">
+                                <Link href="/switch-from-skype" className="text-[#EB643F] font-semibold">
                                     Switch from Skype →
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Benefits */}
@@ -662,7 +663,7 @@ export default function Internationalexpansion() {
                     </div>
                     {/* CTA */}
                     <div className="mt-14 flex justify-center">
-                        <button
+                        <Link href="/get-local-number"
                             className="h-12 px-10 rounded-full
                 bg-[#EB643F]
                 text-white
@@ -672,7 +673,7 @@ export default function Internationalexpansion() {
                 transition-all duration-300"
                         >
                             Start Expanding with a Local Number
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -862,7 +863,7 @@ export default function Internationalexpansion() {
                                 </p>
 
                                 {/* CTA */}
-                                <button
+                                <Link href="/get-local-number"
                                     className="mt-8 inline-flex items-center gap-2
                         text-[#EB643F]
                         font-semibold
@@ -871,7 +872,7 @@ export default function Internationalexpansion() {
                                 >
                                     {item.action}
                                     <FiArrowRight size={16} />
-                                </button>
+                                </Link>
                             </div>
                         ))}
                     </div>
@@ -935,7 +936,7 @@ export default function Internationalexpansion() {
 
                         {/* CTA */}
                         <div className="py-10 flex justify-center border-t border-[#ECE6DA] dark:border-slate-700">
-                            <button
+                            <Link href="/get-local-number"
                                 className="px-10 h-12 rounded-full
                     bg-[#EB643F]
                     text-white
@@ -945,7 +946,7 @@ export default function Internationalexpansion() {
                     transition-all duration-300"
                             >
                                 Create Local Presence Before You Open an Office
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -1008,7 +1009,7 @@ export default function Internationalexpansion() {
 
                     {/* Buttons */}
                     <div className="mt-10 flex flex-wrap justify-center gap-4">
-                        <button
+                        <Link href="/global-coverage"
                             className="h-12 px-8 rounded-full
                 bg-white
                 text-[#123533]
@@ -1017,9 +1018,9 @@ export default function Internationalexpansion() {
                 transition"
                         >
                             Explore Global Coverage
-                        </button>
+                        </Link>
 
-                        <button
+                        <Link href="/contact-sales#request-sales-consultation"
                             className="h-12 px-8 rounded-full
                 border border-white/20
                 text-white
@@ -1029,9 +1030,9 @@ export default function Internationalexpansion() {
                 transition"
                         >
                             Request a Market
-                        </button>
+                        </Link>
 
-                        <button
+                        <Link href="/pricing#core-plans"
                             className="h-12 px-8 rounded-full
                 border border-white/20
                 text-white
@@ -1041,7 +1042,7 @@ export default function Internationalexpansion() {
                 transition"
                         >
                             See Pricing
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -1142,7 +1143,7 @@ export default function Internationalexpansion() {
                     {/* CTA Buttons */}
                     <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
                         {/* Primary */}
-                        <button
+                        <Link href="/get-local-number"
                             className="h-12 px-8 rounded-full
                 bg-white
                 text-[#123533]
@@ -1153,10 +1154,10 @@ export default function Internationalexpansion() {
                 transition-all duration-300"
                         >
                             Start Expanding with a Local Number
-                        </button>
+                        </Link>
 
                         {/* Secondary */}
-                        <button
+                        <Link href="/global-coverage"
                             className="h-12 px-8 rounded-full
                 border border-white/20
                 bg-white/5
@@ -1167,10 +1168,10 @@ export default function Internationalexpansion() {
                 transition-all duration-300"
                         >
                             Explore Global Coverage
-                        </button>
+                        </Link>
 
                         {/* Third */}
-                        <button
+                        <Link href="/pricing#core-plans"
                             className="h-12 px-8 rounded-full
                 border border-white/20
                 bg-white/5
@@ -1181,12 +1182,12 @@ export default function Internationalexpansion() {
                 transition-all duration-300"
                         >
                             See Pricing
-                        </button>
+                        </Link>
                     </div>
 
                     {/* Bottom Pill */}
                     <div className="mt-10 flex justify-center">
-                        <button
+                        <Link href="/switch-from-skype"
                             className="inline-flex items-center gap-3
                 rounded-full
                 border border-white/10
@@ -1206,7 +1207,7 @@ export default function Internationalexpansion() {
                                 Switch from Skype
                                 <FiArrowRight size={15} />
                             </span>
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>

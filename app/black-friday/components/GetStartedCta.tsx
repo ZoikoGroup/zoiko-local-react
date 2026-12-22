@@ -7,7 +7,7 @@ const CONTENT = {
   description:
     "Build a stronger local presence and explore communications solutions designed for U.S. businesses — with Black Friday savings on eligible plans.",
   primaryCta: { label: "Find a U.S. number", href: "/us-local-phone-numbers" },
-  secondaryCta: { label: "Talk to Sales", href: "/contact-sales" },
+  secondaryCta: { label: "Talk to Sales", href: "/contact-sales#request-sales-consultation" },
   disclaimer:
     "Black Friday pricing is proposed and subject to approval and an inventory/billing check. Number charges, carrier fees and usage are excluded unless specifically approved.",
 } as const;

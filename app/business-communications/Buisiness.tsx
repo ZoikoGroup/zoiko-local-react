@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import type { IconType } from "react-icons";
 import {
   FiCheck, FiCheckCircle, FiCheckSquare,
@@ -167,9 +168,9 @@ const comparison = [
 ];
 
 const plans = [
-  { title: "Business Starter", desc: "Simple local presence and essential calling.", cta: "View Pricing", popular: false, href: "/pricing" },
-  { title: "Business Growth", desc: "Teams that need routing, video and collaboration.", cta: "Compare Plans", popular: true, href: "/pricing" },
-  { title: "Business Advanced", desc: "AI Receptionist, multi-location and higher-control workflows.", cta: "Talk to Sales", popular: false, href: "/contact-sales" },
+  { title: "Business Starter", desc: "Simple local presence and essential calling.", cta: "View Pricing", popular: false, href: "/pricing#core-plans" },
+  { title: "Business Growth", desc: "Teams that need routing, video and collaboration.", cta: "Compare Plans", popular: true, href: "/pricing#core-plans" },
+  { title: "Business Advanced", desc: "AI Receptionist, multi-location and higher-control workflows.", cta: "Talk to Sales", popular: false, href: "/contact-sales#request-sales-consultation" },
 ];
 
 const proof: { title: string; desc: string; icon: IconType }[] = [
@@ -217,13 +218,13 @@ function Business() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="/start-free" >
-              <button className={coralBtn}>Start Free →</button>
+              <Link href="/start-free#start-form" className={coralBtn}>Start Free →</Link>
             </a>
-            <a href="/contact-sales" >
-              <button className={outlineBtn}>Talk to Sales</button>
+            <a href="/contact-sales#request-sales-consultation" >
+              <Link href="/contact-sales#request-sales-consultation" className={outlineBtn}>Talk to Sales</Link>
             </a>
             <a href="/switch-from-skype" >
-              <button className={outlineBtn}>Switch from Skype</button>
+              <Link href="/switch-from-skype" className={outlineBtn}>Switch from Skype</Link>
             </a>
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
@@ -337,8 +338,8 @@ function Business() {
             })}
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-           <a href="/pricing"> <button className={outlineBtn}>Compare Plans</button></a>
-           <a href="/contact-sales"> <button className={outlineBtn}>Talk to Sales</button></a>
+           <Link href="/pricing#core-plans" className={outlineBtn}>Compare Plans</Link>
+           <Link href="/contact-sales#request-sales-consultation" className={outlineBtn}>Talk to Sales</Link>
           </div>
         </div>
       </section>
@@ -368,7 +369,7 @@ function Business() {
             capabilities are not implied without confirmation.
           </p>
           <div className="mt-8 flex justify-center">
-           <a href="/get-local-number"> <button className={coralBtn}>Explore Local Numbers</button></a>
+           <a href="/get-local-number" className={coralBtn}>Explore Local Numbers</a>
           </div>
         </div>
       </section>
@@ -392,7 +393,7 @@ function Business() {
                 </li>
               ))}
             </ul>
-           <a href="/calling"> <button className={`${coralBtn} mt-7`}>Explore Calling</button></a>
+           <a href="/calling" className={`${coralBtn} mt-7`}>Explore Calling</a>
           </div>
           <div className={card}>
             <div className="mb-4 flex items-center gap-2 text-sm font-bold dark:text-white">
@@ -456,9 +457,7 @@ function Business() {
                 </li>
               ))}
             </ul>
-            <a href="/video">
-              <button className={`${coralBtn} mt-7`}>Explore Video</button>
-            </a>
+            <a href="/video" className={`${coralBtn} mt-7`}>Explore Video</a>
           </div>
         </div>
       </section>
@@ -482,7 +481,7 @@ function Business() {
                 </li>
               ))}
             </ul>
-           <a href="/ai-receptionist"><button className={`${coralBtn} mt-7`}>Explore AI Receptionist</button></a>
+           <Link href="/ai-receptionist" className={`${coralBtn} mt-7`}>Explore AI Receptionist</Link>
           </div>
           <div className={card}>
             <div className="mb-4 flex items-center gap-2 text-sm font-bold dark:text-white">
@@ -548,7 +547,7 @@ function Business() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-           <a href="usecase"><button className={outlineBtn}>Find My Business Use Case</button></a>
+           <a href="usecase" className={outlineBtn}>Find My Business Use Case</a>
           </div>
         </div>
       </section>
@@ -599,7 +598,7 @@ function Business() {
                 </li>
               ))}
             </ul>
-            <button className={`${coralBtn} mt-7`}>Plan Multi-Location Setup</button>
+            <Link href="/contact-sales#request-sales-consultation" className={`${coralBtn} mt-7`}>Plan Multi-Location Setup</Link>
             <p className="mt-4 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
               Locations shown are illustrative. Availability varies by country and number type.
             </p>
@@ -625,9 +624,7 @@ function Business() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <a href="/contact-support">
-              <button className={outlineBtn}>Review Business Controls</button>
-            </a>
+            <a href="/contact-support" className={outlineBtn}>Review Business Controls</a>
           </div>
         </div>
       </section>
@@ -665,12 +662,8 @@ function Business() {
             by Microsoft.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="/switch-from-skype">
-              <button className={coralBtn}>Switch from Skype</button>
-            </a>
-            <a href="/contact-support">
-              <button className={outlineBtn}>Talk to Migration Specialist</button>
-            </a>
+            <Link href="/switch-from-skype" className={coralBtn}>Switch from Skype</Link>
+            <a href="/contact-support" className={outlineBtn}>Talk to Migration Specialist</a>
           </div>
         </div>
       </section>
@@ -698,7 +691,7 @@ function Business() {
                 )}
                 <h3 className="text-xl font-bold dark:text-white">{p.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{p.desc}</p>
-               <a href={p.href}><button className={`mt-7 w-full text-center ${p.popular ? coralBtn + " justify-center" : outlineBtn}`}>{p.cta}</button></a>
+                <Link href={p.href} className={`mt-7 w-full text-center ${p.popular ? coralBtn + " justify-center" : outlineBtn}`}>{p.cta}</Link>
               </div>
             ))}
           </div>
@@ -774,9 +767,9 @@ function Business() {
             give your team one smarter way to manage customer conversations.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="/start-free"><button className={coralBtn}>Start Free</button></a>
-            <a href="/contact-sales"><button className={outlineBtnDark}>Talk to Sales</button></a>
-            <a href="/switch-from-skype"><button className={outlineBtnDark}>Switch from Skype</button></a>
+            <Link href="/start-free#start-form" className={coralBtn}>Start Free</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineBtnDark}>Talk to Sales</Link>
+            <Link href="/switch-from-skype" className={outlineBtnDark}>Switch from Skype</Link>
           </div>
         </div>
       </section>

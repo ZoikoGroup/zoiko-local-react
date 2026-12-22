@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import {
   FiCheck, FiPhone, FiMapPin, FiUsers, FiClock, FiGlobe,
   FiShield, FiVideo, FiCornerDownRight, FiTrendingUp,
@@ -172,8 +173,8 @@ function FounderLedBusiness() {
               with the company.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-             <a href="/local-business-number"> <button className={coralBtn}>Get Your Business Number</button></a>
-             <a href="/pricing"> <button className={lightBtn}>See Pricing</button></a>
+             <a href="/local-business-number" className={coralBtn}>Get Your Business Number</a>
+             <Link href="/pricing#core-plans" className={lightBtn}>See Pricing</Link>
             </div>
             <a href="/ai-receptionist" className="mt-4 inline-block text-sm font-semibold text-[#d9603f] hover:underline">Explore AI Receptionist →</a>
             <div className="mt-5 flex max-w-md items-center justify-between gap-4 rounded-2xl bg-white px-5 py-4 text-sm shadow-sm ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
@@ -277,7 +278,7 @@ function FounderLedBusiness() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <a href="/local-business-number"> <button className={coralBtn}>Get Your Business Number</button></a>
+            <a href="/local-business-number" className={coralBtn}>Get Your Business Number</a>
           </div>
         </div>
       </section>
@@ -349,7 +350,7 @@ function FounderLedBusiness() {
               </div>
             ))}
             <div className="bg-[#f3efe7] py-6 text-center dark:bg-gray-800">
-              <a href="/local-business-number"> <button className={coralBtn}>Separate Personal and Business Calls</button></a>
+              <a href="/local-business-number" className={coralBtn}>Separate Personal and Business Calls</a>
             </div>
           </div>
         </div>
@@ -368,7 +369,7 @@ function FounderLedBusiness() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <a href="/pricing"> <button className={coralBtn}>See Pricing</button></a>
+            <Link href="/pricing#core-plans" className={coralBtn}>See Pricing</Link>
           </div>
         </div>
       </section>
@@ -395,7 +396,7 @@ function FounderLedBusiness() {
             ))}
           </div>
           <div className="mt-8 flex justify-center">
-            <a href="/global-coverage"> <button className={lightBtn}>Explore Global Coverage</button></a>
+            <Link href="/global-coverage" className={lightBtn}>Explore Global Coverage</Link>
           </div>
         </div>
       </section>
@@ -435,9 +436,9 @@ function FounderLedBusiness() {
             Get a professional business number, separate personal and work calls, and give customers a trusted way to reach you from day one.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="/local-business-number"> <button className={lightBtn}>Get Your Business Number</button></a>
-            <a href="/pricing"> <button className={outlineDarkBtn}>See Pricing</button></a>
-            <a href="/ai-receptionist"> <button className={outlineDarkBtn}>Explore AI Receptionist</button></a>
+            <a href="/local-business-number" className={lightBtn}>Get Your Business Number</a>
+            <Link href="/pricing#core-plans" className={outlineDarkBtn}>See Pricing</Link>
+            <Link href="/ai-receptionist" className={outlineDarkBtn}>Explore AI Receptionist</Link>
           </div>
           <p className="mt-6 text-sm text-white/70">
             Replacing Skype Number?{" "}

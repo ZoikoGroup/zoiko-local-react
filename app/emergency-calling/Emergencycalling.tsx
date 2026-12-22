@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Faq from '../Components/Faq';
 
 const emergencyInfo = [
@@ -106,8 +107,7 @@ export default function Emergencycalling() {
                         <div className="mt-10 flex flex-col sm:flex-row gap-4">
 
                             {/* Primary */}
-                       <a href="/virtual-phone-numbers">
-                            <button
+                       <a href="/virtual-phone-numbers"
                                 className="h-12 px-8 rounded-xl
                     bg-[#EB643F]
                     text-white
@@ -121,11 +121,10 @@ export default function Emergencycalling() {
 
                                 Read the details →
 
-                            </button></a>
+                            </a>
 
                             {/* Secondary */}
-                          <a href="/contact-support">
-                            <button
+                          <Link href="/contact-support"
                                 className="h-12 px-8 rounded-xl
                     border border-[#0F6660]
                     dark:border-slate-600
@@ -142,7 +141,7 @@ export default function Emergencycalling() {
 
                                 Contact Support
 
-                            </button></a>
+                            </Link>
 
                         </div>
 
@@ -252,7 +251,7 @@ export default function Emergencycalling() {
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
 
                                 {/* Primary */}
-                          <a href="/contact-support">      <button
+                          <Link href="/contact-support"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -265,10 +264,10 @@ export default function Emergencycalling() {
                                 >
 
                                     Contact Support →
-                                </button></a>
+                                </Link>
 
                                 {/* Secondary */}
-                            <a href="/contact-us">    <button
+                            <a href="/contact-us"
                                     className="h-12 px-8 rounded-xl
                         border border-white/25
                         text-white
@@ -280,7 +279,7 @@ export default function Emergencycalling() {
                                 >
 
                                     Find Help
-                                </button></a>
+                                </a>
                             </div>
                         </div>
                     </div>

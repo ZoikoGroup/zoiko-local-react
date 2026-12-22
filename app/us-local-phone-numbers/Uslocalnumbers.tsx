@@ -230,12 +230,11 @@ export default function UsLocalNumbers() {
                 placeholder="e.g. Austin, Texas, or 512"
                 className="h-12 flex-1 rounded-full border border-[#E6DFD1] bg-[#FBF8F1] px-5 text-[13.5px] text-[#1A1A17] placeholder:text-[#A79C86] focus:border-[#D24A22] focus:outline-none"
               />
-              <button
-                type="button"
+              <Link href="/get-local-number"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D24A22] px-7 text-[14px] font-semibold text-white transition hover:bg-[#B23C1A]"
               >
                 <FiSearch aria-hidden /> Search numbers
-              </button>
+              </Link>
             </div>
 
             <p className="mt-3 text-[12.5px] text-[#5C5C55]">
@@ -384,12 +383,11 @@ export default function UsLocalNumbers() {
 
                 <span className="ml-auto flex items-center gap-4">
                   <span className="text-[12.5px] text-[#5C5C55]">{n.price}</span>
-                  <button
-                    type="button"
+                  <Link href="/start-free#start-form"
                     className="h-9 rounded-full border border-[#1A1A17] px-5 text-[12.5px] font-semibold text-[#1A1A17] transition hover:bg-[#1A1A17] hover:text-white"
                   >
                     Select
-                  </button>
+                  </Link>
                 </span>
               </li>
             ))}
@@ -424,14 +422,11 @@ export default function UsLocalNumbers() {
                   "Your current service stays active until the transfer completes.",
                 ]}
               />
-              <a href="/number-porting">
-                <button
-                  type="button"
+              <a href="/number-porting"
                   className="mt-6 h-12 w-full rounded-full bg-[#D24A22] text-[14px] font-semibold text-white transition hover:bg-[#B23C1A]"
                 >
                   Check portability
-                </button>
-              </a>
+                </a>
             </div>
           </div>
         </div>
