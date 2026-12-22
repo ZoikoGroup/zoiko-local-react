@@ -843,12 +843,11 @@ export default function PressNewsroom() {
               are opt-in and separate from press correspondence.
             </p>
 
-            <button
-              type="button"
+            <a href="mailto:press@zoikolocal.com?subject=Media%20inquiry%20-%20Zoiko%20Local"
               className="mt-5 h-12 w-full rounded-full bg-[#E85D3C] text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]"
             >
               Send media inquiry
-            </button>
+            </a>
           </div>
         </div>
       </section>

@@ -397,12 +397,11 @@ export default function Careers() {
                 </select>
               </div>
 
-              <button
-                type="button"
+              <Link href="/contact-us"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0E3A32] px-6 text-[13.5px] font-semibold text-white transition hover:bg-[#0B2E2A]"
               >
                 <FiSearch aria-hidden /> Search
-              </button>
+              </Link>
             </div>
           </div>
 

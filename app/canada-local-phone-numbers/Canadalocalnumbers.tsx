@@ -284,13 +284,12 @@ export default function CanadaLocalNumbers() {
                   />
                 </div>
 
-                <button
-                  type="button"
+                <Link href="/get-local-number"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#D24A22] px-7 text-[13px] font-semibold text-white transition hover:bg-[#B23C1A]"
                 >
                   Search numbers
                   <FiArrowRight aria-hidden />
-                </button>
+                </Link>
               </div>
 
               {/* Suggestions */}
@@ -454,12 +453,11 @@ export default function CanadaLocalNumbers() {
 
                 <span className="ml-auto flex items-center gap-4">
                   <span className="text-[12.5px] text-[#5C5C55]">{n.price}</span>
-                  <button
-                    type="button"
+                  <Link href="/start-free#start-form"
                     className="h-9 rounded-full border border-[#1A1A17] px-5 text-[12.5px] font-semibold text-[#1A1A17] transition hover:bg-[#1A1A17] hover:text-white"
                   >
                     Select
-                  </button>
+                  </Link>
                 </span>
               </li>
             ))}
@@ -503,12 +501,11 @@ export default function CanadaLocalNumbers() {
                 ))}
               </ul>
               <Link href="/number-porting">
-                <button
-                  type="button"
+                <Link href="/number-porting"
                   className="mt-6 h-12 w-full rounded-full bg-[#D24A22] text-[14px] font-semibold text-white transition hover:bg-[#B23C1A]"
                 >
                   Check portability
-                </button>
+                </Link>
               </Link>
             </div>
           </div>

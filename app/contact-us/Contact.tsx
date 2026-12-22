@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import {
   FiArrowRight, FiCheck, FiPlus, FiMinus,
   FiMapPin, FiRefreshCw, FiPhoneCall, FiUsers, FiSettings, FiGitBranch,
@@ -143,9 +144,9 @@ export default function Contact() {
             communication workflows for your team.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={coralBtn}>Request Sales Consultation <FiArrowRight /></button>
-            <button className={outlineBtn}>Build My Migration Plan</button>
-            <button className={outlineBtn}>Check Number Availability</button>
+            <Link href="/contact-sales#request-sales-consultation" className={coralBtn}>Request Sales Consultation <FiArrowRight /></Link>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineBtn}>Build My Migration Plan</Link>
+            <Link href="/get-local-number" className={outlineBtn}>Check Number Availability</Link>
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
             {heroChecks.map((c) => (
@@ -218,7 +219,7 @@ export default function Contact() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <button className={coralBtn}>Build My Migration Plan <FiArrowRight /></button>
+            <Link href="/contact-sales#request-sales-consultation" className={coralBtn}>Build My Migration Plan <FiArrowRight /></Link>
           </div>
         </div>
       </section>
@@ -421,9 +422,9 @@ export default function Contact() {
               Zoiko Local Sales can help you choose the right path.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button className={coralBtn}>Request Sales Consultation <FiArrowRight /></button>
-              <button className={outlineBtnDark}>Build My Migration Plan</button>
-              <button className={outlineBtnDark}>Check Number Availability</button>
+              <Link href="/contact-sales#request-sales-consultation" className={coralBtn}>Request Sales Consultation <FiArrowRight /></Link>
+              <Link href="/contact-sales#request-sales-consultation" className={outlineBtnDark}>Build My Migration Plan</Link>
+              <Link href="/get-local-number" className={outlineBtnDark}>Check Number Availability</Link>
             </div>
           </div>
         </div>

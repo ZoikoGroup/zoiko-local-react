@@ -162,7 +162,7 @@ export default function Africa() {
                             {/* Buttons */}
 
                             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-                                <button
+                                <Link href="/global-coverage"
                                     className="py-3 px-6 rounded-xl
                         bg-[#EB643F]
                         text-white text-sm md:text-base
@@ -173,9 +173,9 @@ export default function Africa() {
                                 >
 
                                     Explore Africa Coverage →
-                                </button>
+                                </Link>
 
-                              <a href="/get-local-number">  <button
+                              <Link href="/get-local-number"
                                     className="py-3 px-6 rounded-xl
                         border border-[#0F6660]
                         dark:border-slate-600
@@ -190,7 +190,7 @@ export default function Africa() {
                                 >
 
                                     Check Number Availability
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Helper Link */}
@@ -337,10 +337,10 @@ export default function Africa() {
                                 <p className="mt-5 text-[15px] leading-7 text-gray-500 dark:text-gray-400">
                                     {market.description}
                                 </p>
-                             <a href="/get-local-number">   <button className="mt-8 text-[#EB643F] font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                             <a href="/get-local-number" className="mt-8 text-[#EB643F] font-semibold flex items-center gap-2 hover:gap-3 transition-all">
                                     {market.action}
                                     <FiArrowRight />
-                                </button></a>
+                                </a>
                             </div>
                         ))}
                     </div>
@@ -528,7 +528,7 @@ export default function Africa() {
 
                         {/* Primary */}
 <Link href="/contact-support">
-                        <button
+                        <Link href="/contact-sales#request-sales-consultation"
                             className="h-12 px-8 rounded-xl
                 bg-[#EB643F]
                 text-white
@@ -540,11 +540,11 @@ export default function Africa() {
 
                             Request a Market →
 
-                        </button>
+                        </Link>
 </Link>
                         {/* Secondary */}
-<Link href="/contact-sales">
-                        <button
+<Link href="/contact-sales#request-sales-consultation">
+                        <Link href="/contact-sales#request-sales-consultation"
                             className="h-12 px-8 rounded-xl
                 border border-[#0F6660]
                 dark:border-slate-600
@@ -560,7 +560,7 @@ export default function Africa() {
 
                             Talk to Sales
 
-                        </button>
+                        </Link>
 </Link>
                     </div>
 
@@ -683,7 +683,7 @@ export default function Africa() {
 
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                                 {/* Primary */}
-                                <button
+                                <Link href="/global-coverage"
                                     className="h-12 px-8 rounded-xl
                                     bg-[#EB643F]
                                     text-white
@@ -695,10 +695,10 @@ export default function Africa() {
                                 >
 
                                     Explore Africa Coverage  →
-                                </button>
+                                </Link>
 
                                 {/* Secondary */}
-                                <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                                     bg-white
                                     text-[#123533]
@@ -709,10 +709,10 @@ export default function Africa() {
                                 >
 
                                     Request a Market
-                                </button>
+                                </Link>
 
                                 {/* Outline */}
-                                <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                                     border border-white/25
                                     text-white
@@ -724,7 +724,7 @@ export default function Africa() {
                                 >
 
                                     Talk to Sales
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Footer Text */}

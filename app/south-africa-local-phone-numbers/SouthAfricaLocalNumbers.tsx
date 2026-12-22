@@ -427,12 +427,11 @@ export default function SouthAfricaLocalNumbers() {
                 placeholder="Search by city, province, or dialing code — e.g. Johannesburg or 011"
                 className="h-12 flex-1 rounded-lg border border-[#E4E0D6] bg-white px-4 text-[13.5px] text-[#16130F] placeholder:text-[#A79C86] focus:border-[#E85D3C] focus:outline-none"
               />
-              <button
-                type="button"
+              <Link href="/get-local-number"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#E85D3C] px-7 text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]"
               >
                 <FiSearch aria-hidden /> Search numbers
-              </button>
+              </Link>
             </div>
 
             <p className="mt-4 text-[11.5px] leading-5 text-[#8C8271]">
@@ -592,9 +591,9 @@ export default function SouthAfricaLocalNumbers() {
                       <Tag label={r.status} tone={r.status === "Available" ? "ok" : "danger"} />
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <button className="rounded-full bg-[#16130F] px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-black">
+                      <Link href="/start-free#start-form" className="rounded-full bg-[#16130F] px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-black">
                         Select
-                      </button>
+                      </Link>
                     </td>
                   </tr>
                 ))}
@@ -623,7 +622,7 @@ export default function SouthAfricaLocalNumbers() {
             </div>
             <div className="flex shrink-0 gap-3">
               <Link
-                href="/pricing"
+                href="/pricing#core-plans"
                 className="inline-flex h-11 items-center justify-center rounded-lg bg-[#E85D3C] px-6 text-[13.5px] font-semibold text-white transition hover:bg-[#D14C2C]"
               >
                 Compare plans
@@ -662,9 +661,9 @@ export default function SouthAfricaLocalNumbers() {
                   placeholder="Enter your South African number"
                   className="h-12 flex-1 rounded-lg border border-[#E4E0D6] bg-white px-4 text-[13.5px] text-[#16130F] placeholder:text-[#A79C86] focus:border-[#E85D3C] focus:outline-none"
                 />
-                <button className="inline-flex h-12 items-center justify-center rounded-lg bg-[#E85D3C] px-7 text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]">
+                <Link href="/number-porting" className="inline-flex h-12 items-center justify-center rounded-lg bg-[#E85D3C] px-7 text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]">
                   Check
-                </button>
+                </Link>
               </div>
               <p className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#F3CFC0] bg-[#FCEAE5] px-4 py-3 text-[11.5px] leading-5 text-[#B0432A]">
                 <FiAlertCircle className="mt-0.5 shrink-0" aria-hidden />

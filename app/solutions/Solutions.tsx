@@ -46,7 +46,7 @@ const accomplishItems = [
 const notSureCards = [
   { icon: FiBriefcase, label: "Find numbers for my business", href: "/for-business" },
   { icon: FiGlobe,     label: "Expand to new markets",        href: "/international-expansion" },
-  { icon: FiShield,    label: "Identify the best solution",   href: "/contact-sales" },
+  { icon: FiShield,    label: "Identify the best solution",   href: "/contact-sales#request-sales-consultation" },
 ];
 
 const outcomes = [
@@ -97,7 +97,7 @@ const outcomes = [
   {
     tag: "For the ambitious company",
     title: "Sales & Onboarding",
-    href: "/contact-sales",
+    href: "/contact-sales#request-sales-consultation",
     checks: [
       "Dedicated sales line",
       "Route inbound by intent",
@@ -153,7 +153,7 @@ const splitSections = [
       "Available to UK & international accounts",
     ],
     primaryCta: { label: "Search local numbers", href: "/get-local-number" },
-    secondaryCta: { label: "See pricing", href: "/pricing" },
+    secondaryCta: { label: "See pricing", href: "/pricing#core-plans" },
     image: "/images/solutions/local-trust.png",
     imageAlt: "Professional working at desk",
     imageBadge: { icon: FiMapPin, label: "Local number active" },
@@ -172,7 +172,7 @@ const splitSections = [
       "Available for diaspora founders too",
     ],
     primaryCta: { label: "Explore global coverage", href: "/global-coverage" },
-    secondaryCta: { label: "Talk to Sales", href: "/contact-sales" },
+    secondaryCta: { label: "Talk to Sales", href: "/contact-sales#request-sales-consultation" },
     image: "/images/solutions/global-market.png",
     imageAlt: "Map and compass on a desk",
     imageBadge: { icon: FiGlobe, label: "Sound local" },
@@ -191,7 +191,7 @@ const splitSections = [
       "Works across cities, countries, and time zones",
     ],
     primaryCta: { label: "Explore remote teams", href: "/remote-teams" },
-    secondaryCta: { label: "View plans", href: "/pricing" },
+    secondaryCta: { label: "View plans", href: "/pricing#core-plans" },
     image: "/images/solutions/team-hands.png",
     imageAlt: "Team joining hands together",
     imageBadge: { icon: FiUsers, label: "Team routing active" },
@@ -323,7 +323,7 @@ export default function Solutions() {
               ].map((c) => <Check key={c}>{c}</Check>)}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/pricing" className={coralBtn}>
+              <Link href="/pricing#core-plans" className={coralBtn}>
                 Find your solution <FiArrowRight size={14} />
               </Link>
               <Link href="/get-local-number" className={outlineBtn}>
@@ -397,7 +397,7 @@ export default function Solutions() {
               );
             })}
           </div>
-          <Link href="/contact-sales" className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#f4a07a] hover:underline">
+          <Link href="/contact-sales#request-sales-consultation" className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#f4a07a] hover:underline">
             Talk to a solutions specialist <FiArrowRight size={13} />
           </Link>
         </div>
@@ -545,7 +545,7 @@ export default function Solutions() {
             <Link href="/platform" className={coralBtn}>
               Explore the platform <FiArrowRight size={13} />
             </Link>
-            <Link href="/pricing" className={outlineBtn}>
+            <Link href="/pricing#core-plans" className={outlineBtn}>
               Compare plans
             </Link>
           </div>
@@ -580,7 +580,7 @@ export default function Solutions() {
               <Link href="/get-local-number" className={coralBtn}>
                 Start here <FiArrowRight size={13} />
               </Link>
-              <Link href="/pricing" className={outlineBtn}>
+              <Link href="/pricing#core-plans" className={outlineBtn}>
                 Compare plans
               </Link>
             </div>
@@ -658,7 +658,7 @@ export default function Solutions() {
             <Link href="/get-local-number" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-[14px] font-semibold text-[#d9603f] transition hover:bg-gray-50">
               Find a local number <FiArrowRight size={14} />
             </Link>
-            <Link href="/contact-sales" className={outlineDark}>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineDark}>
               Talk to Sales
             </Link>
           </div>

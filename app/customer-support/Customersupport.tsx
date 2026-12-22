@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import {
   FiCheck, FiPhone, FiMapPin, FiUsers, FiClock, FiGlobe,
   FiShield, FiVideo, FiCornerDownRight, FiTrendingUp,
@@ -194,10 +195,10 @@ function CustomerSupport() {
               support when no one is available.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="local-business-number"> <button className={coralBtn}>Set Up a Support Number</button></a>
-              <a href="ai-receptionist"> <button className={lightBtn}>Explore AI Receptionist</button></a>
+              <Link href="/number-porting" className={coralBtn}>Set Up a Support Number</Link>
+              <Link href="/ai-receptionist" className={lightBtn}>Explore AI Receptionist</Link>
             </div>
-            <a href="/pricing" className="mt-4 inline-block text-sm font-semibold text-[#d9603f] hover:underline">See Pricing →</a>
+            <a href="/pricing#core-plans" className="mt-4 inline-block text-sm font-semibold text-[#d9603f] hover:underline">See Pricing →</a>
             <div className="mt-5 flex max-w-md items-center justify-between gap-4 rounded-2xl bg-white px-5 py-4 text-sm shadow-sm ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
               <span className="text-gray-600 dark:text-gray-400">Replacing Skype Number for customer support?</span>
               <a href="/switch-from-skype" className="shrink-0 font-semibold text-[#d9603f] hover:underline">Switch from Skype →</a>
@@ -299,7 +300,7 @@ function CustomerSupport() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-           <a href="/local-business-number"> <button className={coralBtn}>Set Up a Support Number</button></a>
+           <Link href="/number-porting" className={coralBtn}>Set Up a Support Number</Link>
           </div>
         </div>
       </section>
@@ -318,7 +319,7 @@ function CustomerSupport() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-           <a href="/ai-receptionist"> <button className={lightBtn}>Explore AI Receptionist</button></a>
+           <Link href="/ai-receptionist" className={lightBtn}>Explore AI Receptionist</Link>
           </div>
         </div>
       </section>
@@ -376,7 +377,7 @@ function CustomerSupport() {
               </div>
             ))}
             <div className="bg-[#f3efe7] py-6 text-center dark:bg-gray-800">
-             <a href="/local-business-number"><button className={coralBtn}>Give Customers a Support Number They Can Trust</button></a>
+             <Link href="/number-porting" className={coralBtn}>Give Customers a Support Number They Can Trust</Link>
             </div>
           </div>
         </div>
@@ -419,8 +420,8 @@ function CustomerSupport() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="/global-coverage"> <button className={lightBtn}>Explore Global Coverage</button></a>
-            <a href="/resources"> <button className={outlineDarkBtn}>Request a Market</button></a>
+            <Link href="/global-coverage" className={lightBtn}>Explore Global Coverage</Link>
+            <Link href="/contact-sales#request-sales-consultation" className={outlineDarkBtn}>Request a Market</Link>
           </div>
         </div>
       </section>
@@ -442,7 +443,7 @@ function CustomerSupport() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <a href="/pricing"> <button className={coralBtn}>See Pricing</button></a>
+            <Link href="/pricing#core-plans" className={coralBtn}>See Pricing</Link>
           </div>
         </div>
       </section>
@@ -482,9 +483,9 @@ function CustomerSupport() {
             Give customers a trusted support number, route calls to the right team, and capture inquiries when no one is available.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-           <a href="/local-business-number"> <button className={lightBtn}>Set Up a Support Number</button></a>
-            <a href="/ai-receptionist"> <button className={outlineDarkBtn}>Explore AI Receptionist</button></a>
-            <a href="/pricing"> <button className={outlineDarkBtn}>See Pricing</button></a>
+           <Link href="/number-porting" className={lightBtn}>Set Up a Support Number</Link>
+            <Link href="/ai-receptionist" className={outlineDarkBtn}>Explore AI Receptionist</Link>
+            <Link href="/pricing#core-plans" className={outlineDarkBtn}>See Pricing</Link>
           </div>
           <p className="mt-6 text-sm text-white/70">
             Replacing Skype Number?{" "}

@@ -214,14 +214,14 @@ export default function UnitedKingdom() {
             <div className="mt-8 flex flex-wrap gap-3">
 
               <Link href="#get-a-uk-number">
-                <button className="inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
+                <Link href="/get-local-number" className="inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
                   Get a UK Number <FiArrowRight size={14} />
-                </button>
+                </Link>
               </Link>
-              <Link href="/pricing">
-                <button className="inline-flex items-center gap-2 rounded-full border border-[#1c2b26]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#1c2b26] transition hover:bg-gray-50 dark:border-white/20 dark:bg-gray-800 dark:text-white">
+              <Link href="/pricing#core-plans">
+                <Link href="/pricing#core-plans" className="inline-flex items-center gap-2 rounded-full border border-[#1c2b26]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#1c2b26] transition hover:bg-gray-50 dark:border-white/20 dark:bg-gray-800 dark:text-white">
                   See Pricing
-                </button>
+                </Link>
               </Link>
             </div>
           </div>
@@ -348,9 +348,9 @@ export default function UnitedKingdom() {
                   <span className="flex items-center gap-1.5 text-[12.5px] text-[#1f8a6b]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#1f8a6b]" /> Available
                   </span>
-                  <button className="rounded-lg bg-[#d9603f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#c25030]">
+                  <Link href="/start-free#start-form" className="rounded-lg bg-[#d9603f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#c25030]">
                     Select
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -359,9 +359,9 @@ export default function UnitedKingdom() {
             <p className="text-[13px] text-gray-500 dark:text-gray-400">
               Showing sample availability. Search all UK numbers →
             </p>
-            <button className="text-[13px] font-semibold text-[#d9603f] hover:underline">
+            <Link href="/get-local-number" className="text-[13px] font-semibold text-[#d9603f] hover:underline">
               Search all numbers
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -408,9 +408,9 @@ export default function UnitedKingdom() {
               ].map((c) => <Check key={c}>{c}</Check>)}
             </ul>
             <Link href="/calling">
-              <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
+              <Link href="/calling" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
                 Explore Calling <FiArrowRight size={14} />
-              </button>
+              </Link>
             </Link>
           </div>
         </div>
@@ -459,9 +459,9 @@ export default function UnitedKingdom() {
                   Teach your kids emergency info with{" "}
                   <span className="text-[#f4a07a]">Sesame Street&apos;s Let&apos;s Get Ready App.</span>
                 </h3>
-                <button className="mt-5 rounded-full bg-[#d9603f] px-6 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#c25030]">
+                <Link href="/emergency-calling" className="mt-5 rounded-full bg-[#d9603f] px-6 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#c25030]">
                   Learn more about 999 on call
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -521,9 +521,9 @@ export default function UnitedKingdom() {
                 );
               })}
             </div>
-            <button className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
+            <Link href="/get-local-number" className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#d9603f] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c25030]">
               Get a UK Number <FiArrowRight size={14} />
-            </button>
+            </Link>
           </div>
 
           {/* Image */}
@@ -584,14 +584,14 @@ export default function UnitedKingdom() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="#get-a-uk-number">
-              <button className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-[14px] font-semibold text-[#d9603f] transition hover:bg-gray-50">
+              <Link href="/get-local-number" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-[14px] font-semibold text-[#d9603f] transition hover:bg-gray-50">
                 Find a UK Number <FiArrowRight size={14} />
-              </button>
+              </Link>
             </Link>
-            <Link href="/contact-sales">
-              <button className="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-[14px] font-semibold text-white transition hover:bg-white/10">
+            <Link href="/contact-sales#request-sales-consultation">
+              <Link href="/contact-sales#request-sales-consultation" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-[14px] font-semibold text-white transition hover:bg-white/10">
                 Talk to Sales
-              </button>
+              </Link>
             </Link>
           </div>
           <p className="mt-6 text-[12.5px] text-white/60">

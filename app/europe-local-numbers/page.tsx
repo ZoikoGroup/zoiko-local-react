@@ -302,12 +302,11 @@ export default function EuropeLocalNumbers() {
                 placeholder="Search by country name or code, e.g. Germany or +49"
                 className="h-12 flex-1 rounded-full border border-[#E6DFD1] bg-white px-5 text-[13.5px] text-[#0E2A21] placeholder:text-[#A79C86] focus:border-[#E85D3C] focus:outline-none"
               />
-              <button
-                type="button"
+              <Link href="/get-local-number"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#E85D3C] px-7 text-[14px] font-semibold text-white transition hover:bg-[#D14C2C]"
               >
                 <FiSearch aria-hidden /> Search
-              </button>
+              </Link>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by region">

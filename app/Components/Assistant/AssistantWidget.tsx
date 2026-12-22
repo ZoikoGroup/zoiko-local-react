@@ -10,19 +10,22 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
-  FiAlertTriangle,
-  FiArrowRight,
-  FiCheck,
-  FiCopy,
+  FiArrowUp,
+  FiChevronDown,
   FiExternalLink,
-  FiLock,
-  FiLogOut,
-  FiMessageSquare,
+  FiMinus,
+  FiPhone,
   FiPlus,
-  FiSend,
-  FiTrash2,
   FiX,
 } from "react-icons/fi";
+import {
+  HiOutlineChatAlt2,
+  HiOutlineGlobeAlt,
+  HiOutlineSparkles,
+  HiOutlineSwitchHorizontal,
+  HiOutlineUserGroup,
+  HiOutlineViewGrid,
+} from "react-icons/hi";
 import Image from "next/image";
 import { ApiError } from "@/lib/api";
 import {
@@ -46,732 +49,754 @@ const MAX_TEXT = 2000;
 const FALLBACK_BOOTSTRAP: Bootstrap = {
   enabled: true,
   assistant_name: "Zoiko Local Assistant",
-  ai_disclosure:
-    "This assistant is automated and uses approved Zoiko Local data. It is not a live agent and cannot place calls, change your account, take payments, or confirm live number availability.",
-  safety_notice:
-    "Zoiko Local numbers are not a replacement for emergency calling. In an emergency, contact your local emergency number (such as 911, 112, or 999) directly.",
-  content_version: "offline-fallback",
+  ai_disclosure: "AI assistant for general guidance.",
+  safety_notice: "Do not share passwords, OTPs, or payment details.",
+  content_version: "local-fallback",
   supported_locales: ["en-US"],
   default_locale: "en-US",
-  privacy_url: "/zoiko-local-privacy-policy",
+  privacy_url: "/privacy-policy",
   actions: [
-    {
-      intent_id: "NUMBER_DISCOVERY",
-      title: "Find a local number",
-      description: "Explore countries, number types and verification before buying.",
-    },
-    {
-      intent_id: "RECEPTIONIST_OVERVIEW",
-      title: "Explore the AI Receptionist",
-      description: "What the AI Receptionist can answer, route and hand off.",
-    },
-    {
-      intent_id: "CALLING_OVERVIEW",
-      title: "How calling works",
-      description: "Cloud calling from your browser or app on a local number.",
-    },
-    {
-      intent_id: "PLANS_OVERVIEW",
-      title: "Plans & pricing",
-      description: "Current approved plan prices and what affects your total.",
-    },
-    {
-      intent_id: "ACTIVATION_GUIDE",
-      title: "Get started",
-      description: "From free account to an activated number and first call.",
-    },
-    {
-      intent_id: "CONTACT_HANDOFF",
-      title: "Talk to a person",
-      description: "Route to the sales or support team for anything human.",
-    },
+    { intent_id: "NUMBER_DISCOVERY", title: "Find a local number", description: "Search by country or area." },
+    { intent_id: "RECEPTIONIST_OVERVIEW", title: "Explore the AI Receptionist", description: "Never miss an opportunity." },
+    { intent_id: "CALLING_OVERVIEW", title: "How calling works", description: "Stay connected." },
+    { intent_id: "PLANS_OVERVIEW", title: "Plans & pricing", description: "Find your best fit." },
+    { intent_id: "ACTIVATION_GUIDE", title: "Get started", description: "Set up in a few steps." },
+    { intent_id: "CONTACT_HANDOFF", title: "Talk to a person", description: "Get personal guidance." },
   ],
 };
 
-function newClientMessageId(): string {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
-    return crypto.randomUUID();
+const QUICK_CARDS: Record<
+  string,
+  { title: string; description: string; icon: typeof HiOutlineGlobeAlt }
+> = {
+  NUMBER_DISCOVERY: {
+    title: "Find a local number",
+    description: "Search by country or area.",
+    icon: HiOutlineGlobeAlt,
+  },
+  GLOBAL_COVERAGE: {
+    title: "Check country availability",
+    description: "Markets and eligibility.",
+    icon: HiOutlineSwitchHorizontal,
+  },
+  PLANS_OVERVIEW: {
+    title: "Compare plans",
+    description: "Find your best fit.",
+    icon: HiOutlineViewGrid,
+  },
+  RECEPTIONIST_OVERVIEW: {
+    title: "Explore AI Receptionist",
+    description: "Never miss an opportunity.",
+    icon: HiOutlineSparkles,
+  },
+  CALLING_OVERVIEW: {
+    title: "Calling & video",
+    description: "Stay connected.",
+    icon: HiOutlineChatAlt2,
+  },
+  CONTACT_HANDOFF: {
+    title: "Talk to our team",
+    description: "Get personal guidance.",
+    icon: HiOutlineUserGroup,
+  },
+  ACTIVATION_GUIDE: {
+    title: "Get started",
+    description: "Set up in a few steps.",
+    icon: FiPhone,
+  },
+};
+
+
+type DisplayAction = {
+  label: string;
+  destination_key: string;
+  url: string;
+  external: boolean;
+  style: "primary" | "secondary";
+};
+
+const DESTINATION_LABELS: Record<string, string> = {
+  GET_LOCAL_NUMBER: "Get a local number",
+  GLOBAL_COVERAGE: "See global coverage",
+  CLOUD_CALLING: "Explore calling",
+  CLOUD_VIDEO: "Explore video meetings",
+  AI_RECEPTIONIST: "Explore AI Receptionist",
+  PRICING: "See plans & pricing",
+  GET_STARTED: "Get started",
+  CONTACT_SALES: "Talk to sales",
+  CONTACT_SUPPORT: "Contact support",
+  NUMBER_PORTING: "Number porting guide",
+  EMERGENCY_CALLING: "Emergency calling info",
+  PRIVACY_POLICY: "Privacy policy",
+};
+
+
+function primaryCtaLabel(response: AssistantMessageResponse): string | null {
+  switch (response.intent_id) {
+    case "NUMBER_DISCOVERY":
+      return "Choose a local number";
+    case "PLANS_OVERVIEW":
+      return "Choose a plan";
+    case "RECEPTIONIST_OVERVIEW":
+      return "Explore AI Receptionist";
+    case "CALLING_OVERVIEW":
+      return "Explore calling";
+    case "ACTIVATION_GUIDE":
+      return "Start setup";
+    case "CONTACT_HANDOFF":
+      return "Talk to sales";
+    default:
+      return null;
   }
-  return `msg-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-// Approved product content (mirrors the backend's RECEPTIONIST_OVERVIEW
-// sourced answer in app.assistant.content) used only when the assistant
-// service can't be reached - no fabrication, no live-data claims.
-const OFFLINE_RECEPTIONIST_TEXT =
-  "The AI Receptionist is a per-number feature that answers calls to your Zoiko Local number, greets callers, asks what they need, takes messages, and can escalate urgent calls to a team member you nominate. The receptionist is enabled and configured from your account dashboard after you sign up. This assistant can explain how it works and show a fictional example, but it cannot set up, test, or change your receptionist.";
-
-function wantsFindLocalNumber(body: MessageRequest): boolean {
-  const value = body.text?.trim().toLowerCase() ?? "";
-  return (
-    body.intent_id === "NUMBER_DISCOVERY" ||
-    /\bhow (to|do i|can i) find\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
-    /\bhow (to|do i|can i) (get|buy|purchase|find)\b.{0,30}\b(local\s+)?numbers?\b/.test(value) ||
-    /\b(find|get) ((a|the|my)\s+)?local number\b/.test(value)
+function collapseActions(response: AssistantMessageResponse): DisplayAction[] {
+  const byKey = new Map(
+    response.actions.map((a) => [a.destination_key, a.url])
   );
-}
-
-function offlineFindLocalNumberAnswer(body: MessageRequest): AssistantMessageResponse {
-  const text = `To find a local number:
-
-1. Open Get a Local Number.
-2. Choose the country you need a local presence in, then business or personal use.
-3. Check available number type (such as local or toll-free where offered), any verification requirements, and indicative rental cost.
-4. Search and pick a number only after checking live availability; final costs are shown during secure checkout.
-5. Complete verification/activation shown for your market, then make your first call.
-
-(Shown from approved product content because the assistant service can't be reached right now; live inventory and final checkout still need checking.)`;
-
-  return {
-    message_id: `offline-${Date.now()}`,
-    client_message_id: body.client_message_id ?? null,
-    response_type: "answer",
-    intent_id: "NUMBER_DISCOVERY",
-    text,
-    claims: [
-      { text: "Zoiko Local offers local phone numbers in the countries it operates in; check current countries, number types, indicative rental costs, verification, and availability.", source_slugs: ["get-local-number-product-page", "global-coverage-page", "verification-help-overview"] },
-    ],
-    sources: [
-      { slug: "get-local-number-product-page", title: "Get a Local Number - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/get-local-number", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
-      { slug: "global-coverage-page", title: "Global Coverage - Zoiko Local", publisher: "Zoiko Local", canonical_url: "/global-coverage", authority_class: "a3_product_content", content_version: "offline-fallback", reviewed_at: null },
-    ],
-    actions: [
-      { destination_key: "GET_LOCAL_NUMBER", label: "Get a Local Number", url: "/get-local-number", style: "primary" },
-      { destination_key: "GLOBAL_COVERAGE", label: "Global Coverage", url: "/global-coverage", style: "secondary" },
-    ],
-    suggestions: [{ label: "Talk to a person", value: "CONTACT_HANDOFF", kind: "intent" }],
-    flow_step: null,
-    verifiability_status: "qualified",
-    locale_used: "en-US",
-    content_version: "offline-fallback",
+  const chosen: DisplayAction[] = [];
+  const add = (key: string, style: "primary" | "secondary", label?: string) => {
+    const url = byKey.get(key);
+    if (!url || chosen.some((a) => a.destination_key === key)) return;
+    chosen.push({
+      destination_key: key,
+      url,
+      external: /^https?:\/\//i.test(url),
+      style,
+      label: label ?? DESTINATION_LABELS[key] ?? key,
+    });
   };
+  const intent = response.intent_id;
+  const primaryKey =
+    intent === "NUMBER_DISCOVERY"
+      ? "GET_LOCAL_NUMBER"
+      : intent === "PLANS_OVERVIEW"
+      ? "PRICING"
+      : intent === "RECEPTIONIST_OVERVIEW"
+      ? "AI_RECEPTIONIST"
+      : intent === "CALLING_OVERVIEW"
+      ? "CLOUD_CALLING"
+      : intent === "ACTIVATION_GUIDE"
+      ? "GET_STARTED"
+      : intent === "CONTACT_HANDOFF"
+      ? "CONTACT_SALES"
+      : response.actions.find((a) => a.style === "primary")?.destination_key ??
+        response.actions[0]?.destination_key;
+  if (primaryKey) add(primaryKey, "primary", primaryCtaLabel(response) ?? undefined);
+  for (const a of response.actions) {
+    if (chosen.length >= 2) break;
+    add(a.destination_key, "secondary");
+  }
+  return chosen;
 }
 
-function offlineAnswer(body: MessageRequest): AssistantMessageResponse | null {
-  const wantsReceptionist =
-    body.intent_id === "RECEPTIONIST_OVERVIEW" ||
-    (body.text !== undefined && /receptionist/i.test(body.text));
-  if (!wantsReceptionist && !wantsFindLocalNumber(body)) return null;
-  if (wantsFindLocalNumber(body)) return offlineFindLocalNumberAnswer(body);
-
-  return {
-    message_id: `offline-${Date.now()}`,
-    client_message_id: null,
-    response_type: "answer",
-    intent_id: "RECEPTIONIST_OVERVIEW",
-    text: `${OFFLINE_RECEPTIONIST_TEXT}\n\n(Shown from approved product content because the assistant service can't be reached right now.)`,
-    claims: [
-      { text: OFFLINE_RECEPTIONIST_TEXT, source_slugs: ["ai-receptionist-product-page"] },
-    ],
-    sources: [
-      {
-        slug: "ai-receptionist-product-page",
-        title: "AI Receptionist - Zoiko Local",
-        publisher: "Zoiko Local",
-        canonical_url: "https://zoikolocal.com/ai-receptionist",
-        authority_class: "a3_product_content",
-        content_version: "offline-fallback",
-        reviewed_at: null,
-      },
-    ],
-    actions: [
-      { destination_key: "AI_RECEPTIONIST", label: "AI Receptionist", url: "/ai-receptionist", style: "primary" },
-    ],
-    suggestions: [{ label: "Show me an example", value: "RECEPTIONIST_EXAMPLE", kind: "intent" }],
-    flow_step: null,
-    verifiability_status: "qualified",
-    locale_used: "en-US",
-    content_version: "offline-fallback",
-  };
+function suggestionsFor(response: AssistantMessageResponse): Suggestion[] {
+  return (response.suggestions ?? []).slice(0, 3);
 }
 
-function offlineFallbackResponse(body: MessageRequest): AssistantMessageResponse {
-  const value = body.text?.trim().toLowerCase() ?? "";
-  const isGreeting = /^(hi|hello|hey|good (morning|afternoon|evening)|greetings)[.! ]*$/.test(value);
-  const text = isGreeting
-    ? "Hi! I'm the Zoiko Local Assistant. I can help you find a local number, understand calling and AI Receptionist, compare plans and pricing, start a port, or check getting-started guidance. What would you like to do?"
-    : "The approved source service is unavailable right now. I can help with local numbers, calling, AI Receptionist, video, plans and pricing, porting, activation, privacy, and emergency calling. Try a suggested topic or contact support.";
-
-  return {
-    message_id: `offline-${Date.now()}`,
-    client_message_id: body.client_message_id ?? null,
-    response_type: "answer",
-    intent_id: body.intent_id ?? null,
-    text,
-    claims: [],
-    sources: [],
-    actions: [],
-    suggestions: [],
-    flow_step: null,
-    verifiability_status: "none",
-    locale_used: "en-US",
-    content_version: "offline-fallback",
-  };
+function isRepetitiveSuggestion(s: Suggestion, response: AssistantMessageResponse): boolean {
+  if (s.kind === "country" || s.kind === "customer_type") return false;
+  const label = s.label.trim().toLowerCase();
+  const intent = (response.intent_id ?? "").toLowerCase();
+  if (s.kind === "intent" && s.value.toLowerCase() === intent) return true;
+  return (response.actions ?? []).some((a) => {
+    const actionLabel = (DESTINATION_LABELS[a.destination_key] ?? a.destination_key)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+    const sug = label.replace(/[^a-z0-9]+/g, " ").trim();
+    return sug.length > 3 && (actionLabel.includes(sug) || sug.includes(actionLabel));
+  });
 }
 
-function CopyAnswerButton({ text }: { text: string }) {
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-
-  const copyAnswer = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setState("copied");
-    } catch {
-      setState("failed");
+function resolveErrorMessage(err: unknown): string {
+  if (err instanceof ApiError) {
+    const detail = err.message || "";
+    if (detail.includes("SESSION_MESSAGE_LIMIT_REACHED")) {
+      return "This chat has reached its message limit. Please start a new chat.";
     }
-    window.setTimeout(() => setState("idle"), 2000);
-  };
-
-  const label = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy";
-  return (
-    <button
-      type="button"
-      onClick={() => void copyAnswer()}
-      aria-label="Copy answer"
-      title="Copy answer"
-      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200/60 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
-    >
-      {state === "copied" ? <FiCheck size={13} aria-hidden="true" /> : <FiCopy size={13} aria-hidden="true" />}
-      {label}
-    </button>
-  );
+    if (detail.includes("ASSISTANT_SESSION_RATE_LIMITED")) {
+      return "You're sending messages a bit quickly. Please wait a moment and try again.";
+    }
+    if (err.status >= 500) {
+      return "I'm having trouble right now. Please try again in a moment or use one of the options below.";
+    }
+    if (detail && !detail.startsWith("Assistant service error")) return detail;
+  }
+  return "Something went wrong. Please try again, or start a new chat.";
 }
 
-function AssistantBubble({ response }: { response: AssistantMessageResponse }) {
-  const isUrgent = response.response_type === "safety_urgent";
-  const isBlocked = response.response_type === "sensitive_blocked";
-  const answerText =
-    response.text?.trim() ||
-    response.claims.map((claim) => claim.text).filter(Boolean).join(" ").trim() ||
-    "I can't verify that from approved Zoiko Local sources yet. Please try a suggested topic or contact support.";
+function timeLabel(date = new Date()): string {
+  return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
 
-  const bubbleClass = isUrgent
-    ? "w-full rounded-2xl rounded-bl-md border-2 border-[#C2421F] bg-[#FDF1EE] px-4 py-3 dark:border-red-800 dark:bg-red-950"
-    : isBlocked
-      ? "w-full rounded-2xl rounded-bl-md border border-[#B7791F] bg-[#FBF3E4] px-4 py-3 dark:border-amber-700 dark:bg-amber-950"
-      : "w-full rounded-2xl rounded-bl-md bg-[#F7F3ED] px-4 py-3 dark:bg-slate-800";
-
-  return (
-    <div className="flex w-full flex-col items-start gap-2">
-      <div className={bubbleClass}>
-        {isUrgent && (
-          <p
-            role="alert"
-            className="mb-1.5 flex items-center gap-2 text-sm font-bold text-[#C2421F] dark:text-red-300"
-          >
-            <FiAlertTriangle size={16} aria-hidden="true" />
-            Emergency safety notice
-          </p>
-        )}
-        <p
-          className={`whitespace-pre-line text-sm leading-6 ${
-            isUrgent
-              ? "font-semibold text-slate-900 dark:text-red-50"
-              : "text-slate-800 dark:text-slate-100"
-          }`}
-        >
-          {answerText}
-        </p>
-        <div className="mt-1.5 flex justify-end">
-          <CopyAnswerButton text={answerText} />
-        </div>
-        {response.sources.length > 0 && (
-          <div className="mt-3 border-t border-[#E5DDD3] pt-2 dark:border-slate-700">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Sources
-            </p>
-            <ul className="mt-1 space-y-1">
-              {response.sources.map((source) => (
-                <li key={source.slug}>
-                  <a
-                    href={source.canonical_url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0D5C54] underline underline-offset-2 transition-colors hover:text-[#143A36] dark:text-teal-300"
-                  >
-                    {source.title}
-                    <FiExternalLink size={12} aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-      {response.actions.length > 0 && (
-        <div className="flex w-full flex-wrap gap-2">
-          {response.actions.map((action) => (
-            <a
-              key={action.destination_key}
-              href={action.url}
-              target="_blank"
-              rel="noopener"
-              className={
-                action.style === "primary"
-                  ? "inline-flex min-h-[44px] items-center rounded-lg bg-[#0D5C54] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-teal-300 dark:text-slate-900 dark:hover:bg-teal-200"
-                  : "inline-flex min-h-[44px] items-center rounded-lg border border-[#0D5C54] px-4 py-2 text-sm font-semibold text-[#0D5C54] transition-colors hover:bg-[#EEF4F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:border-teal-300 dark:text-teal-300 dark:hover:bg-slate-800"
-              }
-            >
-              {action.label}
-              <FiExternalLink size={12} className="ml-1.5" aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+function renderMessageText(text: string) {
+  const lines = text.split("\n");
+  return lines.map((line, i) => (
+    <span key={i}>
+      {line}
+      {i < lines.length - 1 ? <br /> : null}
+    </span>
+  ));
 }
 
 export default function AssistantWidget() {
-  const [open, setOpen] = useState(false);
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null);
+  const [open, setOpen] = useState(false);
+  const [loadingBootstrap, setLoadingBootstrap] = useState(true);
   const [session, setSession] = useState<AssistantSession | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [sessionBusy, setSessionBusy] = useState(false);
+  const [banner, setBanner] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
-  const launcherRef = useRef<HTMLButtonElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const transcriptRef = useRef<HTMLDivElement>(null);
-  const lastPayloadRef = useRef<MessageRequest | null>(null);
-
   const panelId = useId();
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    let mounted = true;
     fetchBootstrap()
-      .then((payload) => {
-        if (!cancelled) setBootstrap(payload);
+      .then((b) => {
+        if (mounted) setBootstrap(b);
       })
       .catch(() => {
-        if (!cancelled) setBootstrap(FALLBACK_BOOTSTRAP);
+        if (mounted) setBootstrap(FALLBACK_BOOTSTRAP);
+      })
+      .finally(() => {
+        if (mounted) setLoadingBootstrap(false);
       });
     return () => {
-      cancelled = true;
+      mounted = false;
     };
   }, []);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    setPrivacyOpen(false);
-    launcherRef.current?.focus();
-  }, []);
-
   useEffect(() => {
-    if (!open) return undefined;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, close]);
-
-  useEffect(() => {
-    if (open) textareaRef.current?.focus();
+    if (!open) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 60);
+    return () => clearTimeout(t);
   }, [open]);
 
   useEffect(() => {
-    const el = transcriptRef.current;
+    const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [turns, sending]);
+  }, [turns, sending, open]);
 
-  const runSend = useCallback(
-    async (body: MessageRequest) => {
+  const ensureSession = useCallback(async (): Promise<AssistantSession | null> => {
+    if (session) return session;
+    try {
+      const next = await createAssistantSession(
+        typeof window !== "undefined" ? window.location.pathname : undefined
+      );
+      setSession(next);
+      return next;
+    } catch (err) {
+      setBanner(resolveErrorMessage(err));
+      return null;
+    }
+  }, [session]);
+
+  const send = useCallback(
+    async (payload: MessageRequest, userText: string) => {
       if (sending) return;
+      setBanner(null);
+      setMenuOpen(false);
+      const s = await ensureSession();
+      if (!s) return;
       setSending(true);
-      setError(null);
-      lastPayloadRef.current = body;
+      if (userText) setTurns((prev) => [...prev, { role: "user", text: userText }]);
       try {
-        let activeSession = session;
-        if (activeSession === null) {
-          activeSession = await createAssistantSession(
-            typeof window === "undefined" ? undefined : window.location.pathname,
-          );
-          setSession(activeSession);
-        }
-        try {
-          const response = await sendAssistantMessage(activeSession, {
-            ...body,
-            client_message_id: newClientMessageId(),
-          });
-          setTurns((prev) => [...prev, { role: "assistant", response }]);
-        } catch (err) {
-          if (err instanceof ApiError && err.status === 401) {
-            activeSession = await createAssistantSession(
-              typeof window === "undefined" ? undefined : window.location.pathname,
-            );
-            setSession(activeSession);
-            const response = await sendAssistantMessage(activeSession, {
-              ...body,
-              client_message_id: newClientMessageId(),
-            });
-            setTurns((prev) => [...prev, { role: "assistant", response }]);
-          } else {
-            throw err;
-          }
-        }
+        const res = await sendAssistantMessage(s, payload);
+        setTurns((prev) => [...prev, { role: "assistant", response: res }]);
       } catch (err) {
-        // Keep the raw cause visible in the browser console for diagnosis.
-        console.error("[assistant] request failed", err);
-        if (err instanceof ApiError && err.status === 429) {
-          // Rate-limited does NOT mean source-unavailable, and it must never
-          // trigger an offline answer pretending the real answer was checked.
-          setError(
-            "You're sending messages too quickly. Wait a moment and try again - your question wasn't answered yet.",
-          );
-        } else {
-          // Never leave the user with only "try again" for a question we can
-          // answer accurately offline: degrade to the approved product content.
-          const offline = offlineAnswer(body);
-          const response = offline ?? offlineFallbackResponse(body);
-          setSession(null);
-          setTurns((prev) => [...prev, { role: "assistant", response }]);
-          setError(null);
-        }
+        setBanner(resolveErrorMessage(err));
       } finally {
         setSending(false);
       }
     },
-    [sending, session],
+    [ensureSession, sending]
   );
 
-  const sendWithUserTurn = useCallback(
-    (label: string, body: MessageRequest) => {
-      setPrivacyOpen(false);
-      setTurns((prev) => [...prev, { role: "user", text: label }]);
-      void runSend(body);
-    },
-    [runSend],
-  );
-
-  const handleSuggestion = (suggestion: Suggestion) => {
-    if (suggestion.kind === "country") {
-      sendWithUserTurn(suggestion.label, { selection: { country: suggestion.value } });
-    } else if (suggestion.kind === "customer_type") {
-      sendWithUserTurn(suggestion.label, { selection: { customer_type: suggestion.value } });
-    } else {
-      sendWithUserTurn(suggestion.label, { intent_id: suggestion.value });
-    }
-  };
-
-  const submitText = () => {
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
     const text = input.trim();
-    if (text === "" || sending) return;
+    if (!text || sending) return;
+    if (text.length > MAX_TEXT) {
+      setBanner(`Please keep your message under ${MAX_TEXT} characters.`);
+      return;
+    }
     setInput("");
-    sendWithUserTurn(text, { text });
+    void send({ text, client_message_id: crypto.randomUUID() }, text);
   };
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    submitText();
-  };
-
-  const handleComposerKeyDown = (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      submitText();
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      const text = input.trim();
+      if (!text || sending) return;
+      if (text.length > MAX_TEXT) {
+        setBanner(`Please keep your message under ${MAX_TEXT} characters.`);
+        return;
+      }
+      setInput("");
+      void send({ text, client_message_id: crypto.randomUUID() }, text);
     }
   };
 
-  const clearView = () => {
-    setTurns([]);
-    setError(null);
-    setPrivacyOpen(false);
+  const submitSelection = (s: Suggestion) => {
+    if (sending) return;
+    if (s.kind === "intent") {
+      void send({ intent_id: s.value, client_message_id: crypto.randomUUID() }, s.label);
+      return;
+    }
+    const selection =
+      s.kind === "country"
+        ? { country_code: s.value }
+        : { customer_type: s.value };
+    void send({ selection, client_message_id: crypto.randomUUID() }, s.label);
   };
 
   const startNewChat = () => {
-    if (sending) return;
-    setPrivacyOpen(false);
-    if (session !== null) {
-      const current = session;
-      void endAssistantSession(current).catch(() => undefined);
-    }
     setSession(null);
     setTurns([]);
+    setBanner(null);
     setInput("");
-    setError(null);
-    lastPayloadRef.current = null;
-    // Return focus to the composer for an immediate fresh question.
-    window.setTimeout(() => textareaRef.current?.focus(), 0);
+    setMenuOpen(false);
   };
 
-  const endChat = () => {
-    setPrivacyOpen(false);
-    if (session !== null) {
-      const current = session;
-      void endAssistantSession(current).catch(() => undefined);
-    }
-    setSession(null);
-    setTurns([]);
-    setError(null);
-  };
+  if (loadingBootstrap || !bootstrap || !bootstrap.enabled) return null;
 
-  if (bootstrap === null || !bootstrap.enabled) {
-    return null;
-  }
+  const welcomeText =
+    "I can help you explore local numbers, countries, plans, calling, video, and AI Receptionist. What would you like to do?";
+  const activeCards = (bootstrap.actions.length ? bootstrap.actions : FALLBACK_BOOTSTRAP.actions)
+    .slice(0, 6)
+    .map((a) => ({
+      ...a,
+      meta: QUICK_CARDS[a.intent_id] ?? {
+        title: a.title,
+        description: a.description || "Get help with this topic.",
+        icon: HiOutlineChatAlt2,
+      },
+    }));
 
-  const showQuickStarts = turns.length === 0 && !sending;
-  const lastTurn = turns.length > 0 ? turns[turns.length - 1] : null;
-  const currentSuggestions =
-    lastTurn !== null && lastTurn.role === "assistant" && !sending
-      ? lastTurn.response.suggestions
+  const hasTurns = turns.length > 0;
+  const lastTurn = turns[turns.length - 1];
+  const activeSuggestions =
+    lastTurn && lastTurn.role === "assistant"
+      ? suggestionsFor(lastTurn.response).filter((s) => !isRepetitiveSuggestion(s, lastTurn.response))
       : [];
 
   return (
     <>
       <button
-        ref={launcherRef}
         type="button"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-haspopup="dialog"
         aria-controls={panelId}
-        aria-label={
-          open ? "Close Zoiko Local Assistant chat" : "Open Zoiko Local Assistant chat"
-        }
-        className="fixed bottom-5 right-5 z-50 flex min-h-[56px] items-center justify-center gap-2.5 rounded-full bg-[#0D5C54] px-3 py-2 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        aria-label={open ? "Close Zoiko Local Assistant chat" : "Open Zoiko Local Assistant chat"}
+        title={open ? "Close chat" : "Chat with Zoiko Local"}
+        className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#07574F] text-white shadow-[0_14px_34px_rgba(7,87,79,0.35)] transition-all hover:scale-[1.03] hover:bg-[#064A43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
       >
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
-          <Image src="/zoiko-local-icon.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-xl bg-white p-1" />
-          <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#0D5C54] shadow">
-            {open ? <FiX size={13} aria-hidden="true" /> : <FiMessageSquare size={12} aria-hidden="true" />}
-          </span>
-        </span>
-        <span>{open ? "Close chat" : "Chat with ZoikoLocal"}</span>
+        {open ? (
+          <FiX size={22} aria-hidden="true" />
+        ) : (
+          <Image
+            src="/zoiko-local-icon.svg"
+            alt=""
+            width={30}
+            height={30}
+            priority
+            unoptimized
+            className="h-8 w-8 rounded-full"
+          />
+        )}
       </button>
 
       {open && (
-        <section
+        <div
           id={panelId}
           role="dialog"
           aria-label="Zoiko Local Assistant"
-          className="fixed bottom-24 right-5 z-50 flex max-h-[min(70vh,640px)] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[#E5DDD3] bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          className="fixed bottom-24 right-4 z-50 flex h-[min(78vh,680px)] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[24px] border border-[#DCE8E5] bg-[#F7F6F2] shadow-[0_24px_70px_rgba(12,35,32,0.22)] dark:border-slate-700 dark:bg-slate-900 sm:right-5"
         >
-          <div className="flex items-start justify-between gap-2 bg-[#0D5C54] px-4 py-3 dark:bg-slate-800">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                <Image src="/zoiko-local-icon.svg" alt="" width={28} height={28} unoptimized className="h-7 w-7 rounded-lg bg-white p-0.5" />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-white">{bootstrap.assistant_name}</p>
-                <p className="text-[11px] leading-4 text-white/80">
-                  Zoiko Local Assistant · answers cite approved sources
+          {/* Header */}
+          <div className="flex items-center justify-between gap-3 bg-[#07574F] px-4 py-3.5 text-white">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/15">
+                <Image
+                  src="/zoiko-local-icon.svg"
+                  alt=""
+                  width={26}
+                  height={26}
+                  unoptimized
+                  className="h-7 w-7"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em]">
+                  Zoiko Local Assistant
+                </p>
+                <p className="mt-0.5 truncate text-[11px] text-white/75">
+                  Ask about numbers, calling &amp; AI Receptionist
                 </p>
               </div>
             </div>
-            <div className="relative flex items-center gap-1">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={startNewChat}
-                disabled={sending}
                 aria-label="Start a new chat"
                 title="New chat"
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <FiPlus size={17} aria-hidden="true" />
+                <FiPlus size={18} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => setPrivacyOpen((prev) => !prev)}
-                aria-expanded={privacyOpen}
-                aria-haspopup="menu"
-                aria-label="Chat privacy options"
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                onClick={() => setOpen(false)}
+                aria-label="Minimize chat"
+                title="Minimize"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <FiLock size={16} aria-hidden="true" />
+                <FiMinus size={18} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={close}
+                onClick={() => {
+                  setOpen(false);
+                }}
                 aria-label="Close chat"
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                title="Close"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <FiX size={18} aria-hidden="true" />
               </button>
-              {privacyOpen && (
-                <div
-                  role="menu"
-                  aria-label="Chat privacy options"
-                  className="absolute right-0 top-12 z-10 w-60 overflow-hidden rounded-lg border border-[#E5DDD3] bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <button
-                    role="menuitem"
-                    type="button"
-                    onClick={clearView}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-slate-700 transition-colors hover:bg-[#EEF4F2] dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    <FiTrash2 size={14} aria-hidden="true" />
-                    Clear chat from view
-                  </button>
-                  <button
-                    role="menuitem"
-                    type="button"
-                    onClick={endChat}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-slate-700 transition-colors hover:bg-[#EEF4F2] dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    <FiLogOut size={14} aria-hidden="true" />
-                    End session
-                  </button>
-                  <a
-                    role="menuitem"
-                    href={bootstrap.privacy_url}
-                    target="_blank"
-                    rel="noopener"
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-slate-700 transition-colors hover:bg-[#EEF4F2] dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    <FiExternalLink size={14} aria-hidden="true" />
-                    Privacy policy
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <p className="border-t border-[#E5DDD3] px-3 py-2 text-[11px] leading-4 text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                    The transcript lives only in this browser tab - nothing is saved to
-                    your device.
+            </div>
+          </div>
+
+          {/* Messages */}
+          <div
+            ref={listRef}
+            className="min-h-0 flex-1 overflow-y-auto px-4 py-4"
+            aria-label="Chat messages"
+            aria-live="polite"
+          >
+            {/* Welcome / intro */}
+            <div className="flex items-start gap-2.5">
+              <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#07574F] text-white shadow-sm">
+                <Image src="/zoiko-local-icon.svg" alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px]" />
+              </div>
+              <div className="max-w-[88%]">
+                <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[13px] leading-6 text-[#263B38] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E6ECEA] dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700">
+                  <p className="font-semibold text-[#07574F] dark:text-teal-300">
+                    Welcome to Zoiko Local <span aria-hidden="true">✦</span>
                   </p>
+                  <p className="mt-1.5 text-[#52625F] dark:text-slate-300">
+                    {welcomeText}
+                  </p>
+                </div>
+                <p className="mt-1 pl-1 text-[10px] text-[#82918D]">Zoiko Local Assistant</p>
+              </div>
+            </div>
+
+            {/* Quick action cards */}
+            {!hasTurns && (
+              <div className="mt-4">
+                <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#82918D]">
+                  Quick actions
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {activeCards.map((card) => {
+                    const Icon = card.meta.icon;
+                    return (
+                      <button
+                        key={card.intent_id}
+                        type="button"
+                        disabled={sending}
+                        onClick={() =>
+                          void send(
+                            { intent_id: card.intent_id, client_message_id: crypto.randomUUID() },
+                            card.meta.title
+                          )
+                        }
+                        className="group flex min-h-[84px] flex-col items-start rounded-2xl border border-[#E3EAE8] bg-white p-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-[1px] hover:border-[#BFD7D2] hover:shadow-[0_8px_20px_rgba(7,87,79,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600"
+                      >
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF2EF] text-[#07574F] transition-colors group-hover:bg-[#DCEDEA] dark:bg-slate-700 dark:text-teal-300">
+                          <Icon size={16} aria-hidden="true" />
+                        </span>
+                        <span className="mt-2 text-[12px] font-semibold leading-4 text-[#263B38] dark:text-slate-100">
+                          {card.meta.title}
+                        </span>
+                        <span className="mt-1 text-[10px] leading-4 text-[#82918D] dark:text-slate-400">
+                          {card.meta.description}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Turns */}
+            <div className="mt-4 space-y-4">
+              {turns.map((turn, i) =>
+                turn.role === "user" ? (
+                  <div key={`u-${i}`} className="flex justify-end">
+                    <div className="max-w-[82%]">
+                      <div className="rounded-2xl rounded-tr-md bg-[#07574F] px-4 py-2.5 text-[13px] leading-6 text-white shadow-sm">
+                        {turn.text}
+                      </div>
+                      <p className="mt-1 pr-1 text-right text-[10px] text-[#82918D]">{timeLabel()}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div key={`a-${i}`} className="flex items-start gap-2.5">
+                    <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#07574F] text-white shadow-sm">
+                      <Image src="/zoiko-local-icon.svg" alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px]" />
+                    </div>
+                    <div className="min-w-0 max-w-[88%]">
+                      <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[13px] leading-6 text-[#263B38] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E6ECEA] dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700">
+                        <div>{renderMessageText(turn.response.text)}</div>
+
+                        {turn.response.actions?.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {collapseActions(turn.response).map((action) => (
+                              <a
+                                key={action.destination_key}
+                                href={action.url}
+                                target={action.external ? "_blank" : undefined}
+                                rel={action.external ? "noopener" : undefined}
+                                className={
+                                  action.style === "primary"
+                                    ? "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#EA6043] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D9543A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA6043]"
+                                    : "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#D5E3E0] bg-[#FBFCFB] px-3.5 py-2 text-xs font-semibold text-[#07574F] transition-colors hover:bg-[#F1F7F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] dark:border-slate-600 dark:bg-slate-900 dark:text-teal-300"
+                                }
+                              >
+                                <span>{action.label}</span>
+                                <FiExternalLink aria-hidden="true" size={13} className="flex-shrink-0" />
+                                {action.external && <span className="sr-only">(opens in a new tab)</span>}
+                              </a>
+                            ))}
+                          </div>
+                        )}
+
+                        {turn.response.sources?.length > 0 && (
+                          <details className="mt-3">
+                            <summary className="cursor-pointer text-[11px] font-medium text-[#82918D] hover:text-[#07574F]">
+                              Sources
+                            </summary>
+                            <ul className="mt-2 space-y-1.5">
+                              {turn.response.sources.map((s) => (
+                                <li key={s.slug} className="text-[11px] text-[#52625F] dark:text-slate-400">
+                                  <a
+                                    href={s.canonical_url}
+                                    target={/^https?:\/\//i.test(s.canonical_url) ? "_blank" : undefined}
+                                    rel={/^https?:\/\//i.test(s.canonical_url) ? "noopener" : undefined}
+                                    className="underline decoration-[#C9D8D5] underline-offset-2 hover:text-[#07574F]"
+                                  >
+                                    {s.title}
+                                  </a>
+                                  {s.reviewed_at ? (
+                                    <span className="text-[#82918D]"> · reviewed {s.reviewed_at.slice(0, 10)}</span>
+                                  ) : null}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
+
+
+                      <p className="mt-1 pl-1 text-[10px] text-[#82918D]">Zoiko Local Assistant · {timeLabel()}</p>
+                    </div>
+                  </div>
+                )
+              )}
+
+              {sending && (
+                <div className="flex items-start gap-2.5">
+                  <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#07574F] text-white shadow-sm">
+                    <Image src="/zoiko-local-icon.svg" alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px]" />
+                  </div>
+                  <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 ring-1 ring-[#E6ECEA] dark:bg-slate-800 dark:ring-slate-700">
+                    <div className="flex items-center gap-1.5" aria-label="Assistant is typing">
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#82918D] [animation-delay:-0.2s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#82918D] [animation-delay:-0.1s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#82918D]" />
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
           </div>
 
-          <div
-            ref={transcriptRef}
-            aria-live="polite"
-            aria-label="Chat messages"
-            className="flex-1 space-y-4 overflow-y-auto bg-[#FBF9F5] px-4 py-4 dark:bg-slate-950"
-          >
-            {showQuickStarts && (
-              <div className="rounded-2xl bg-[#F7F3ED] p-4 dark:bg-slate-800">
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  Hi - I&apos;m the {bootstrap.assistant_name}.
-                </p>
-                <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  Ask me about local phone numbers, calling, video, plans, or getting
-                  started.
-                </p>
-                <p className="mt-2 text-[11px] leading-4 text-slate-500 dark:text-slate-400">
-                  {bootstrap.ai_disclosure}
-                </p>
+          {/* Suggestions / footer */}
+          <div className="border-t border-[#E3EAE8] bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+            {banner && (
+              <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-200">
+                {banner}
               </div>
             )}
-            {turns.map((turn, index) =>
-              turn.role === "user" ? (
-                <div key={`user-${index}`} className="flex justify-end">
-                  <p className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-md bg-[#0D5C54] px-4 py-2.5 text-sm leading-6 text-white dark:bg-slate-100 dark:text-slate-900">
-                    {turn.text}
-                  </p>
-                </div>
-              ) : (
-                <AssistantBubble
-                  key={turn.response.message_id}
-                  response={turn.response}
-                />
-              ),
-            )}
-            {sending && (
-              <div className="flex">
-                <div
-                  className="rounded-2xl rounded-bl-md bg-[#F7F3ED] px-4 py-3 dark:bg-slate-800"
-                  aria-label="Assistant is replying"
-                >
-                  <span className="inline-flex items-center gap-1">
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-slate-400" />
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-slate-400 [animation-delay:150ms]" />
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-slate-400 [animation-delay:300ms]" />
-                  </span>
+
+            {activeSuggestions.length > 0 && (
+              <div className="mb-3">
+                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#82918D]">
+                  Suggested next
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeSuggestions.map((s) => (
+                    <button
+                      key={`${s.kind}-${s.value}`}
+                      type="button"
+                      disabled={sending}
+                      onClick={() => submitSelection(s)}
+                      className="inline-flex min-h-[34px] items-center rounded-full border border-[#D5E3E0] bg-[#F7FAF9] px-3 py-1.5 text-[11px] font-medium text-[#07574F] transition-colors hover:bg-[#EDF5F3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-teal-300"
+                    >
+                      {s.label}
+                    </button>
+                  ))}
                 </div>
               </div>
             )}
-            {error !== null && (
-              <div className="rounded-xl border border-[#C2421F]/30 bg-[#FDF1EE] px-4 py-3 text-sm text-[#8A2B14] dark:border-red-900 dark:bg-red-950 dark:text-red-200">
-                <p>{error}</p>
+
+            {hasTurns && bootstrap.actions.length > 0 && (
+              <div className="mb-3">
                 <button
                   type="button"
-                  onClick={() => {
-                    const payload = lastPayloadRef.current;
-                    if (payload !== null) void runSend(payload);
-                  }}
-                  className="mt-2 font-semibold underline underline-offset-2"
+                  onClick={() => setMenuOpen((p) => !p)}
+                  aria-expanded={menuOpen}
+                  className="inline-flex min-h-[30px] items-center gap-1 text-[11px] font-semibold text-[#82918D] transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
                 >
-                  Try again
+                  {menuOpen ? "Hide main menu" : "Main menu"}
+                  <FiChevronDown size={13} aria-hidden="true" className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} />
                 </button>
-              </div>
-            )}
-          </div>
-
-          <div className="border-t border-[#E5DDD3] bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            {showQuickStarts && bootstrap.actions.length > 0 && (
-              <div className="mb-2 flex flex-wrap gap-2" aria-label="Suggested questions">
-                {bootstrap.actions.map((action) => (
-                  <button
-                    key={action.intent_id}
-                    type="button"
-                    title={action.description}
-                    onClick={() =>
-                      sendWithUserTurn(action.title, { intent_id: action.intent_id })
-                    }
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0D5C54]/40 px-3 py-1.5 text-xs font-semibold text-[#0D5C54] transition-colors hover:bg-[#EEF4F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:border-teal-300/40 dark:text-teal-300 dark:hover:bg-slate-800"
-                  >
-                    <FiMessageSquare size={13} aria-hidden="true" />
-                    {action.title}
-                  </button>
-                ))}
-              </div>
-            )}
-            {currentSuggestions.length > 0 && (
-              <div className="mb-2 flex flex-wrap gap-2" aria-label="Follow-up suggestions">
-                {currentSuggestions.map((suggestion) => (
-                  <button
-                    key={`${suggestion.kind}-${suggestion.value}`}
-                    type="button"
-                    onClick={() => handleSuggestion(suggestion)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0D5C54]/40 px-3 py-1.5 text-xs font-semibold text-[#0D5C54] transition-colors hover:bg-[#EEF4F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] dark:border-teal-300/40 dark:text-teal-300 dark:hover:bg-slate-800"
-                  >
-                    {suggestion.label}
-                    <FiArrowRight size={13} aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            )}
-            <form onSubmit={handleSubmit}>
-              <div className="flex items-end gap-2">
-                <label htmlFor="assistant-input" className="sr-only">
-                  Message the Zoiko Local Assistant
-                </label>
-                <textarea
-                  id="assistant-input"
-                  ref={textareaRef}
-                  value={input}
-                  onChange={(event) => setInput(event.target.value.slice(0, MAX_TEXT))}
-                  onKeyDown={handleComposerKeyDown}
-                  rows={1}
-                  maxLength={MAX_TEXT}
-                  placeholder="Ask about local numbers, calling, or plans"
-                  className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-[#E5DDD3] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D5C54] dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-teal-300"
-                />
-                <button
-                  type="submit"
-                  disabled={sending || input.trim() === ""}
-                  aria-label="Send message"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D5C54] text-white transition-colors hover:bg-[#143A36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D5C54] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-teal-300 dark:text-slate-900 dark:hover:bg-teal-200"
-                >
-                  <FiSend size={16} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="mt-1.5 flex items-start justify-between gap-2">
-                <p className="text-[10px] leading-3 text-slate-400 dark:text-slate-500">
-                  {bootstrap.safety_notice}
-                </p>
-                {input.length > MAX_TEXT - 100 && (
-                  <p className="shrink-0 text-[10px] text-slate-400 dark:text-slate-500">
-                    {input.length}/{MAX_TEXT}
-                  </p>
+                {menuOpen && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {(bootstrap.actions.length ? bootstrap.actions : FALLBACK_BOOTSTRAP.actions).map((a) => (
+                      <button
+                        key={a.intent_id}
+                        type="button"
+                        disabled={sending}
+                        onClick={() =>
+                          void send(
+                            { intent_id: a.intent_id, client_message_id: crypto.randomUUID() },
+                            a.title
+                          )
+                        }
+                        className="inline-flex min-h-[34px] items-center rounded-full border border-[#D5E3E0] bg-white px-3 py-1.5 text-[11px] font-medium text-[#52625F] transition-colors hover:bg-[#F7FAF9] hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                      >
+                        {a.title}
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
+            )}
+
+            <form onSubmit={onSubmit} className="flex items-end gap-2">
+              <label htmlFor={`${panelId}-input`} className="sr-only">
+                Message Zoiko Local Assistant
+              </label>
+              <textarea
+                ref={inputRef}
+                id={`${panelId}-input`}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={onKeyDown}
+                rows={1}
+                maxLength={MAX_TEXT}
+                placeholder="Ask about phone numbers, calling, or plans..."
+                className="max-h-28 min-h-[46px] flex-1 resize-none rounded-2xl border border-[#D7E4E1] bg-[#FBFCFB] px-4 py-3 text-[13px] leading-5 text-[#263B38] placeholder:text-[#9AA7A4] focus:border-[#9FC5BE] focus:outline-none focus:ring-2 focus:ring-[#DCEDEA] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+              />
+              <button
+                type="submit"
+                disabled={sending || !input.trim()}
+                aria-label="Send message"
+                className="inline-flex h-[46px] w-[46px] flex-shrink-0 items-center justify-center rounded-2xl bg-[#EA6043] text-white shadow-sm transition-colors hover:bg-[#D9543A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA6043] disabled:cursor-not-allowed disabled:bg-[#E8CFC8] disabled:text-white/80 dark:disabled:bg-slate-700"
+              >
+                <FiArrowUp size={18} aria-hidden="true" />
+              </button>
             </form>
+
+            <div className="mt-2.5 flex items-center justify-between gap-3 text-[10px] text-[#82918D]">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={startNewChat}
+                  className="transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
+                >
+                  New chat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void send({ intent_id: "CONTACT_HANDOFF", client_message_id: crypto.randomUUID() }, "Talk to our team")}
+                  disabled={sending}
+                  className="transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:opacity-50"
+                >
+                  Human support
+                </button>
+                <a
+                  href="/contact-support#support-form"
+                  className="transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
+                >
+                  Help center
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPrivacyOpen((v) => !v)}
+                  aria-expanded={privacyOpen}
+                  className="transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
+                >
+                  Cookie settings
+                </button>
+              </div>
+              <span>{input.length}/{MAX_TEXT}</span>
+            </div>
+
+            {privacyOpen && (
+              <div className="mt-2 rounded-xl border border-[#DCE8E5] bg-[#F7FAF9] p-3 text-[10px] leading-5 text-[#52625F] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <p className="font-semibold text-[#263B38] dark:text-slate-100">Privacy &amp; cookie settings</p>
+                <p className="mt-1">
+                  This chatbot uses only essential service communication to respond to your messages. It does not set optional
+                  analytics, advertising, or tracking cookies, and it does not store chat data in browser storage.
+                </p>
+                <p className="mt-2">
+                  Optional website technologies (if any) are managed by the website&apos;s cookie controls. You can review details in our{" "}
+                  <a href="/zoiko-local-privacy-policy" className="underline underline-offset-2 hover:text-[#07574F]">Privacy Policy</a>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setPrivacyOpen(false)}
+                  className="mt-2 font-semibold text-[#07574F] underline underline-offset-2 hover:text-[#064A43] dark:text-teal-300"
+                >
+                  Close
+                </button>
+              </div>
+            )}
+
+            <p className="mt-2 text-[10px] leading-4 text-[#9AA7A4]">
+              General guidance only. No passwords/OTP/payment details.{" "}
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!session || sessionBusy) return;
+                  setSessionBusy(true);
+                  try { await endAssistantSession(session); } catch {}
+                  setSession(null);
+                  setTurns([]);
+                  setBanner(null);
+                  setSessionBusy(false);
+                }}
+                className="underline decoration-[#C9D8D5] underline-offset-2 hover:text-[#07574F]"
+              >
+                End &amp; clear
+              </button>
+            </p>
           </div>
-        </section>
+        </div>
       )}
     </>
   );

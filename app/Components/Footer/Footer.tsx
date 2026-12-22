@@ -14,12 +14,12 @@ const footerSections: FooterSection[] = [
         title: "Platform",
         links: [
             { title: "Search Numbers", href: "/get-local-number" },
-            { title: "Pricing", href: "/pricing" },
+            { title: "Pricing", href: "/pricing#core-plans" },
             { title: "Business Workspace", href: "/business-communications" },
             { title: "Mobile Apps", href: "/business-mobile-phone-app" },
             { title: "Status Page", href: "/status" },
             { title: "Contact Support", href: "/contact-support" },
-            { title: "Contact Sales", href: "/contact-sales" },
+            { title: "Contact Sales", href: "/contact-sales#request-sales-consultation" },
         ],
     },
     {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from 'next/link';
 import Image from "next/image";
 import { Plus, X, ArrowRight } from "lucide-react";
 
@@ -115,7 +116,7 @@ export default function Home() {
                   <span aria-hidden="true">→</span>
                 </a>
                 <a
-                  href="/pricing"
+                  href="/pricing#core-plans"
                   className="inline-flex h-12 items-center justify-center rounded-full border border-[#0B5444]/50 bg-white/85 px-6 text-[15px] font-semibold text-[#0B3D33] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-xl"
                 >
                   See Plans &amp; Pricing
@@ -395,7 +396,7 @@ export default function Home() {
       "
                 />
                 {/* Button */}
-                <button
+                <Link href="/get-local-number"
                   className="
         rounded-full
         bg-[#F26B45]
@@ -413,7 +414,7 @@ export default function Home() {
       "
                 >
                   Search Numbers
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -715,8 +716,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <a href="/pricing">
-                <button
+              <Link href="/pricing#core-plans"
                   className="
             mt-8
             w-full
@@ -731,8 +731,7 @@ export default function Home() {
           "
                 >
                   Explore Business Plans
-                </button>
-              </a>
+                </Link>
             </div>
 
             {/* Individual Card */}
@@ -774,8 +773,7 @@ export default function Home() {
                 ))}
               </ul>
 
-              <a href="/get-local-number">
-                <button
+              <Link href="/start-free#start-form"
                   className="
             mt-8
             w-full
@@ -790,8 +788,7 @@ export default function Home() {
           "
                 >
                   Get Started
-                </button>
-              </a>
+                </Link>
             </div>
           </div>
         </div>
@@ -953,8 +950,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="/ai-receptionist">
-                <button
+              <Link href="/ai-receptionist"
                   className="
             mt-10
             rounded-full
@@ -968,8 +964,7 @@ export default function Home() {
           "
                 >
                   See AI Receptionist
-                </button>
-              </a>
+                </Link>
             </div>
 
             {/* Dashboard Card */}
@@ -1349,8 +1344,7 @@ export default function Home() {
 
           {/* CTA */}
           <div className="mt-12 flex justify-center">
-            <a href="/get-local-number">
-              <button
+            <a href="/get-local-number"
                 className="
           rounded-full
           bg-[#F26B45]
@@ -1365,8 +1359,7 @@ export default function Home() {
         "
               >
                 Start With Your First Number
-              </button>
-            </a>
+              </a>
           </div>
         </div>
       </section>
@@ -1552,8 +1545,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <a href="/global-coverage">
-              <button
+            <a href="/global-coverage"
                 className="
           flex items-center gap-2
           rounded-full
@@ -1569,8 +1561,7 @@ export default function Home() {
               >
                 View all countries
                 <FiArrowRight />
-              </button>
-            </a>
+              </a>
           </div>
         </div>
       </section>
@@ -1610,8 +1601,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="#">
-                <button
+              <Link href="/contact-sales#request-sales-consultation"
                   className="
             mt-10
             rounded-full
@@ -1623,8 +1613,7 @@ export default function Home() {
           "
                 >
                   Book a Demo
-                </button>
-              </a>
+                </Link>
             </div>
 
             {/* Dashboard */}
@@ -2012,8 +2001,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="/pricing">
-                <button
+              <Link href="/pricing#core-plans"
                   className="
             mt-10
             rounded-full
@@ -2027,8 +2015,7 @@ export default function Home() {
           "
                 >
                   View Pricing
-                </button>
-              </a>
+                </Link>
             </div>
           </div>
         </div>
@@ -2142,8 +2129,7 @@ export default function Home() {
 
           {/* CTA */}
           <div className="mt-10 flex justify-center">
-            <a href="/switch-from-skype">
-              <button
+            <Link href="/switch-from-skype"
                 className="
           rounded-full
           bg-[#F26B45]
@@ -2157,8 +2143,7 @@ export default function Home() {
         "
               >
                 Move Beyond Skype
-              </button>
-            </a>
+              </Link>
           </div>
         </div>
       </section>
@@ -2197,7 +2182,7 @@ export default function Home() {
                   "Separate work & personal",
                 ],
                 button: "Choose Plan",
-                href: "/pricing",
+                href: "/pricing#core-plans",
                 featured: false,
               },
               {
@@ -2212,7 +2197,7 @@ export default function Home() {
                   "Usage visibility",
                 ],
                 button: "Choose Plan",
-                href: "/pricing",
+                href: "/pricing#core-plans",
                 featured: false,
               },
               {
@@ -2227,7 +2212,7 @@ export default function Home() {
                   "Advanced billing visibility",
                 ],
                 button: "Choose Plan",
-                href: "/pricing",
+                href: "/pricing#core-plans",
                 featured: true,
               },
               {
@@ -2242,7 +2227,7 @@ export default function Home() {
                   "Procurement & security review",
                 ],
                 button: "Talk to Sales",
-                href: "/contact-sales",
+                href: "/contact-sales#request-sales-consultation",
                 featured: false,
                 isEnterprise: true,
               },
@@ -2345,8 +2330,7 @@ export default function Home() {
                 </div>
 
                 <div className="mt-8">
-                  <a href={plan.href} className="block w-full">
-                    <button
+                    <Link href={plan.href}
                       className={`
                   w-full
                   rounded-full
@@ -2365,8 +2349,7 @@ export default function Home() {
                 `}
                     >
                       {plan.button}
-                    </button>
-                  </a>
+                    </Link>
                 </div>
               </div>
             ))}
@@ -2663,8 +2646,7 @@ export default function Home() {
           sm:flex-row
         "
             >
-              <a href="/get-local-number">
-                <button
+              <Link href="/get-local-number"
                   className="
             flex
             items-center
@@ -2684,11 +2666,9 @@ export default function Home() {
                 >
                   Get a Local Number
                   <FiArrowRight size={16} />
-                </button>
-              </a>
+                </Link>
 
-              <a href="/contact-sales">
-                <button
+              <Link href="/contact-sales#request-sales-consultation"
                   className="
             rounded-full
             bg-white
@@ -2703,8 +2683,7 @@ export default function Home() {
           "
                 >
                   Talk to Sales
-                </button>
-              </a>
+                </Link>
             </div>
 
             {/* Country Pills */}

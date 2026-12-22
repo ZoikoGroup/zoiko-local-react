@@ -1,6 +1,7 @@
 "use client";
 // import { Metadata } from 'next';
 import { useState } from 'react';
+import Link from 'next/link';
 import {
     FiCheck, FiPhone, FiMapPin, FiPhoneCall, FiMic, FiActivity, FiPlus, FiMinus
 } from "react-icons/fi";
@@ -144,7 +145,7 @@ export default function Switchfromskype() {
                             {/* Buttons */}
 
                             <div className="mt-4 flex flex-col sm:flex-row gap-4">
-                                <a href="/switch-from-skype">   <button
+                                <Link href="/switch-from-skype"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -154,9 +155,8 @@ export default function Switchfromskype() {
                         transition-all duration-300"
                                 >
                                     Switch from Skype →
-                                </button>
-                                </a>
-                                <a href="/get-local-number">  <button
+                                </Link>
+                                <Link href="/get-local-number"
                                     className="h-12 px-8 rounded-xl
                         border border-[#0F6660]
                         dark:border-slate-600
@@ -170,7 +170,7 @@ export default function Switchfromskype() {
                         transition-all duration-300"
                                 >
                                     Get a Local Number
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Small Link */}
@@ -407,7 +407,7 @@ export default function Switchfromskype() {
 
                     {/* Buttons */}
                     <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
-                        <a href="/number-porting"><button
+                        <Link href="/switch-from-skype"
                             className="h-12 px-8 rounded-xl
                 bg-[#EB643F]
                 text-white
@@ -418,11 +418,8 @@ export default function Switchfromskype() {
                         >
 
                             Switch from Skype →
-                        </button>
-                        </a>
-                        <a href="/get-local-number">
-
-                            <button
+                        </Link>
+                        <Link href="/get-local-number"
                                 className="h-12 px-8 rounded-xl
                 border border-[#0F6660]
                 dark:border-slate-600
@@ -436,10 +433,7 @@ export default function Switchfromskype() {
                 transition-all duration-300"
                             >
                                 Get a Local Number
-                            </button>
-
-
-                        </a>
+                            </Link>
                     </div>
                 </div>
             </section>
@@ -617,10 +611,7 @@ export default function Switchfromskype() {
 
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                                 {/* Primary */}
-                                <a href="/get-local-number">
-
-
-                                    <button
+                                <Link href="/get-local-number"
                                         className="h-12 px-8 rounded-xl
                                     bg-[#EB643F]
                                     text-white
@@ -632,13 +623,10 @@ export default function Switchfromskype() {
                                     >
 
                                         Get a Local Number →
-                                    </button>
-
-                                </a>
+                                    </Link>
 
                                 {/* Secondary */}
-                                <a href="/pricing">
-                                    <button
+                                <Link href="/pricing#core-plans"
                                         className="h-12 px-8 rounded-xl
                                     bg-white
                                     text-[#123533]
@@ -649,11 +637,9 @@ export default function Switchfromskype() {
                                     >
 
                                         See Pricing
-                                    </button>
-
-                                </a>
+                                    </Link>
                                 {/* Outline */}
-                                <a href="/contact-sales"> <button
+                                <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                                     border border-white/25
                                     text-white
@@ -665,7 +651,7 @@ export default function Switchfromskype() {
                                 >
 
                                     Talk to Sales
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Footer Text */}

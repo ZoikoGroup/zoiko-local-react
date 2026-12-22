@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import {
     FiSearch,
     FiCheck,
@@ -629,13 +630,13 @@ export default function Getlocalnumber() {
 
                         <div className="grid md:grid-cols-2 gap-5 mt-8">
 
-                            <button className="rounded-full text-sm md:text-base bg-[#EC643E] hover:bg-[#D95934] transition text-white py-4 font-semibold">
-                                Search Available Numbers →
-                            </button>
+                            <Link href="/start-free" className="inline-flex items-center justify-center rounded-full text-sm md:text-base bg-[#EC643E] hover:bg-[#D95934] transition text-white py-4 font-semibold">
+                                Get Started Free →
+                            </Link>
 
-                            <button className="rounded-full text-sm md:text-base border border-gray-300 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700 py-4 font-semibold text-[#123533] dark:text-white">
+                            <Link href="/number-porting" className="inline-flex items-center justify-center rounded-full text-sm md:text-base border border-gray-300 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700 py-4 font-semibold text-[#123533] dark:text-white">
                                 Port an Existing Number
-                            </button>
+                            </Link>
 
                         </div>
 
@@ -654,9 +655,11 @@ export default function Getlocalnumber() {
 
                             </div>
 
-                            <button className="text-[#E66845] font-semibold hover:underline">
+                            <Link href="/contact-sales#request-sales-consultation" className="text-[#E66845] font-semibold hover:underline">
+
                                 Talk to Sales →
-                            </button>
+
+                            </Link>
 
                         </div>
 
@@ -783,17 +786,17 @@ export default function Getlocalnumber() {
 
                                 <div className="flex flex-col sm:flex-row gap-3 mt-8">
 
-                                    <button className="flex-1 rounded-full bg-[#EB643F] hover:bg-[#D95934] transition text-white font-semibold py-3">
+                                    <Link href="/start-free" className="flex-1 rounded-full bg-[#EB643F] hover:bg-[#D95934] transition text-white font-semibold py-3 text-center inline-flex items-center justify-center">
 
                                         Reserve This Number
 
-                                    </button>
+                                    </Link>
 
-                                    <button className="flex-1 rounded-full border border-[#D8D0C5] dark:border-slate-600 hover:bg-white dark:hover:bg-slate-700 transition font-semibold text-[#123533] dark:text-white py-3">
+                                    <Link href={item.secondaryBtn === "Port an Existing Number" ? "/number-porting" : "/global-coverage"} className="flex-1 rounded-full border border-[#D8D0C5] dark:border-slate-600 hover:bg-white dark:hover:bg-slate-700 transition font-semibold text-[#123533] dark:text-white py-3 text-center inline-flex items-center justify-center">
 
                                         {item.secondaryBtn}
 
-                                    </button>
+                                    </Link>
 
                                 </div>
 
@@ -1196,11 +1199,14 @@ export default function Getlocalnumber() {
 
                                 {/* Button */}
 
-                                <button
-                                    className="mt-6 w-full h-10 rounded-full border border-[#D9D3C8] dark:border-slate-600 bg-white dark:bg-slate-700 text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#EB643F] hover:border-[#EB643F] hover:text-white"
+                                <Link
+                                    href={plan.button === "Talk to Sales" ? "/contact-sales#request-sales-consultation" : "/start-free"}
+                                    className="mt-6 inline-flex w-full h-10 items-center justify-center rounded-full border border-[#D9D3C8] dark:border-slate-600 bg-white dark:bg-slate-700 text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#EB643F] hover:border-[#EB643F] hover:text-white"
                                 >
+
                                     {plan.button}
-                                </button>
+
+                                </Link>
 
                             </div>
 
@@ -1323,17 +1329,17 @@ export default function Getlocalnumber() {
 
                             <div className="mt-10 space-y-4">
 
-                                <button className="w-full h-12 rounded-full bg-[#EB643F] text-white font-semibold transition hover:bg-[#D95934]">
+                                <Link href="/switch-from-skype" className="inline-flex w-full h-12 items-center justify-center rounded-full bg-[#EB643F] text-white font-semibold transition hover:bg-[#D95934]">
 
-                                    Start Skype Replacement
+                                Start Skype Replacement
 
-                                </button>
+                            </Link>
 
-                                <button className="w-full h-12 rounded-full bg-white text-[#123533] font-semibold border border-white transition hover:bg-gray-100">
+                            <Link href="/number-porting" className="inline-flex w-full h-12 items-center justify-center rounded-full bg-white text-[#123533] font-semibold border border-white transition hover:bg-gray-100">
 
-                                    Check Porting Eligibility
+                                Check Porting Eligibility
 
-                                </button>
+                            </Link>
 
                             </div>
 
@@ -1494,9 +1500,9 @@ export default function Getlocalnumber() {
                                     {card.link && (
                                         <>
                                             {" "}
-                                            <button className="font-semibold text-[#EB643F] hover:underline">
+                                            <Link href="/contact-support#support-form" className="font-semibold text-[#EB643F] hover:underline">
                                                 {card.link}
-                                            </button>
+                                            </Link>
                                         </>
                                     )}
 
@@ -1897,13 +1903,13 @@ export default function Getlocalnumber() {
 
                     <div className="mt-12 flex justify-center">
 
-                        <button
+                        <Link href="/contact-sales#request-sales-consultation"
                             className="px-8 h-11 rounded-full border border-[#D8D2C7] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white text-sm font-semibold transition-all duration-300 hover:bg-[#EB643F] hover:border-[#EB643F] hover:text-white"
                         >
 
                             Talk to a Specialist
 
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -1989,27 +1995,23 @@ export default function Getlocalnumber() {
 
                                 {/* Primary */}
 
-                                <button className="w-full sm:w-auto px-7 h-12 rounded-full bg-[#EB643F] text-white font-semibold text-sm transition-all duration-300 hover:bg-[#D95B38] hover:shadow-xl">
+                                                        <Link href="/start-free" className="inline-flex w-full sm:w-auto px-7 h-12 items-center justify-center rounded-full bg-[#EB643F] text-white font-semibold text-sm transition-all duration-300 hover:bg-[#D95B38] hover:shadow-lg">
 
-                                    Search Available Numbers →
+                            Get Started Free →
 
-                                </button>
+                        </Link>
 
-                                {/* Secondary */}
+                        <Link href="/number-porting" className="inline-flex w-full sm:w-auto px-7 h-12 items-center justify-center rounded-full bg-white text-[#123533] font-semibold text-sm transition-all duration-300 hover:bg-gray-100">
 
-                                <button className="w-full sm:w-auto px-7 h-12 rounded-full bg-white text-[#123533] font-semibold text-sm transition-all duration-300 hover:bg-gray-100">
+                            Port an Existing Number
 
-                                    Port an Existing Number
+                        </Link>
 
-                                </button>
+                        <Link href="/contact-sales#request-sales-consultation" className="inline-flex w-full sm:w-auto px-7 h-12 items-center justify-center rounded-full border border-[#4B7772] text-white font-semibold text-sm transition-all duration-300 hover:bg-white/10">
 
-                                {/* Outline */}
+                            Talk to Sales for Bulk Numbers
 
-                                <button className="w-full sm:w-auto px-7 h-12 rounded-full border border-[#4B7772] text-white font-semibold text-sm transition-all duration-300 hover:border-white hover:bg-white/10">
-
-                                    Talk to Sales for Bulk Numbers
-
-                                </button>
+                        </Link>
 
                             </div>
 

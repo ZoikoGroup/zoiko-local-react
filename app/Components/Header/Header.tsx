@@ -115,7 +115,7 @@ export default function Header() {
                         title="Solutions"
                         items={solutionItems}
                         buttonText="Talk to Sales"
-                        buttonlink="/contact-sales"
+                        buttonlink="/contact-sales#request-sales-consultation"
                         onClose={() => setActiveMegaMenu(null)}
                       />
                     </div>
@@ -125,7 +125,7 @@ export default function Header() {
 
               {[
                 { label: "Global Coverage", href: "/global-coverage" },
-                { label: "Plans and Pricing", href: "/pricing" },
+                { label: "Plans and Pricing", href: "/pricing#core-plans" },
                 { label: "Resources", href: "/resources" },
               ].map((item) => (
                 <li key={item.label}>
@@ -242,7 +242,7 @@ export default function Header() {
               {/* Regular links */}
               {[
                 { label: "Global Coverage", href: "/global-coverage" },
-                { label: "Plans and Pricing", href: "/pricing" },
+                { label: "Plans and Pricing", href: "/pricing#core-plans" },
                 { label: "Resources", href: "/resources" },
               ].map((item) => (
                 <Link
@@ -257,14 +257,14 @@ export default function Header() {
 
               <div className="flex flex-col gap-3 pt-4">
                 <Link
-                  href="/signin"
+                  href="/login"
                   onClick={() => setOpen(false)}
                   className="rounded-lg border border-slate-300 px-4 py-3 text-center font-medium text-slate-900 dark:border-slate-700 dark:text-slate-100"
                 >
                   Sign In
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/start-free"
                   onClick={() => setOpen(false)}
                   className="rounded-lg bg-[#F26B45] px-4 py-3 text-center font-semibold text-white"
                 >

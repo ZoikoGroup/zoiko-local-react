@@ -81,16 +81,16 @@ export default function Platform() {
                             {/* Buttons */}
                             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                                 <Link href="/get-local-number">
-                                    <button className="flex items-center justify-center gap-2 rounded-2xl bg-[#F26B45] px-7 py-3.5 font-semibold text-white transition hover:bg-[#EB5D34]">
+                                    <Link href="/get-local-number" className="flex items-center justify-center gap-2 rounded-2xl bg-[#F26B45] px-7 py-3.5 font-semibold text-white transition hover:bg-[#EB5D34]">
                                         Get a Local Number
                                         <FiArrowRight />
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* <Link href="/explore-the-platform"> */}
-                                <button className="rounded-2xl border border-[#D8D2C8] bg-white px-7 py-3.5 font-semibold text-[#143A36] transition hover:bg-[#F8F5F1] dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                                <Link href="/platform" className="rounded-2xl border border-[#D8D2C8] bg-white px-7 py-3.5 font-semibold text-[#143A36] transition hover:bg-[#F8F5F1] dark:border-slate-700 dark:bg-slate-900 dark:text-white">
                                     Explore the Platform
-                                </button>
+                                </Link>
                                 {/* </Link> */}
                             </div>
 
@@ -438,10 +438,10 @@ export default function Platform() {
 
                                     {/* Link */}
                                     <Link href={item.href}>
-                                        <button className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F26B45] transition hover:gap-3">
+                                        <Link href="/contact-support#support-form" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F26B45] transition hover:gap-3">
                                             {item.link}
                                             <FiArrowRight size={14} />
-                                        </button>
+                                        </Link>
                                     </Link>
                                 </div>
                             );
@@ -533,7 +533,7 @@ export default function Platform() {
                     {/* CTA */}
                     <div className="mt-12 flex justify-center">
                         <Link href="/get-local-number">
-                            <button
+                            <Link href="/get-local-number"
                                 className="
           inline-flex
           items-center
@@ -554,7 +554,7 @@ export default function Platform() {
                             >
                                 Check Number Availability
                                 <FiArrowRight size={16} />
-                            </button>
+                            </Link>
                         </Link>
                     </div>
 
@@ -836,7 +836,7 @@ export default function Platform() {
                     {/* CTA */}
                     <div className="mt-12 flex justify-center">
                         <Link href="/get-local-number">
-                            <button
+                            <Link href="/get-local-number"
                                 className="
           inline-flex
           items-center
@@ -857,7 +857,7 @@ export default function Platform() {
                             >
                                 Get a Local Number
                                 <FiArrowRight size={15} />
-                            </button>
+                            </Link>
                         </Link>
                     </div>
 
@@ -987,7 +987,7 @@ export default function Platform() {
                             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
                                 <Link href="/get-local-number">
-                                    <button
+                                    <Link href="/global-coverage"
                                         className="
               rounded-xl
               border
@@ -1004,11 +1004,11 @@ export default function Platform() {
             "
                                     >
                                         Explore Global Coverage
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 <Link href="#">
-                                    <button
+                                    <Link href="/contact-sales#request-sales-consultation"
                                         className="
               rounded-xl
               border
@@ -1024,7 +1024,7 @@ export default function Platform() {
             "
                                     >
                                         Request a Market
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 
@@ -1056,7 +1056,7 @@ export default function Platform() {
                                 platform scales into a lasting part of how you operate.
                             </p>
                             <Link href="/get-local-number">
-                                <button
+                                <Link href="/get-local-number"
                                     className="
             mt-10
             rounded-lg
@@ -1074,7 +1074,7 @@ export default function Platform() {
           "
                                 >
                                     Start with a Local Number →
-                                </button>
+                                </Link>
                             </Link>
                         </div>
 
@@ -1195,7 +1195,7 @@ export default function Platform() {
 
                                 {/* Primary */}
                                 <Link href="/get-local-number">
-                                    <button
+                                    <Link href="/get-local-number"
                                         className="
               inline-flex
               items-center
@@ -1215,12 +1215,12 @@ export default function Platform() {
                                     >
                                         Get a Local Number
                                         <FiArrowRight size={15} />
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* Secondary */}
                                 <Link href="/get-local-number">
-                                    <button
+                                    <Link href="/get-local-number"
                                         className="
               rounded-lg
               border
@@ -1237,12 +1237,12 @@ export default function Platform() {
             "
                                     >
                                         Check Number Availability
-                                    </button>
+                                    </Link>
                                 </Link>
 
                                 {/* Third */}
-                                <Link href="/pricing">
-                                    <button
+                                <Link href="/pricing#core-plans">
+                                    <Link href="/pricing#core-plans"
                                         className="
               rounded-lg
               border
@@ -1259,7 +1259,7 @@ export default function Platform() {
             "
                                     >
                                         See Pricing
-                                    </button>
+                                    </Link>
                                 </Link>
                             </div>
 

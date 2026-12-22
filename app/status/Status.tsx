@@ -548,12 +548,11 @@ export default function StatusPage() {
 
                   <p className="mt-4 text-[13.5px] leading-6 text-[#3F4B45]">{m.body}</p>
 
-                  <button
-                    type="button"
+                  <Link href="/status"
                     className="mt-5 h-10 rounded-lg border border-[#E4DED0] px-4 text-[13px] font-semibold text-[#0E2A21] transition hover:border-[#0E2A21]"
                   >
                     View maintenance details
-                  </button>
+                  </Link>
                 </div>
               ))}
             </div>
@@ -681,12 +680,11 @@ export default function StatusPage() {
                 </div>
               ))}
 
-              <button
-                type="button"
+              <Link href="/status"
                 className="h-10 rounded-lg border border-[#E4DED0] bg-white px-4 text-[13px] font-semibold text-[#0E2A21] transition hover:border-[#0E2A21]"
               >
                 View all incident history
-              </button>
+              </Link>
             </div>
           )}
         </div>
@@ -738,18 +736,16 @@ export default function StatusPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap gap-3">
-                <button
-                  type="button"
+                <a href="mailto:support@zoikolocal.com?subject=Subscribe%20to%20Zoiko%20Local%20status%20updates"
                   className="h-11 rounded-lg bg-[#0E3A36] px-5 text-[13.5px] font-semibold text-white transition hover:bg-[#0B302D]"
                 >
                   Subscribe
-                </button>
-                <button
-                  type="button"
+                </a>
+                <Link href="/contact-support#support-form"
                   className="h-11 rounded-lg border border-[#E4DED0] bg-white px-5 text-[13.5px] font-semibold text-[#0E2A21] transition hover:border-[#0E2A21]"
                 >
                   Manage an existing subscription
-                </button>
+                </Link>
               </div>
 
               <p className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-[#8C8271]">
@@ -835,14 +831,11 @@ export default function StatusPage() {
               </p>
             </div>
           </div>
-          <a href="/contact-support">
-            <button
-              type="button"
+          <Link href="/contact-support#support-form"
               className="h-11 shrink-0 rounded-lg border border-[#0E2A21] bg-white px-5 text-[13.5px] font-semibold text-[#0E2A21] transition hover:bg-white/60"
             >
               Contact support
-            </button>
-          </a>
+            </Link>
         </div>
       </div>
     </main>

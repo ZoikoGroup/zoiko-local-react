@@ -99,12 +99,12 @@ function GlobalCoverage() {
               presence as your customer footprint grows. Sound local. Reach anywhere.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button className={coralBtn}>Check Number Availability →</button>
-              <button className={outlineBtn}>Talk to Sales</button>
+              <a href="/get-local-number" className={coralBtn}>Check Number Availability →</a>
+              <a href="/contact-sales#request-sales-consultation" className={outlineBtn}>Talk to Sales</a>
             </div>
             <p className="mt-5 text-sm text-gray-600 dark:text-gray-400">
               Replacing a Skype Number across markets?{" "}
-              <a href="#" className="font-semibold text-[#d9603f] hover:underline">
+              <a href="/switch-from-skype" className="font-semibold text-[#d9603f] hover:underline">
                 Switch from Skype →
               </a>
             </p>
@@ -166,7 +166,7 @@ function GlobalCoverage() {
                 <h3 className="mt-4 text-base font-bold dark:text-white">{m.name}</h3>
                 <p className="mt-0.5 text-sm text-gray-400">{m.dial}</p>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{m.desc}</p>
-                <a href="#" className="mt-4 inline-block text-sm font-semibold text-[#d9603f] hover:underline">
+                <a href={m.href} className="mt-4 inline-block text-sm font-semibold text-[#d9603f] hover:underline">
                   {m.cta} →
                 </a>
               </div>
@@ -185,8 +185,8 @@ function GlobalCoverage() {
             your request helps us prioritize what&rsquo;s next.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={coralBtn}>Request a Market →</button>
-            <button className={outlineBtn}>Talk to Sales</button>
+            <a href="/contact-sales#request-sales-consultation" className={coralBtn}>Request a Market →</a>
+            <a href="/contact-sales#request-sales-consultation" className={outlineBtn}>Talk to Sales</a>
           </div>
         </div>
       </section>
@@ -263,13 +263,13 @@ function GlobalCoverage() {
             Check availability, get a local number in any live market, and expand your presence as you grow.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button className={coralBtn}>Check Number Availability →</button>
-            <button className={outlineBtnDark}>Request a Market</button>
-            <button className={outlineBtnDark}>Talk to Sales</button>
+            <a href="/get-local-number" className={coralBtn}>Check Number Availability →</a>
+            <a href="/contact-sales#request-sales-consultation" className={outlineBtnDark}>Request a Market</a>
+            <a href="/contact-sales#request-sales-consultation" className={outlineBtnDark}>Talk to Sales</a>
           </div>
           <p className="mt-6 text-sm text-white/70">
             Replacing a Skype Number?{" "}
-            <a href="#" className="font-semibold text-[#e9a98f] hover:underline">
+            <a href="/switch-from-skype" className="font-semibold text-[#e9a98f] hover:underline">
               Switch from Skype →
             </a>
           </p>

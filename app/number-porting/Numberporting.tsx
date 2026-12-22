@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from 'next/link';
 import { FiCheck, FiPhone, FiMapPin, FiMic, FiPlus, FiMinus } from "react-icons/fi";
 
 const portingSteps = [
@@ -115,16 +116,15 @@ export default function Numberporting() {
 
                             {/* Buttons */}
                             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-<a href="/virtual-phone-numbers">
-                                <button
+<Link href="/number-porting"
                                     className="h-12 px-8 rounded-xl bg-[#EB643F]
                         text-white text-sm font-semibold shadow-lg
                         hover:bg-[#D95A37] transition-all duration-300"
                                 >
                                     Check Porting Eligibility →
-                                </button></a>
+                                </Link>
 
-                              <a href="/contact-sales">  <button
+                              <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                         border border-[#0F6660]
                         dark:border-slate-600
@@ -136,7 +136,7 @@ export default function Numberporting() {
                         transition-all duration-300"
                                 >
                                     Talk to Sales
-                                </button></a>
+                                </Link>
                             </div>
 
                             {/* Helper */}
@@ -429,7 +429,7 @@ export default function Numberporting() {
                             <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
 
                                 {/* Primary */}
-                                <a href="/virtual-phone-numbers"><button
+                                <Link href="/number-porting"
                                     className="h-12 px-8 rounded-xl
                         bg-[#EB643F]
                         text-white
@@ -441,10 +441,9 @@ export default function Numberporting() {
                         transition-all duration-300"
                                 >
                                     Check Porting Eligibility →
-                                </button>
-</a>
+                                </Link>
                                 {/* Secondary */}
-                            <a href="/contact-sales">    <button
+                            <Link href="/contact-sales#request-sales-consultation"
                                     className="h-12 px-8 rounded-xl
                         border border-white/25
                         text-white
@@ -455,10 +454,10 @@ export default function Numberporting() {
                         transition-all duration-300"
                                 >
                                     Talk to Sales
-                                </button></a>
+                                </Link>
 
                                 {/* Tertiary */}
-                               <a href="/contact-support"> <button
+                               <Link href="/contact-support"
                                     className="h-12 px-8 rounded-xl
                         border border-white/25
                         text-white
@@ -469,7 +468,7 @@ export default function Numberporting() {
                         transition-all duration-300"
                                 >
                                     Contact Support
-                                </button></a>
+                                </Link>
 
                             </div>
                         </div>

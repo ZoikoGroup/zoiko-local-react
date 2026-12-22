@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode, type SVGProps } from "react";
+import { useState, type FormEvent, type ReactNode, type SVGProps } from "react";
 import { type JSX } from "react";
 
 /**
@@ -260,7 +260,7 @@ const salesPaths: {
     title: "I manage teams or locations",
     desc: "SMB, enterprise, franchises, multi-office.",
     cta: "Talk to Sales",
-    href: "/contact-sales",
+    href: "#request-sales-consultation",
   },
 ];
 
@@ -433,6 +433,41 @@ function ContactSales() {
     () => new Set(needHelpOptions.filter((o) => o.selected).map((o) => o.label))
   );
   const [agreed, setAgreed] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const value = (key: string) => String(data.get(key) || "").trim();
+    const selectedNeeds = Array.from(needHelp);
+    const lines = [
+      `Name: ${value("name")}`,
+      `Business email: ${value("email")}`,
+      value("phone") ? `Phone: ${value("phone")}` : null,
+      `Preferred contact method: ${value("contactMethod")}`,
+      value("company") ? `Company: ${value("company")}` : null,
+      value("website") ? `Website: ${value("website")}` : null,
+      value("country") ? `Country: ${value("country")}` : null,
+      value("industry") && value("industry") !== "Select..."
+        ? `Industry: ${value("industry")}`
+        : null,
+      `Needs help with: ${selectedNeeds.join(", ") || "General enquiry"}`,
+      value("users") ? `Number of users: ${value("users")}` : null,
+      value("locations") ? `Locations: ${value("locations")}` : null,
+      value("countries") ? `Countries required: ${value("countries")}` : null,
+      value("timeline") ? `Timeline: ${value("timeline")}` : null,
+      "",
+      value("message") || "No additional details provided.",
+    ].filter((line): line is string => line !== null);
+
+    const subject = `Sales enquiry: ${selectedNeeds.join(", ") || "Zoiko Local"}${
+      value("company") ? ` - ${value("company")}` : ""
+    }`;
+    window.location.href = `mailto:sales@zoikolocal.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(lines.join("\n"))}`;
+    setRequestSent(true);
+  };
 
   const toggleHelp = (label: string) =>
     setNeedHelp((prev) => {
@@ -460,11 +495,11 @@ function ContactSales() {
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="#request-sales-consultation"> <button className={coralBtn}>
+            <a href="#request-sales-consultation" className={coralBtn}>
               Request Sales Consultation <Icons.arrowRight className="h-4 w-4" />
-            </button></a>
-           <a href="/switch-from-skype"><button className={lightBtn}>Build My Migration Plan</button></a>
-           <a href="/get-local-number">  <button className={lightBtn}>Check Number Availability</button> </a>
+            </a>
+            <a href="/switch-from-skype" className={lightBtn}>Build My Migration Plan</a>
+            <a href="/get-local-number" className={lightBtn}>Check Number Availability</a>
           </div>
 
           <ul className="mx-auto mt-7 flex max-w-2xl flex-wrap justify-center gap-x-6 gap-y-2">
@@ -474,6 +509,16 @@ function ContactSales() {
               </li>
             ))}
           </ul>
+
+          <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            Prefer to write directly?{" "}
+            <a
+              href="mailto:sales@zoikolocal.com"
+              className="font-semibold text-[#d9603f] hover:underline"
+            >
+              sales@zoikolocal.com
+            </a>
+          </p>
         </div>
       </section>
 
@@ -595,7 +640,7 @@ function ContactSales() {
             ))}
           </div>
 
-         <a href="/switch-from-skype"><button className={`${coralBtn} mt-10`}>Build My Migration Plan</button></a>
+         <a href="/switch-from-skype" className={`${coralBtn} mt-10`}>Build My Migration Plan</a>
         </div>
       </section>
 
@@ -650,7 +695,7 @@ function ContactSales() {
 
           <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_380px]">
             {/* Form card */}
-            <form id="request-sales-consultation" className="rounded-3xl bg-white p-8 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
+            <form id="request-sales-consultation" onSubmit={handleSubmit} className="scroll-mt-28 rounded-3xl bg-white p-8 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
                 Contact details
               </p>
@@ -659,6 +704,8 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Name</span>
                   <input
                     type="text"
+                    name="name"
+                    required
                     placeholder="Your name"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -667,6 +714,8 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Business email</span>
                   <input
                     type="email"
+                    name="email"
+                    required
                     placeholder="you@company.com"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -675,13 +724,14 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Phone number</span>
                   <input
                     type="tel"
+                    name="phone"
                     placeholder="Optional"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
                 </label>
                 <label className="block">
                   <span className="text-sm font-semibold dark:text-white">Preferred contact method</span>
-                  <select className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white">
+                  <select name="contactMethod" className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white">
                     <option>Email</option>
                     <option>Phone</option>
                   </select>
@@ -696,6 +746,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Company name</span>
                   <input
                     type="text"
+                    name="company"
                     placeholder="Acme Trade Co"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -704,6 +755,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Website</span>
                   <input
                     type="text"
+                    name="website"
                     placeholder="acme.com (optional)"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -712,13 +764,14 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Country</span>
                   <input
                     type="text"
+                    name="country"
                     placeholder="United States"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
                 </label>
                 <label className="block">
                   <span className="text-sm font-semibold dark:text-white">Industry</span>
-                  <select className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white">
+                  <select name="industry" className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white">
                     <option>Select...</option>
                   </select>
                 </label>
@@ -756,6 +809,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Number of users</span>
                   <input
                     type="text"
+                    name="users"
                     placeholder="1–5"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -764,6 +818,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Locations</span>
                   <input
                     type="text"
+                    name="locations"
                     placeholder="1"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -772,6 +827,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Countries required</span>
                   <input
                     type="text"
+                    name="countries"
                     placeholder="e.g. US, UK"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -780,6 +836,7 @@ function ContactSales() {
                   <span className="text-sm font-semibold dark:text-white">Timeline</span>
                   <input
                     type="text"
+                    name="timeline"
                     placeholder="This month"
                     className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
                   />
@@ -789,6 +846,7 @@ function ContactSales() {
               <label className="mt-8 block">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">Message</span>
                 <textarea
+                  name="message"
                   rows={3}
                   placeholder="Tell us about your current setup, goals or anything specific (optional)."
                   className="mt-2 w-full resize-none rounded-xl border border-black/10 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-[#d9603f] focus:outline-none focus:ring-1 focus:ring-[#d9603f] dark:border-white/15 dark:bg-white/5 dark:text-white"
@@ -798,12 +856,14 @@ function ContactSales() {
               <label className="mt-6 flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-400">
                 <input
                   type="checkbox"
+                  name="consent"
+                  required
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
                   className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-black/20 text-[#d9603f] focus:ring-[#d9603f]"
                 />
                 I agree that Zoiko Local may contact me about this enquiry, per the{" "}
-                <a href="#" className="font-semibold text-[#d9603f] hover:underline">
+                <a href="/zoiko-local-privacy-policy" className="font-semibold text-[#d9603f] hover:underline">
                   Privacy Policy
                 </a>
                 .
@@ -812,6 +872,18 @@ function ContactSales() {
               <button type="submit" className={`${coralBtn} mt-5 w-full justify-center`}>
                 Request Sales Consultation
               </button>
+              {requestSent && (
+                <div
+                  role="status"
+                  className="mt-4 rounded-xl bg-[#fdece6] px-4 py-3 text-sm leading-relaxed text-[#8a3a22]"
+                >
+                  Your email app should open with your request addressed to{" "}
+                  <a href="mailto:sales@zoikolocal.com" className="font-semibold underline">
+                    sales@zoikolocal.com
+                  </a>
+                  . If it doesn&rsquo;t open, email us directly at that address.
+                </div>
+              )}
             </form>
 
             {/* Sidebar */}
@@ -828,6 +900,27 @@ function ContactSales() {
                     </li>
                   ))}
                 </ol>
+              </div>
+
+              <div className="rounded-3xl bg-white p-7 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
+                <h3 className="text-base font-bold dark:text-white">Prefer email?</h3>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                  Send your requirements directly to{" "}
+                  <a
+                    href="mailto:sales@zoikolocal.com"
+                    className="font-semibold text-[#d9603f] hover:underline"
+                  >
+                    sales@zoikolocal.com
+                  </a>
+                  .
+                </p>
+                <p className="mt-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                  Looking for plans and pricing first?{" "}
+                  <a href="/pricing#core-plans" className="font-semibold text-[#d9603f] hover:underline">
+                    Compare plans
+                  </a>
+                  .
+                </p>
               </div>
 
               <div className="rounded-3xl bg-white p-7 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
@@ -930,9 +1023,9 @@ function ContactSales() {
             workflow, Zoiko Local Sales can help you choose the right path.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-           <a href="/contact-sales"><button className={coralBtn}>Request Sales Consultation</button></a>
-            <a href="/switch-from-skype"><button className={lightBtn}>Build My Migration Plan</button></a>
-            <a href="/get-local-number"><button className={outlineDarkBtn}>Check Number Availability</button></a>
+            <a href="#request-sales-consultation" className={coralBtn}>Request Sales Consultation</a>
+            <a href="/switch-from-skype" className={lightBtn}>Build My Migration Plan</a>
+            <a href="/get-local-number" className={outlineDarkBtn}>Check Number Availability</a>
           </div>
         </div>
       </section>

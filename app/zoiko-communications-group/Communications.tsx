@@ -473,7 +473,7 @@ export default function AboutCommunicationsGroup() {
                   Explore Zoiko Local
                 </Link>
                 <Link
-                  href="/pricing"
+                  href="/pricing#core-plans"
                   className="inline-flex h-11 items-center justify-center rounded-full border border-white/25 px-6 text-[13.5px] font-semibold text-white transition hover:bg-white/10"
                 >
                   View plans &amp; pricing

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from 'next/link';
 import Image from "next/image";
 
 
@@ -129,8 +130,8 @@ function Localbusinessnumbers() {
               the markets you serve. Sound local. Reach anywhere.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-             <a href="/get-local-number"></a> <button className={coralBtn}>Get a Local Number →</button>
-             <a href="#"></a> <button className={outlineBtn}>How it works</button>
+             <a href="/get-local-number"></a> <Link href="/get-local-number" className={coralBtn}>Get a Local Number →</Link>
+             <a href="#"></a> <Link href="/platform" className={outlineBtn}>How it works</Link>
             </div>
             <p className="mt-5 text-sm text-gray-600 dark:text-gray-400">
               Replacing a Skype Number?{" "}
@@ -191,7 +192,7 @@ function Localbusinessnumbers() {
                 </li>
               ))}
             </ul>
-           <a href="/get-local-number"><button className={`${coralBtn} mt-8`}>Get a Local Number →</button></a>
+           <Link href="/get-local-number" className={`${coralBtn} mt-8`}>Get a Local Number →</Link>
           </div>
 
           {/* What you get card */}
@@ -248,9 +249,9 @@ function Localbusinessnumbers() {
               reachable from anywhere.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-             <a href="/get-local-number"><button className={coralBtn}>Get a Local Number →</button></a>
-             <a href="/pricing"><button className={outlineBtnDark}>See Pricing</button></a>
-             <a href="/contact-sales"><button className={outlineBtnDark}>Talk to Sales</button></a>
+             <Link href="/get-local-number" className={coralBtn}>Get a Local Number →</Link>
+             <Link href="/pricing#core-plans" className={outlineBtnDark}>See Pricing</Link>
+             <Link href="/contact-sales#request-sales-consultation" className={outlineBtnDark}>Talk to Sales</Link>
             </div>
             <p className="mt-6 text-sm text-white/70">
               Replacing a Skype Number?{" "}

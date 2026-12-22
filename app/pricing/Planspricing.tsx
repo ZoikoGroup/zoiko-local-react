@@ -1,4 +1,6 @@
-import React from 'react'
+"use client";
+
+import React, { useEffect, useState } from 'react'
 import {
     FiArrowUpRight,
     FiGlobe,
@@ -6,6 +8,7 @@ import {
     FiPhone, FiCheck, FiVideo,
 } from "react-icons/fi";
 import Faq from '../Components/Faq';
+import { getPublicPlanPrice } from '@/lib/api';
 
 const pricingHighlights = [
     {
@@ -55,11 +58,13 @@ const corePlans = [
     {
         title: "Starter",
         subtitle: "Solo professionals, new businesses and small teams.",
-        price: "catalog",
+        planCode: "starter",
+        price: "",
         pricePrefix: "from",
         note:
             "per month + usage, taxes and number charges where applicable.",
         button: "Start Starter",
+        href: "/start-free#start-form",
         primary: false,
         popular: false,
         features: [
@@ -74,11 +79,13 @@ const corePlans = [
         title: "Business",
         subtitle:
             "Growing teams that need reliable customer communication.",
-        price: "catalog",
+        planCode: "business",
+        price: "",
         pricePrefix: "from",
         note:
             "per month + selected numbers, usage and add-ons.",
         button: "Choose Business",
+        href: "/start-free#start-form",
         primary: true,
         popular: true,
         features: [
@@ -99,6 +106,7 @@ const corePlans = [
         note:
             "based on geography, usage, AI, compliance and support needs.",
         button: "Talk to Sales",
+        href: "/contact-sales#request-sales-consultation",
         primary: false,
         popular: false,
         features: [
@@ -118,6 +126,7 @@ const capabilityPricing = [
         description:
             "Varies by country, number type, availability, verification and porting eligibility. We show clear 'from' ranges and a country selector, not one misleading global price.",
         button: "Search Available Numbers",
+        href: "/get-local-number",
         primary: false,
     },
     {
@@ -126,6 +135,7 @@ const capabilityPricing = [
         description:
             "Choose pay-as-you-go, bundled minutes or a custom calling package. Destination rates and fair-use principles are shown by country.",
         button: "View Calling Options",
+        href: "/calling",
         primary: false,
     },
     {
@@ -134,6 +144,7 @@ const capabilityPricing = [
         description:
             "Part of the same workspace: client meetings, team sessions, consultations and support calls. Seats, recording, storage and admin controls are plan variables.",
         button: "Add Video to My Plan",
+        href: "/video",
         primary: false,
     },
     {
@@ -142,6 +153,7 @@ const capabilityPricing = [
         description:
             "When missed calls start costing revenue, add a smarter front desk. Pricing may depend on call volume, answering minutes, routing rules, summaries, languages and transcription. Starter, Business and Advanced AI packages available.",
         button: "Add AI Receptionist",
+        href: "/ai-receptionist",
         primary: true,
     },
 ];
@@ -156,6 +168,7 @@ const bundlePlans = [
             "Essential controls",
         ],
         button: "Search Numbers",
+        href: "/get-local-number",
     },
     {
         title: "Business Communication Pack",
@@ -167,6 +180,7 @@ const bundlePlans = [
             "Admin & support",
         ],
         button: "Build My Plan",
+        href: "#pricing-estimator",
     },
     {
         title: "AI Front Desk Pack",
@@ -178,6 +192,7 @@ const bundlePlans = [
             "After-hours capture",
         ],
         button: "Add AI Front Desk",
+        href: "/ai-receptionist",
     },
     {
         title: "Global Operations Pack",
@@ -189,6 +204,7 @@ const bundlePlans = [
             "Compliance review",
         ],
         button: "Contact Sales",
+        href: "/contact-sales#request-sales-consultation",
     },
 ];
 const comparisonData = [
@@ -277,7 +293,54 @@ const faqItems = [
             "Zoiko Local has a dedicated Skype migration path. Number porting fees may apply depending on your country and carrier. Setup assistance is included in Business plans and above at no extra charge.",
     },
 ];
+function formatPlanPrice(amountMinorUnits: number, currencyCode: string): string {
+    try {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: currencyCode,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(amountMinorUnits / 100);
+    } catch {
+        return `${currencyCode} ${(amountMinorUnits / 100).toFixed(2)}`;
+    }
+}
 export default function Planspricing() {
+    const [planPrices, setPlanPrices] = useState<Record<string, string>>({});
+    const [pricesLoaded, setPricesLoaded] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        const codes = ["starter", "business"];
+        Promise.all(
+            codes.map(async (code) => {
+                try {
+                    const entry = await getPublicPlanPrice(code);
+                    if (!entry) return [code, null] as const;
+                    return [code, formatPlanPrice(entry.amount_minor_units, entry.currency_code)] as const;
+                } catch {
+                    return [code, null] as const;
+                }
+            }),
+        ).then((items) => {
+            if (cancelled) return;
+            const next: Record<string, string> = {};
+            for (const [code, label] of items) {
+                if (label) next[code] = label;
+            }
+            setPlanPrices(next);
+            setPricesLoaded(true);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const priceFor = (plan: { planCode?: string; price: string }) => {
+        if (!plan.planCode) return plan.price;
+        if (planPrices[plan.planCode]) return planPrices[plan.planCode];
+        return pricesLoaded ? "Confirm at checkout" : "Loading price…";
+    };
     return (
         <>
             {/* HERO section */}
@@ -334,23 +397,23 @@ export default function Planspricing() {
 
                     <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
 
-                        <button className="h-12 px-8 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                        <a href="/start-free" className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
 
                             Start Free
 
-                        </button>
+                        </a>
 
-                        <button className="h-12 px-8 rounded-full bg-white dark:bg-slate-800 border border-[#D9D2C8] dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] dark:hover:text-[#0F6660] transition">
+                        <a href="#pricing-estimator" className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-white dark:bg-slate-800 border border-[#D9D2C8] dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] dark:hover:text-[#0F6660] transition">
 
                             Build My Estimate
 
-                        </button>
+                        </a>
 
-                        <button className="h-12 px-8 rounded-full bg-white dark:bg-slate-800 border border-[#D9D2C8] dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] dark:hover:text-[#0F6660] transition">
+                        <a href="/contact-sales#request-sales-consultation" className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-white dark:bg-slate-800 border border-[#D9D2C8] dark:border-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] dark:hover:text-[#0F6660] transition">
 
                             Talk to Sales
 
-                        </button>
+                        </a>
 
                     </div>
 
@@ -474,13 +537,14 @@ export default function Planspricing() {
 
                     <div className="mt-14 flex justify-center">
 
-                        <button
-                            className="h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition-all duration-300"
+                        <a
+                            href="#pricing-estimator"
+                            className="inline-flex items-center justify-center h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition-all duration-300"
                         >
 
                             Help Me Choose
 
-                        </button>
+                        </a>
 
                     </div>
 
@@ -488,7 +552,7 @@ export default function Planspricing() {
 
             </section>
             {/* Core Plans */}
-            <section className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14">
+            <section id="core-plans" className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14 scroll-mt-24">
 
                 <div className="max-w-6xl mx-auto px-5">
 
@@ -588,7 +652,7 @@ export default function Planspricing() {
 
                                         <h4 className="text-[42px] font-bold text-[#123533] dark:text-white leading-none">
 
-                                            {plan.price}
+                                            {priceFor(plan)}
 
                                         </h4>
 
@@ -627,8 +691,9 @@ export default function Planspricing() {
 
                                     {/* Button */}
 
-                                    <button
-                                        className={`mt-10 h-12 rounded-full font-semibold transition-all duration-300
+                                    <a
+                                        href={plan.href}
+                                        className={`mt-10 h-12 rounded-full font-semibold transition-all duration-300 inline-flex items-center justify-center
                             ${plan.primary
                                                 ? "bg-[#EB643F] text-white shadow-lg hover:bg-[#D95A37]"
                                                 : "border border-[#D9D2C8] dark:border-slate-600 bg-white dark:bg-slate-700 text-[#123533] dark:text-white hover:border-[#0F6660] hover:text-[#0F6660]"
@@ -637,7 +702,7 @@ export default function Planspricing() {
 
                                         {plan.button}
 
-                                    </button>
+                                    </a>
 
                                 </div>
 
@@ -731,8 +796,9 @@ export default function Planspricing() {
 
                                 <div className="lg:ml-10 flex-shrink-0">
 
-                                    <button
-                                        className={`h-11 px-7 rounded-full font-semibold text-sm transition-all duration-300 whitespace-nowrap
+                                    <a
+                                        href={item.href}
+                                        className={`inline-flex items-center justify-center h-11 px-7 rounded-full font-semibold text-sm transition-all duration-300 whitespace-nowrap
                             ${item.primary
                                                 ? "bg-[#EB643F] text-white shadow-lg hover:bg-[#D95A37]"
                                                 : "bg-white dark:bg-slate-700 border border-[#D9D2C8] dark:border-slate-600 text-[#123533] dark:text-white hover:border-[#0F6660] hover:text-[#0F6660]"
@@ -741,7 +807,7 @@ export default function Planspricing() {
 
                                         {item.button}
 
-                                    </button>
+                                    </a>
 
                                 </div>
 
@@ -840,11 +906,11 @@ export default function Planspricing() {
 
                                 </div>
 
-                                <button className="mt-8 h-11 rounded-full border border-[#D9D2C8] dark:border-slate-600 bg-white dark:bg-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] transition">
+                                <a href={plan.href} className="inline-flex items-center justify-center mt-8 h-11 rounded-full border border-[#D9D2C8] dark:border-slate-600 bg-white dark:bg-slate-700 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] transition">
 
                                     {plan.button}
 
-                                </button>
+                                </a>
 
                             </div>
 
@@ -892,17 +958,17 @@ export default function Planspricing() {
 
                     <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
 
-                        <button className="h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
+                        <a href="/switch-from-skype" className="inline-flex items-center justify-center h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition">
 
                             Switch from Skype
 
-                        </button>
+                        </a>
 
-                        <button className="h-12 px-9 rounded-full border border-[#D9D2C8] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] transition">
+                        <a href="/contact-sales#request-sales-consultation" className="inline-flex items-center justify-center h-12 px-9 rounded-full border border-[#D9D2C8] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#123533] dark:text-white font-semibold hover:border-[#0F6660] hover:text-[#0F6660] transition">
 
                             Request a migration review
 
-                        </button>
+                        </a>
 
                     </div>
 
@@ -910,7 +976,7 @@ export default function Planspricing() {
 
             </section>
             {/* Estimate Pricing */}
-            <section className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14">
+            <section id="pricing-estimator" className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14 scroll-mt-24">
                 <div className="max-w-6xl mx-auto px-5">
                     {/* Heading */}
                     <div className="max-w-4xl mx-auto text-center">
@@ -1168,9 +1234,9 @@ export default function Planspricing() {
                                     confirmed at checkout or with Sales.
                                 </p>
 
-                                <button className="mt-4 w-full h-12 rounded-full bg-white text-[#123533] font-semibold hover:bg-gray-100 transition">
+                                <a href="/contact-sales#request-sales-consultation" className="inline-flex items-center justify-center mt-4 w-full h-12 rounded-full bg-white text-[#123533] font-semibold hover:bg-gray-100 transition">
                                     Talk to Sales with This Estimate
-                                </button>
+                                </a>
 
                             </div>
                         </div>
@@ -1330,11 +1396,11 @@ export default function Planspricing() {
 
                     <div className="mt-12 flex justify-center">
 
-                        <button className="h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition-all duration-300">
+                        <a href="#pricing-estimator" className="inline-flex items-center justify-center h-12 px-9 rounded-full bg-[#EB643F] text-white font-semibold shadow-lg hover:bg-[#D95A37] transition-all duration-300">
 
                             Choose My Plan
 
-                        </button>
+                        </a>
 
                     </div>
 
@@ -1385,7 +1451,8 @@ export default function Planspricing() {
 
                     <div className="mt-12">
 
-                        <button
+                        <a
+                            href="/contact-sales#request-sales-consultation"
                             className="inline-flex items-center justify-center h-12 px-10 rounded-full
                 bg-[#EB643F] text-white text-sm font-semibold shadow-lg
                 hover:bg-[#D95A37] hover:shadow-xl transition-all duration-300"
@@ -1393,7 +1460,7 @@ export default function Planspricing() {
 
                             Contact Sales
 
-                        </button>
+                        </a>
 
                     </div>
 
@@ -1470,32 +1537,35 @@ export default function Planspricing() {
 
                                 {/* Primary */}
 
-                                <button
-                                    className="h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold
+                                <a
+                                    href="/start-free"
+                                    className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-[#EB643F] text-white text-sm font-semibold
                         shadow-lg hover:bg-[#D95A37] hover:shadow-xl
                         transition-all duration-300"
                                 >
 
                                     Start Free
 
-                                </button>
+                                </a>
 
                                 {/* Secondary */}
 
-                                <button
-                                    className="h-12 px-8 rounded-full bg-white text-[#123533]
+                                <a
+                                    href="#pricing-estimator"
+                                    className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-white text-[#123533]
                         text-sm font-semibold hover:bg-gray-100
                         transition-all duration-300"
                                 >
 
                                     Build Estimate
 
-                                </button>
+                                </a>
 
                                 {/* Outline */}
 
-                                <button
-                                    className="h-12 px-8 rounded-full border border-white/25
+                                <a
+                                    href="/contact-sales#request-sales-consultation"
+                                    className="inline-flex items-center justify-center h-12 px-8 rounded-full border border-white/25
                         text-white text-sm font-semibold
                         hover:bg-white hover:text-[#123533]
                         transition-all duration-300"
@@ -1503,7 +1573,7 @@ export default function Planspricing() {
 
                                     Talk to Sales
 
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
