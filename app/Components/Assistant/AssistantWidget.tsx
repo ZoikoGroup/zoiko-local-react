@@ -251,6 +251,7 @@ export default function AssistantWidget() {
   const [sessionBusy, setSessionBusy] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const panelId = useId();
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -743,15 +744,38 @@ export default function AssistantWidget() {
                 >
                   Help center
                 </a>
-                <a
-                  href="/privacy-policy"
+                <button
+                  type="button"
+                  onClick={() => setPrivacyOpen((v) => !v)}
+                  aria-expanded={privacyOpen}
                   className="transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
                 >
-                  Privacy
-                </a>
+                  Cookie settings
+                </button>
               </div>
               <span>{input.length}/{MAX_TEXT}</span>
             </div>
+
+            {privacyOpen && (
+              <div className="mt-2 rounded-xl border border-[#DCE8E5] bg-[#F7FAF9] p-3 text-[10px] leading-5 text-[#52625F] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <p className="font-semibold text-[#263B38] dark:text-slate-100">Privacy &amp; cookie settings</p>
+                <p className="mt-1">
+                  This chatbot uses only essential service communication to respond to your messages. It does not set optional
+                  analytics, advertising, or tracking cookies, and it does not store chat data in browser storage.
+                </p>
+                <p className="mt-2">
+                  Optional website technologies (if any) are managed by the website&apos;s cookie controls. You can review details in our{" "}
+                  <a href="/zoiko-local-privacy-policy" className="underline underline-offset-2 hover:text-[#07574F]">Privacy Policy</a>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setPrivacyOpen(false)}
+                  className="mt-2 font-semibold text-[#07574F] underline underline-offset-2 hover:text-[#064A43] dark:text-teal-300"
+                >
+                  Close
+                </button>
+              </div>
+            )}
 
             <p className="mt-2 text-[10px] leading-4 text-[#9AA7A4]">
               General guidance only. No passwords/OTP/payment details.{" "}
