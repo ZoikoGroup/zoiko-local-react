@@ -415,85 +415,61 @@ export default function Home() {
                   city: "New York",
                   country: "United States",
                   code: "+1 212",
-                  status: "Available",
-                  color: "bg-green-100 text-green-700",
                 },
                 {
                   city: "Los Angeles",
                   country: "United States",
                   code: "+1 310",
-                  status: "Available",
-                  color: "bg-green-100 text-green-700",
                 },
                 {
                   city: "London",
                   country: "United Kingdom",
                   code: "+44 20",
-                  status: "Verify",
-                  color: "bg-orange-100 text-orange-700",
                 },
                 {
                   city: "Toronto",
                   country: "Canada",
                   code: "+1 416",
-                  status: "Available",
-                  color: "bg-green-100 text-green-700",
                 },
                 {
                   city: "Mexico City",
                   country: "Mexico",
                   code: "+52 55",
-                  status: "Phase 1",
-                  color: "bg-blue-100 text-blue-700",
                 },
                 {
                   city: "Lagos",
                   country: "Nigeria",
                   code: "+234 1",
-                  status: "Verify",
-                  color: "bg-orange-100 text-orange-700",
                 },
                 {
                   city: "Johannesburg",
                   country: "South Africa",
                   code: "+27 11",
-                  status: "Phase 1",
-                  color: "bg-blue-100 text-blue-700",
                 },
                 {
                   city: "Accra",
                   country: "Ghana",
                   code: "+233 30",
-                  status: "Waitlist",
-                  color: "bg-slate-200 text-slate-700",
                 },
                 {
                   city: "Kingston",
                   country: "Jamaica",
                   code: "+1876",
-                  status: "Developing",
-                  color: "bg-indigo-100 text-indigo-700",
                 },
                 {
                   city: "Singapore",
                   country: "Singapore",
                   code: "+65",
-                  status: "Available",
-                  color: "bg-green-100 text-green-700",
                 },
                 {
                   city: "Nairobi",
                   country: "Kenya",
                   code: "+254 20",
-                  status: "Waitlist",
-                  color: "bg-slate-200 text-slate-700",
                 },
                 {
                   city: "Dubai",
                   country: "United Arab Emirates",
                   code: "+971 4",
-                  status: "Waitlist",
-                  color: "bg-slate-200 text-slate-700",
                 },
               ].map((item) => (
                 <div
@@ -509,11 +485,6 @@ export default function Home() {
                       {item.city}
                     </h3>
 
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-sm md:text-base font-semibold ${item.color}`}
-                    >
-                      {item.status}
-                    </span>
                   </div>
 
                   <p className="text-base sm:text-lg md:text-xl text-white">
@@ -1384,64 +1355,46 @@ export default function Home() {
                 code: "US",
                 country: "United States",
                 prefix: "+1",
-                status: "Available",
-                color: "bg-green-100 text-green-700",
               },
               {
                 code: "GB",
                 country: "United Kingdom",
                 prefix: "+44",
-                status: "Verify Required",
-                color: "bg-orange-100 text-orange-700",
               },
               {
                 code: "CA",
                 country: "Canada",
                 prefix: "+1",
-                status: "Available",
-                color: "bg-green-100 text-green-700",
               },
               {
                 code: "MX",
                 country: "Mexico",
                 prefix: "+52",
-                status: "Phase 1 Target",
-                color: "bg-blue-100 text-blue-700",
               },
               {
                 code: "NG",
                 country: "Nigeria",
                 prefix: "+234",
-                status: "Verify Required",
-                color: "bg-orange-100 text-orange-700",
               },
               {
                 code: "ZA",
                 country: "South Africa",
                 prefix: "+27",
-                status: "Phase 1 Target",
-                color: "bg-blue-100 text-blue-700",
               },
               {
                 code: "GH",
                 country: "Ghana",
                 prefix: "+233",
-                status: "Waitlist",
-                color: "bg-slate-200 text-slate-700",
               },
               {
                 code: "KE",
                 country: "Kenya",
                 prefix: "+254",
-                status: "Waitlist",
-                color: "bg-slate-200 text-slate-700",
               },
               {
                 code: "JM",
                 country: "Jamaica",
                 prefix: "+1876",
-                status: "Developing",
-                color: "bg-blue-100 text-blue-700",
               },
             ].map((item) => (
               <div
@@ -1473,11 +1426,6 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs md:text-sm font-medium ${item.color}`}
-                  >
-                    {item.status}
-                  </span>
                 </div>
               </div>
             ))}
