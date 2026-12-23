@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from 'next/link';
+import Link from "next/link";
 import Image from "next/image";
 import { Plus, X, ArrowRight } from "lucide-react";
 
@@ -44,22 +44,28 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden bg-[#F6F3EE] dark:bg-slate-950">
         {/* ================= 1. HERO (only this block has the bg image) ================= */}
-        <div className="relative w-full pb-16 lg:h-[708px] lg:pb-0">
-          {/* Background image (laptop, phone, globe, cards are baked into it) */}
-          <Image
-            src="/images/homepage/bg.jpg"
-            alt="Global communications platform with laptop, phone and local number finder"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[65%_center] lg:object-[85%_center]"
-          />
+        {/* ================= 1. HERO (only this block has the bg image) ================= */}
+        <div className="relative w-full overflow-hidden bg-[#F6F3EE] pb-16 lg:h-[662px] lg:pb-0">
+          {/* Image wrapper: full width on mobile, starts 13% from the left on desktop */}
+          <div className="absolute inset-0 lg:left-[13%]">
+            <Image
+              src="/images/homepage/bg.jpg"
+              alt="Global communications platform with laptop, phone and local number finder"
+              fill
+              priority
+              sizes="(min-width: 1024px) 87vw, 100vw"
+              className="object-cover object-[65%_center] lg:object-[right_center]"
+            />
 
-          {/* Left fade, mobile/tablet only (the desktop image is already light on the left) */}
+            {/* Soft blend so the image's left edge is not visible on desktop */}
+            <div className="absolute inset-y-0 left-0 hidden w-[24%] bg-gradient-to-r from-[#F6F3EE] to-transparent lg:block" />
+          </div>
+
+          {/* Left fade, mobile/tablet only */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#F6F3EE] via-[#F6F3EE]/80 to-transparent lg:hidden" />
 
           {/* Left content */}
-          <div className="relative z-10 mx-auto max-w-[1520px] px-6 pt-12 sm:px-10 lg:px-[106px] lg:pt-[65px]">
+          <div className="relative z-10 mx-auto max-w-[1520px] px-6 pt-12 sm:px-10 lg:px-[46px] lg:pt-[65px]">
             <div className="max-w-[560px]">
               <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[#0B4A3A] dark:text-[#0B4A3A] lg:text-[13px]">
                 Global Communications Platform
@@ -292,44 +298,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-      {/* Features Section */}
-      {/* <section className="border-y border-[#D8D4CC] bg-[#F6F3EE] dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-
-              return (
-                <div
-                  key={feature.label}
-                  className={`
-                  flex flex-col items-center justify-center
-                  gap-3 px-4 py-6 text-center
-                  transition-colors duration-300
-                  hover:bg-white/60
-                  dark:hover:bg-slate-900
-                  ${
-                    index !== features.length - 1
-                      ? "border-r border-[#D8D4CC] dark:border-slate-800"
-                      : ""
-                  }
-                `}
-                >
-                  <Icon
-                    size={20}
-                    className="text-[#0D4F49] dark:text-emerald-400"
-                    strokeWidth={1.8}
-                  />
-
-                  <span className="text-sm md:text-base font-medium text-[#163531] dark:text-slate-200">
-                    {feature.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section> */}
 
       {/* Live Country Finder Section */}
       <section className="bg-[#F7F3ED] px-4 py-16 dark:bg-slate-950">
@@ -396,8 +364,13 @@ export default function Home() {
       "
                 />
                 {/* Button */}
-                <Link href="/get-local-number"
+                <Link
+                  href="/get-local-number"
                   className="
+        inline-flex
+        items-center
+        justify-center
+        text-center
         rounded-full
         bg-[#F26B45]
         px-8
@@ -682,6 +655,9 @@ export default function Home() {
             {/* Business Card */}
             <div
               className="
+          flex
+          h-full
+          flex-col
           rounded-3xl
           bg-[#0D5C54]
           p-8
@@ -703,7 +679,7 @@ export default function Home() {
                 the controls serious operations need.
               </p>
 
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 flex-1 space-y-4">
                 {[
                   "Numbers per team, territory & income line",
                   "Smart routing & business hours",
@@ -716,27 +692,35 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Link href="/pricing#core-plans"
-                  className="
+              <Link
+                href="/pricing#core-plans"
+                className="
             mt-8
+            flex
             w-full
+            items-center
+            justify-center
             rounded-full
             bg-[#F26B45]
             px-6
             py-3
+            text-center
             font-semibold
             text-white
             transition
             hover:opacity-90
           "
-                >
-                  Explore Business Plans
-                </Link>
+              >
+                Explore Business Plans
+              </Link>
             </div>
 
             {/* Individual Card */}
             <div
               className="
+          flex
+          h-full
+          flex-col
           rounded-3xl
           bg-white
           p-8
@@ -757,7 +741,7 @@ export default function Home() {
                 separate, and never miss the moments that matter.
               </p>
 
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 flex-1 space-y-4">
                 {[
                   "Local presence for family & opportunities",
                   "Separate personal & work calls cleanly",
@@ -773,22 +757,27 @@ export default function Home() {
                 ))}
               </ul>
 
-              <Link href="/start-free#start-form"
-                  className="
+              <Link
+                href="/start-free#start-form"
+                className="
             mt-8
+            flex
             w-full
+            items-center
+            justify-center
             rounded-full
             bg-[#0D5C54]
             px-6
             py-3
+            text-center
             font-semibold
             text-white
             transition
             hover:opacity-90
           "
-                >
-                  Get Started
-                </Link>
+              >
+                Get Started
+              </Link>
             </div>
           </div>
         </div>
@@ -950,8 +939,13 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/ai-receptionist"
-                  className="
+              <Link
+                href="/ai-receptionist"
+                className="
+            inline-flex
+            items-center
+            justify-center
+            text-center
             mt-10
             rounded-full
             bg-[#F26B45]
@@ -962,9 +956,9 @@ export default function Home() {
             transition-all
             hover:opacity-90
           "
-                >
-                  See AI Receptionist
-                </Link>
+              >
+                See AI Receptionist
+              </Link>
             </div>
 
             {/* Dashboard Card */}
@@ -1244,9 +1238,9 @@ export default function Home() {
               </h2>
 
               <p className="mt-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
-                Video isn&apos;t an afterthought — it&apos;s core. Jump from a call to
-                face-to-face in one tap, with meeting links your clients can
-                join from anywhere.
+                Video isn&apos;t an afterthought — it&apos;s core. Jump from a
+                call to face-to-face in one tap, with meeting links your clients
+                can join from anywhere.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -1344,8 +1338,9 @@ export default function Home() {
 
           {/* CTA */}
           <div className="mt-12 flex justify-center">
-            <a href="/get-local-number"
-                className="
+            <a
+              href="/get-local-number"
+              className="
           rounded-full
           bg-[#F26B45]
           px-8
@@ -1357,9 +1352,9 @@ export default function Home() {
           hover:scale-[1.02]
           hover:opacity-90
         "
-              >
-                Start With Your First Number
-              </a>
+            >
+              Start With Your First Number
+            </a>
           </div>
         </div>
       </section>
@@ -1545,8 +1540,9 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <a href="/global-coverage"
-                className="
+            <a
+              href="/global-coverage"
+              className="
           flex items-center gap-2
           rounded-full
           border
@@ -1558,10 +1554,10 @@ export default function Home() {
           font-medium
           dark:bg-slate-900
         "
-              >
-                View all countries
-                <FiArrowRight />
-              </a>
+            >
+              View all countries
+              <FiArrowRight />
+            </a>
           </div>
         </div>
       </section>
@@ -1601,8 +1597,13 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/contact-sales#request-sales-consultation"
-                  className="
+              <Link
+                href="/contact-sales#request-sales-consultation"
+                className="
+            inline-flex
+            items-center
+            justify-center
+            text-center
             mt-10
             rounded-full
             bg-[#F26B45]
@@ -1611,9 +1612,9 @@ export default function Home() {
             font-semibold
             text-white
           "
-                >
-                  Book a Demo
-                </Link>
+              >
+                Book a Demo
+              </Link>
             </div>
 
             {/* Dashboard */}
@@ -2001,8 +2002,13 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/pricing#core-plans"
-                  className="
+              <Link
+                href="/pricing#core-plans"
+                className="
+            inline-flex
+            items-center
+            justify-center
+            text-center
             mt-10
             rounded-full
             bg-[#F26B45]
@@ -2013,9 +2019,9 @@ export default function Home() {
             transition-all
             hover:opacity-90
           "
-                >
-                  View Pricing
-                </Link>
+              >
+                View Pricing
+              </Link>
             </div>
           </div>
         </div>
@@ -2129,8 +2135,13 @@ export default function Home() {
 
           {/* CTA */}
           <div className="mt-10 flex justify-center">
-            <Link href="/switch-from-skype"
-                className="
+            <Link
+              href="/switch-from-skype"
+              className="
+          inline-flex
+          items-center
+          justify-center
+          text-center
           rounded-full
           bg-[#F26B45]
           px-8
@@ -2141,9 +2152,9 @@ export default function Home() {
           transition
           hover:opacity-90
         "
-              >
-                Move Beyond Skype
-              </Link>
+            >
+              Move Beyond Skype
+            </Link>
           </div>
         </div>
       </section>
@@ -2162,8 +2173,8 @@ export default function Home() {
             </h2>
 
             <p className="mx-auto mt-4 text-sm md:text-base max-w-2xl text-slate-500 dark:text-slate-400">
-              Pick only what you need today — talk to us when you&apos;re ready to
-              scale.
+              Pick only what you need today — talk to us when you&apos;re ready
+              to scale.
             </p>
           </div>
 
@@ -2330,8 +2341,13 @@ export default function Home() {
                 </div>
 
                 <div className="mt-8">
-                    <Link href={plan.href}
-                      className={`
+                  <Link
+                    href={plan.href}
+                    className={`
+                  inline-flex
+                  items-center
+                  justify-center
+                  text-center
                   w-full
                   rounded-full
                   py-3
@@ -2347,9 +2363,9 @@ export default function Home() {
                         : "bg-white border-[#E7DDD2] text-[#143A36] hover:bg-slate-50 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                   }
                 `}
-                    >
-                      {plan.button}
-                    </Link>
+                  >
+                    {plan.button}
+                  </Link>
                 </div>
               </div>
             ))}
@@ -2480,112 +2496,113 @@ export default function Home() {
       {/* FAQ */}
 
       <section className="bg-[#F3EFE8] px-4 py-20 dark:bg-slate-900">
-  <div className="mx-auto max-w-3xl">
-    {/* Header */}
-    <div className="text-center">
-      <p className="mb-3 text-xs md:text-sm font-semibold uppercase tracking-[4px] text-[#F26B45]">
-        FAQ
-      </p>
+        <div className="mx-auto max-w-3xl">
+          {/* Header */}
+          <div className="text-center">
+            <p className="mb-3 text-xs md:text-sm font-semibold uppercase tracking-[4px] text-[#F26B45]">
+              FAQ
+            </p>
 
-      <h2 className="text-3xl font-bold text-[#143A36] dark:text-white md:text-4xl">
-        Questions, answered.
-      </h2>
-    </div>
-
-    {/* Accordion List */}
-    <div className="mt-12 space-y-4">
-      {[
-        {
-          question: "Can I get more than one number?",
-          answer:
-            "Yes. Individuals can hold a personal local number, and business plans support multiple numbers across teams, territories, and inbound lines — all managed from your workspace.",
-        },
-        {
-          question: "Does Zoiko Local support business teams?",
-          answer:
-            "Yes, Zoiko Local provides tools designed specifically for teams, including shared workspaces, role-based access control, and collaborative routing capabilities.",
-        },
-        {
-          question: "Is video calling included?",
-          answer:
-            "Yes, high-definition video calling is included across supported plans to enable seamless communication.",
-        },
-        {
-          question: "How does the AI Receptionist work?",
-          answer:
-            "The AI Receptionist automatically answers inbound calls, routes callers appropriately, and provides conversational summaries.",
-        },
-        {
-          question: "Which countries are available?",
-          answer:
-            "We support local numbers and service across multiple global markets and regions.",
-        },
-        {
-          question: "Is this a Skype replacement?",
-          answer:
-            "Zoiko Local is built for professional remote work with modern business features, local numbers, and team controls.",
-        },
-        {
-          question: "What about emergency calling?",
-          answer:
-            "Emergency calling features vary by region and number type. Please review our compliance documentation for details.",
-        },
-        {
-          question: "How are recording and transcription consent handled?",
-          answer:
-            "Built-in notice and prompt controls assist with compliance regarding local call recording and transcription regulations.",
-        },
-        {
-          question: "How does billing work?",
-          answer:
-            "Billing is handled securely online with flexible terms depending on your selected plan.",
-        },
-        {
-          question: "Can I cancel anytime?",
-          answer:
-            "Yes, you can cancel your subscription directly from your workspace settings at any time.",
-        },
-      ].map((faq) => (
-        <details
-          key={faq.question}
-          className="group rounded-[20px] border border-[#E7DDD2] bg-white transition-all duration-300 overflow-hidden shadow-sm dark:border-slate-700 dark:bg-slate-800"
-        >
-          <summary className="flex w-full cursor-pointer items-center justify-between p-6 text-left list-none [&::-webkit-details-marker]:hidden">
-            <span className="text-base font-bold text-[#143A36] dark:text-white md:text-lg">
-              {faq.question}
-            </span>
-
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors bg-[#EEF4F2] text-[#143A36] group-open:bg-[#F26B45] group-open:text-white dark:bg-slate-700 dark:text-slate-200">
-              <span className="block group-open:hidden">
-                <Plus size={16} />
-              </span>
-              <span className="hidden group-open:block">
-                <X size={16} />
-              </span>
-            </div>
-          </summary>
-
-          <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-slate-500 dark:text-slate-300 md:text-base">
-            {faq.answer}
+            <h2 className="text-3xl font-bold text-[#143A36] dark:text-white md:text-4xl">
+              Questions, answered.
+            </h2>
           </div>
-        </details>
-      ))}
-    </div>
 
-    {/* Footer Support Link */}
-    <div className="mt-12 text-center">
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        Still have questions?{" "}
-        <a
-          href="/help-center"
-          className="inline-flex items-center gap-1 font-semibold text-[#F26B45] hover:underline"
-        >
-          Visit the Help Center <ArrowRight size={12} />
-        </a>
-      </p>
-    </div>
-  </div>
-</section>
+          {/* Accordion List */}
+          <div className="mt-12 space-y-4">
+            {[
+              {
+                question: "Can I get more than one number?",
+                answer:
+                  "Yes. Individuals can hold a personal local number, and business plans support multiple numbers across teams, territories, and inbound lines — all managed from your workspace.",
+              },
+              {
+                question: "Does Zoiko Local support business teams?",
+                answer:
+                  "Yes, Zoiko Local provides tools designed specifically for teams, including shared workspaces, role-based access control, and collaborative routing capabilities.",
+              },
+              {
+                question: "Is video calling included?",
+                answer:
+                  "Yes, high-definition video calling is included across supported plans to enable seamless communication.",
+              },
+              {
+                question: "How does the AI Receptionist work?",
+                answer:
+                  "The AI Receptionist automatically answers inbound calls, routes callers appropriately, and provides conversational summaries.",
+              },
+              {
+                question: "Which countries are available?",
+                answer:
+                  "We support local numbers and service across multiple global markets and regions.",
+              },
+              {
+                question: "Is this a Skype replacement?",
+                answer:
+                  "Zoiko Local is built for professional remote work with modern business features, local numbers, and team controls.",
+              },
+              {
+                question: "What about emergency calling?",
+                answer:
+                  "Emergency calling features vary by region and number type. Please review our compliance documentation for details.",
+              },
+              {
+                question:
+                  "How are recording and transcription consent handled?",
+                answer:
+                  "Built-in notice and prompt controls assist with compliance regarding local call recording and transcription regulations.",
+              },
+              {
+                question: "How does billing work?",
+                answer:
+                  "Billing is handled securely online with flexible terms depending on your selected plan.",
+              },
+              {
+                question: "Can I cancel anytime?",
+                answer:
+                  "Yes, you can cancel your subscription directly from your workspace settings at any time.",
+              },
+            ].map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-[20px] border border-[#E7DDD2] bg-white transition-all duration-300 overflow-hidden shadow-sm dark:border-slate-700 dark:bg-slate-800"
+              >
+                <summary className="flex w-full cursor-pointer items-center justify-between p-6 text-left list-none [&::-webkit-details-marker]:hidden">
+                  <span className="text-base font-bold text-[#143A36] dark:text-white md:text-lg">
+                    {faq.question}
+                  </span>
+
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors bg-[#EEF4F2] text-[#143A36] group-open:bg-[#F26B45] group-open:text-white dark:bg-slate-700 dark:text-slate-200">
+                    <span className="block group-open:hidden">
+                      <Plus size={16} />
+                    </span>
+                    <span className="hidden group-open:block">
+                      <X size={16} />
+                    </span>
+                  </div>
+                </summary>
+
+                <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-slate-500 dark:text-slate-300 md:text-base">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+
+          {/* Footer Support Link */}
+          <div className="mt-12 text-center">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Still have questions?{" "}
+              <a
+                href="/help-center"
+                className="inline-flex items-center gap-1 font-semibold text-[#F26B45] hover:underline"
+              >
+                Visit the Help Center <ArrowRight size={12} />
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Final CTA Section */}
       <section className="bg-[#F7F3ED] px-4 py-16 dark:bg-slate-950">
@@ -2646,11 +2663,14 @@ export default function Home() {
           sm:flex-row
         "
             >
-              <Link href="/get-local-number"
-                  className="
+              <Link
+                href="/get-local-number"
+                className="
             flex
             items-center
+            justify-center
             gap-2
+            text-center
             rounded-full
             bg-[#F26B45]
             px-7
@@ -2663,13 +2683,18 @@ export default function Home() {
             hover:scale-[1.02]
             hover:bg-[#EB5D34]
           "
-                >
-                  Get a Local Number
-                  <FiArrowRight size={16} />
-                </Link>
+              >
+                Get a Local Number
+                <FiArrowRight size={16} />
+              </Link>
 
-              <Link href="/contact-sales#request-sales-consultation"
-                  className="
+              <Link
+                href="/contact-sales#request-sales-consultation"
+                className="
+            inline-flex
+            items-center
+            justify-center
+            text-center
             rounded-full
             bg-white
             px-7
@@ -2681,9 +2706,9 @@ export default function Home() {
             duration-300
             hover:bg-[#F4F4F4]
           "
-                >
-                  Talk to Sales
-                </Link>
+              >
+                Talk to Sales
+              </Link>
             </div>
 
             {/* Country Pills */}
