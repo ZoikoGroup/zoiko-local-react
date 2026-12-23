@@ -1,12 +1,8 @@
-name: Deploy Zoiko Local Website
+name: Deploy Zoiko Local Website (legacy, manual only)
+# Production is deployed by Jenkins (see Jenkinsfile): a static export served by
+# Caddy. This workflow targets the previous pm2 server setup, so it no longer
+# runs on push. It can still be started by hand from the Actions tab.
 on:
-  push:
-    branches: [main]
-    # Changes to CI config or docs alone don't need a production deploy.
-    paths-ignore:
-      - ".github/**"
-      - "**.md"
-  # Allows re-running the deploy from the Actions tab (e.g. after fixing secrets).
   workflow_dispatch:
 
 # Never run two deploys against the server at the same time.
