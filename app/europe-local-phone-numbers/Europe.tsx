@@ -36,8 +36,6 @@ const europeMarkets = [
         code: "GB",
         country: "United Kingdom",
         dial: "+44",
-        status: "Available",
-        available: true,
         description:
             "UK local presence for business calls and customer communication.",
         action: "Get a number",
@@ -48,7 +46,6 @@ const europeMarkets = [
         country: "Ireland",
         dial: "+353",
         status: "By request",
-        available: false,
         description:
             "Local Irish presence for business and customer reach.",
         action: "Request this market",
@@ -59,7 +56,6 @@ const europeMarkets = [
         country: "Germany",
         dial: "+49",
         status: "By request",
-        available: false,
         description:
             "Local German presence for one of Europe's largest markets.",
         action: "Request this market",
@@ -304,15 +300,11 @@ export default function Europe() {
                                         {market.code}
                                     </h3>
 
-                                    <span
-                                        className={`px-3 py-1 rounded-full text-xs font-semibold
-                            ${market.available
-                                                ? "bg-[#EAF7F2] text-[#0F6660]"
-                                                : "bg-[#F2F2F2] dark:bg-slate-700 text-gray-500 dark:text-gray-300"
-                                            }`}
-                                    >
-                                        {market.status}
-                                    </span>
+                                    {market.status && (
+                                        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F2F2F2] dark:bg-slate-700 text-gray-500 dark:text-gray-300">
+                                            {market.status}
+                                        </span>
+                                    )}
                                 </div>
 
                                 {/* Country */}

@@ -35,8 +35,6 @@ const africaMarkets = [
         code: "NG",
         country: "Nigeria",
         prefix: "+234",
-        status: "Available",
-        available: true,
         description:
             "Local presence in one of Africa's most important markets.",
         action: "Get a number",
@@ -45,8 +43,6 @@ const africaMarkets = [
         code: "ZA",
         country: "South Africa",
         prefix: "+27",
-        status: "Available",
-        available: true,
         description:
             "Local presence to support customers and growth in South Africa.",
         action: "Get a number",
@@ -56,7 +52,6 @@ const africaMarkets = [
         country: "Kenya",
         prefix: "+254",
         status: "By request",
-        available: false,
         description:
             "Local Kenyan presence for East African business.",
         action: "Request this market",
@@ -315,15 +310,11 @@ export default function Africa() {
                                         {market.code}
                                     </h3>
 
-                                    <span
-                                        className={`rounded-full px-3 py-1 text-xs font-semibold
-                            ${market.available
-                                                ? "bg-[#EDF6F2] text-[#0F6660]"
-                                                : "bg-[#F4F3EF] dark:bg-slate-700 text-gray-500"
-                                            }`}
-                                    >
-                                        {market.status}
-                                    </span>
+                                    {market.status && (
+                                        <span className="rounded-full px-3 py-1 text-xs font-semibold bg-[#F4F3EF] dark:bg-slate-700 text-gray-500">
+                                            {market.status}
+                                        </span>
+                                    )}
                                 </div>
 
                                 <h4 className="mt-8 text-xl font-semibold text-[#123533] dark:text-white">
