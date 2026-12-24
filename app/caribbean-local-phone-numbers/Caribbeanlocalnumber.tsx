@@ -302,7 +302,7 @@ function CaribbeanLocalNumbers() {
               <div key={m.code} className={`${cardOnDark} flex flex-col`}>
                 <div className="flex items-start justify-between">
                   <span className="text-2xl font-extrabold tracking-tight dark:text-white">{m.code}</span>
-                  <span className={badge(m.state)}>{m.state === "live" ? "Available" : "By request"}</span>
+                  {m.state !== "live" && <span className={badge(m.state)}>By request</span>}
                 </div>
                 <h3 className="mt-6 text-base font-bold dark:text-white">{m.name}</h3>
                 <p className="mt-0.5 text-xs text-gray-400 dark:text-gray-500">{m.dial}</p>
