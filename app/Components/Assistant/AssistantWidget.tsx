@@ -12,7 +12,10 @@ import {
 import {
   FiArrowUp,
   FiChevronDown,
+  FiCopy,
+  FiCheck,
   FiExternalLink,
+  FiMenu,
   FiMinus,
   FiPhone,
   FiPlus,
@@ -136,7 +139,7 @@ function primaryCtaLabel(response: AssistantMessageResponse): string | null {
     case "NUMBER_DISCOVERY":
       return "Choose a local number";
     case "PLANS_OVERVIEW":
-      return "Choose a plan";
+      return "View all plans";
     case "RECEPTIONIST_OVERVIEW":
       return "Explore AI Receptionist";
     case "CALLING_OVERVIEW":
@@ -230,14 +233,58 @@ function timeLabel(date = new Date()): string {
   return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
 
+function renderInline(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#123533] dark:text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 function renderMessageText(text: string) {
   const lines = text.split("\n");
-  return lines.map((line, i) => (
-    <span key={i}>
-      {line}
-      {i < lines.length - 1 ? <br /> : null}
-    </span>
-  ));
+  return lines.map((line, i) => {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      return <span key={i} className="block h-2" aria-hidden="true" />;
+    }
+    const numbered = trimmed.match(/^(\d+)\.\s+(.*)$/);
+    if (numbered) {
+      return (
+        <span key={i} className="mt-2 flex items-baseline gap-1.5 first:mt-0">
+          <span className="font-semibold text-[#07574F] dark:text-teal-300">
+            {numbered[1]}.
+          </span>
+          <span className="min-w-0 flex-1 font-semibold">
+            {renderInline(numbered[2])}
+          </span>
+        </span>
+      );
+    }
+    const bullet = trimmed.match(/^[-•]\s+(.*)$/);
+    if (bullet) {
+      return (
+        <span key={i} className="mt-1 flex gap-1.5 pl-1">
+          <span
+            aria-hidden="true"
+            className="mt-[8px] h-1 w-1 flex-shrink-0 rounded-full bg-[#0F6660] dark:bg-teal-400"
+          />
+          <span className="min-w-0 flex-1">{renderInline(bullet[1])}</span>
+        </span>
+      );
+    }
+    return (
+      <span key={i} className="block">
+        {renderInline(trimmed)}
+      </span>
+    );
+  });
 }
 
 export default function AssistantWidget() {
@@ -252,6 +299,7 @@ export default function AssistantWidget() {
   const [banner, setBanner] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const panelId = useId();
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -359,12 +407,18 @@ export default function AssistantWidget() {
     void send({ selection, client_message_id: crypto.randomUUID() }, s.label);
   };
 
-  const startNewChat = () => {
+  const startNewChat = async () => {
+    const current = session;
     setSession(null);
     setTurns([]);
     setBanner(null);
     setInput("");
     setMenuOpen(false);
+    setPrivacyOpen(false);
+    setCopiedIndex(null);
+    if (current) {
+      try { await endAssistantSession(current); } catch {}
+    }
   };
 
   if (loadingBootstrap || !bootstrap || !bootstrap.enabled) return null;
@@ -610,7 +664,25 @@ export default function AssistantWidget() {
                       </div>
 
 
-                      <p className="mt-1 pl-1 text-[10px] text-[#82918D]">Zoiko Local Assistant · {timeLabel()}</p>
+                      <div className="mt-1 flex items-center gap-2 pl-1 text-[10px] text-[#82918D]">
+                        <span>Zoiko Local Assistant · {timeLabel()}</span>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(turn.response.text);
+                              setCopiedIndex(i);
+                              setTimeout(() => setCopiedIndex((v) => (v === i ? null : v)), 1500);
+                            } catch {}
+                          }}
+                          aria-label="Copy answer"
+                          title={copiedIndex === i ? "Copied" : "Copy answer"}
+                          className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
+                        >
+                          {copiedIndex === i ? <FiCheck size={12} aria-hidden="true" /> : <FiCopy size={12} aria-hidden="true" />}
+                          <span>{copiedIndex === i ? "Copied" : "Copy"}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )
@@ -643,7 +715,7 @@ export default function AssistantWidget() {
 
             {activeSuggestions.length > 0 && (
               <div className="mb-3">
-                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#82918D]">
+                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#647872] dark:text-slate-400">
                   Suggested next
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -653,7 +725,7 @@ export default function AssistantWidget() {
                       type="button"
                       disabled={sending}
                       onClick={() => submitSelection(s)}
-                      className="inline-flex min-h-[34px] items-center rounded-full border border-[#D5E3E0] bg-[#F7FAF9] px-3 py-1.5 text-[11px] font-medium text-[#07574F] transition-colors hover:bg-[#EDF5F3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-teal-300"
+                      className="inline-flex min-h-[34px] items-center rounded-full border border-[#9DBDB7] bg-[#DCEBE8] px-3 py-1.5 text-[11px] font-semibold text-[#06443F] transition-colors hover:bg-[#C9DED9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-500 dark:bg-slate-700 dark:text-teal-200 dark:hover:bg-slate-600"
                     >
                       {s.label}
                     </button>
@@ -668,13 +740,17 @@ export default function AssistantWidget() {
                   type="button"
                   onClick={() => setMenuOpen((p) => !p)}
                   aria-expanded={menuOpen}
-                  className="inline-flex min-h-[30px] items-center gap-1 text-[11px] font-semibold text-[#82918D] transition-colors hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F]"
+                  aria-controls={`${panelId}-main-menu`}
+                  className="inline-flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl bg-[#07574F] px-4 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_6px_16px_rgba(7,87,79,0.28)] ring-2 ring-[#BFE0D9] transition-all hover:bg-[#0A6B62] hover:shadow-[0_8px_20px_rgba(7,87,79,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] dark:bg-teal-600 dark:ring-teal-400/30 dark:hover:bg-teal-500"
                 >
-                  {menuOpen ? "Hide main menu" : "Main menu"}
-                  <FiChevronDown size={13} aria-hidden="true" className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+                  <span className="inline-flex items-center gap-2">
+                    <FiMenu size={15} aria-hidden="true" />
+                    {menuOpen ? "Hide main menu" : "Main menu"}
+                  </span>
+                  <FiChevronDown size={16} aria-hidden="true" className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} />
                 </button>
                 {menuOpen && (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div id={`${panelId}-main-menu`} className="mt-2 flex flex-wrap gap-1.5">
                     {(bootstrap.actions.length ? bootstrap.actions : FALLBACK_BOOTSTRAP.actions).map((a) => (
                       <button
                         key={a.intent_id}
@@ -686,7 +762,7 @@ export default function AssistantWidget() {
                             a.title
                           )
                         }
-                        className="inline-flex min-h-[34px] items-center rounded-full border border-[#D5E3E0] bg-white px-3 py-1.5 text-[11px] font-medium text-[#52625F] transition-colors hover:bg-[#F7FAF9] hover:text-[#07574F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                        className="inline-flex min-h-[34px] items-center rounded-full border border-[#B7D1CC] bg-[#F3F8F7] px-3 py-1.5 text-[11px] font-semibold text-[#06443F] transition-colors hover:bg-[#DCEBE8] hover:text-[#053B36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07574F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-500 dark:bg-slate-700 dark:text-teal-100 dark:hover:bg-slate-600"
                       >
                         {a.title}
                       </button>
