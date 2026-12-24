@@ -63,7 +63,7 @@ const corePlans = [
         pricePrefix: "from",
         note:
             "per month + usage, taxes and number charges where applicable.",
-        button: "Start Starter",
+        button: "Get Started",
         href: "/start-free#start-form",
         primary: false,
         popular: false,
@@ -84,7 +84,7 @@ const corePlans = [
         pricePrefix: "from",
         note:
             "per month + selected numbers, usage and add-ons.",
-        button: "Choose Business",
+        button: "Choose Plan",
         href: "/start-free#start-form",
         primary: true,
         popular: true,
@@ -98,24 +98,68 @@ const corePlans = [
         ],
     },
     {
-        title: "Advanced / Scale",
+        title: "Pro",
         subtitle:
-            "Multi-location, high-volume and multi-country businesses.",
+            "Higher-volume teams that need more scale and AI minutes.",
+        planCode: "pro",
+        price: "",
+        pricePrefix: "from",
+        note:
+            "per month + usage, taxes and number charges where applicable.",
+        button: "Choose Plan",
+        href: "/start-free#start-form",
+        primary: false,
+        popular: false,
+        features: [
+            "Everything in Business",
+            "Higher usage limits",
+            "More team seats",
+            "Included AI receptionist minutes",
+            "Priority routing options",
+            "Advanced reporting",
+        ],
+    },
+    {
+        title: "Scale",
+        subtitle:
+            "Multi-location and high-volume operations across markets.",
+        planCode: "scale",
+        price: "",
+        pricePrefix: "from",
+        note:
+            "per month + usage, taxes and number charges where applicable.",
+        button: "Choose Plan",
+        href: "/start-free#start-form",
+        primary: false,
+        popular: false,
+        features: [
+            "Everything in Pro",
+            "Higher volume limits",
+            "More numbers and seats",
+            "More AI receptionist minutes",
+            "Multi-location support",
+            "Sales-assisted onboarding",
+        ],
+    },
+    {
+        title: "Enterprise",
+        subtitle:
+            "Custom requirements for regulated, multi-country, or procurement-led teams.",
         price: "Custom quote",
         pricePrefix: "",
         note:
             "based on geography, usage, AI, compliance and support needs.",
-        button: "Talk to Sales",
+        button: "Contact Sales",
         href: "/contact-sales#request-sales-consultation",
         primary: false,
         popular: false,
         features: [
-            "Advanced routing",
-            "Higher volume",
-            "Multi-number management",
-            "AI Receptionist options",
-            "Sales onboarding",
-            "Custom support",
+            "Custom routing and rollout",
+            "High-volume / multi-country",
+            "Compliance & onboarding support",
+            "Custom AI receptionist options",
+            "Dedicated commercial support",
+            "Procurement-ready process",
         ],
     },
 ];
@@ -210,45 +254,51 @@ const bundlePlans = [
 const comparisonData = [
     {
         feature: "Local numbers",
-        starter: "Single / small setup",
-        business: "Multiple by team or location",
-        advanced: "Multi-location & multi-country",
-        custom: "Custom procurement & migration",
+        starter: "Small setup",
+        business: "Multiple by team/location",
+        pro: "Higher limits",
+        scale: "Multi-location / multi-country",
+        enterprise: "Custom procurement & migration",
     },
     {
         feature: "Calling",
         starter: "Essential in/out",
         business: "Business packs & routing",
-        advanced: "Higher-volume & advanced routing",
-        custom: "Custom usage, rates & model",
+        pro: "Higher volume",
+        scale: "Advanced routing & volume",
+        enterprise: "Custom usage, rates & model",
     },
     {
         feature: "Video",
         starter: "Optional add-on",
         business: "Team video",
-        advanced: "Advanced controls where available",
-        custom: "Custom security & recording policy",
+        pro: "Team video + higher limits",
+        scale: "Advanced collaboration",
+        enterprise: "Custom security & recording policy",
     },
     {
         feature: "AI Receptionist",
         starter: "Optional entry",
         business: "Recommended package",
-        advanced: "Advanced routing & summaries",
-        custom: "Custom scripts & workflow review",
+        pro: "Included minutes",
+        scale: "More minutes / advanced options",
+        enterprise: "Custom scripts & workflow review",
     },
     {
         feature: "Admin controls",
         starter: "Basic settings",
         business: "Team management",
-        advanced: "Advanced reporting",
-        custom: "SSO, invoicing & governance",
+        pro: "Advanced reporting",
+        scale: "Advanced reporting & controls",
+        enterprise: "SSO, invoicing & governance",
     },
     {
         feature: "Support",
         starter: "Standard help",
         business: "Business support",
-        advanced: "Priority support",
-        custom: "Named commercial support",
+        pro: "Priority support",
+        scale: "Priority + onboarding",
+        enterprise: "Named commercial support",
     },
 ];
 const faqItems = [
@@ -553,6 +603,7 @@ export default function Planspricing() {
             </section>
             {/* Core Plans */}
             <section id="core-plans" className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14 scroll-mt-24">
+                <div id="plans" className="sr-only" aria-hidden="true" />
 
                 <div className="max-w-6xl mx-auto px-5">
 
@@ -593,7 +644,7 @@ export default function Planspricing() {
 
                     {/* Cards */}
 
-                    <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
 
                         {corePlans.map((plan) => (
 
@@ -1247,7 +1298,7 @@ export default function Planspricing() {
 
             </section>
             {/* Comparison Table */}
-            <section className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14">
+            <section id="compare-plans" className="bg-[#F7F5F2] dark:bg-slate-900 py-10 md:py-14 scroll-mt-24">
                 <div className="max-w-6xl mx-auto px-5">
                     {/* Heading */}
                     <div className="max-w-4xl mx-auto text-center">
@@ -1275,8 +1326,7 @@ export default function Planspricing() {
 
                         <p className="mt-7 max-w-3xl mx-auto text-[16px] leading-8 text-[#666] dark:text-gray-400">
 
-                            A decision-grade view across Starter, Business,
-                            Advanced and Custom.
+                            A decision-grade view across all available Zoiko Local plans.
 
                         </p>
 
@@ -1286,7 +1336,7 @@ export default function Planspricing() {
 
                     <div className="mt-16 overflow-x-auto rounded-[24px] shadow-xl border border-[#E4DDD2] dark:border-slate-700">
 
-                        <table className="min-w-[950px] w-full border-collapse bg-white dark:bg-slate-800">
+                        <table className="min-w-[1100px] w-full border-collapse bg-white dark:bg-slate-800">
 
                             {/* Header */}
 
@@ -1294,35 +1344,12 @@ export default function Planspricing() {
 
                                 <tr className="bg-[#0F4B46] text-white">
 
-                                    <th className="px-6 py-5 text-left text-sm font-semibold">
-
-                                        Feature group
-
-                                    </th>
-
-                                    <th className="px-6 py-5 text-left text-sm font-semibold">
-
-                                        Starter
-
-                                    </th>
-
-                                    <th className="px-6 py-5 text-left text-sm font-semibold">
-
-                                        Business
-
-                                    </th>
-
-                                    <th className="px-6 py-5 text-left text-sm font-semibold">
-
-                                        Advanced / Scale
-
-                                    </th>
-
-                                    <th className="px-6 py-5 text-left text-sm font-semibold">
-
-                                        Custom
-
-                                    </th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Feature group</th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Starter</th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Business</th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Pro</th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Scale</th>
+                                    <th className="px-6 py-5 text-left text-sm font-semibold">Enterprise</th>
 
                                 </tr>
 
@@ -1342,45 +1369,14 @@ export default function Planspricing() {
                                             }`}
                                     >
 
-                                        {/* Feature */}
-
                                         <td className="px-6 py-5 font-semibold text-[#123533] dark:text-white border-r border-[#ECE4D8] dark:border-slate-700 whitespace-nowrap">
-
                                             {row.feature}
-
                                         </td>
-
-                                        {/* Starter */}
-
-                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300 border-r border-[#ECE4D8] dark:border-slate-700">
-
-                                            {row.starter}
-
-                                        </td>
-
-                                        {/* Business */}
-
-                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300 border-r border-[#ECE4D8] dark:border-slate-700">
-
-                                            {row.business}
-
-                                        </td>
-
-                                        {/* Advanced */}
-
-                                        <td className="px-6 py-5 text-sm leading-6 font-medium text-[#123533] dark:text-white border-r border-[#ECE4D8] dark:border-slate-700">
-
-                                            {row.advanced}
-
-                                        </td>
-
-                                        {/* Custom */}
-
-                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300">
-
-                                            {row.custom}
-
-                                        </td>
+                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300 border-r border-[#ECE4D8] dark:border-slate-700">{row.starter}</td>
+                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300 border-r border-[#ECE4D8] dark:border-slate-700">{row.business}</td>
+                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300 border-r border-[#ECE4D8] dark:border-slate-700">{row.pro}</td>
+                                        <td className="px-6 py-5 text-sm leading-6 font-medium text-[#123533] dark:text-white border-r border-[#ECE4D8] dark:border-slate-700">{row.scale}</td>
+                                        <td className="px-6 py-5 text-sm leading-6 text-[#666] dark:text-gray-300">{row.enterprise}</td>
 
                                     </tr>
 
