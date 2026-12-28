@@ -125,7 +125,7 @@ export default function Header() {
 
               {[
                 { label: "Global Coverage", href: "/global-coverage" },
-                { label: "Plans and Pricing", href: "/pricing#core-plans" },
+                { label: "Plans", href: "/pricing#core-plans" },
                 { label: "Resources", href: "/resources" },
               ].map((item) => (
                 <li key={item.label}>
@@ -242,7 +242,7 @@ export default function Header() {
               {/* Regular links */}
               {[
                 { label: "Global Coverage", href: "/global-coverage" },
-                { label: "Plans and Pricing", href: "/pricing#core-plans" },
+                { label: "Plans", href: "/pricing#core-plans" },
                 { label: "Resources", href: "/resources" },
               ].map((item) => (
                 <Link
