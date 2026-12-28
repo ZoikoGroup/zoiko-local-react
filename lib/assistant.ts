@@ -66,6 +66,26 @@ export type Suggestion = {
   kind: string;
 };
 
+export type PlanCard = {
+  plan_code: string;
+  name: string;
+  tagline?: string | null;
+  best_for?: string | null;
+  monthly_price?: string | null;
+  annual_price?: string | null;
+  price_note?: string | null;
+  users?: string | null;
+  limits: string[];
+  features: string[];
+  support?: string | null;
+  cta_label?: string | null;
+  cta_url?: string | null;
+  secondary_label?: string | null;
+  secondary_url?: string | null;
+  recommended: boolean;
+  is_free_trial: boolean;
+};
+
 export type AssistantMessageResponse = {
   message_id: string;
   client_message_id: string | null;
@@ -85,6 +105,7 @@ export type AssistantMessageResponse = {
   verifiability_status: "verified" | "qualified" | "none";
   locale_used: string;
   content_version: string;
+  plan_cards?: PlanCard[];
 };
 
 export type MessageSelection = {

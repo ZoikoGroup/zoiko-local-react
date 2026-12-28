@@ -615,6 +615,126 @@ export default function AssistantWidget() {
                       <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[13px] leading-6 text-[#263B38] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E6ECEA] dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700">
                         <div>{renderMessageText(turn.response.text)}</div>
 
+                        {turn.response.plan_cards && turn.response.plan_cards.length > 0 && (
+                          <div className="mt-3 -mx-1 flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
+                            {turn.response.plan_cards.map((plan) => (
+                              <div
+                                key={plan.plan_code}
+                                className={`${turn.response.plan_cards!.length === 1 ? "min-w-[260px] max-w-full w-full" : "min-w-[250px] max-w-[280px]"} snap-start flex-shrink-0 rounded-2xl border p-3.5 shadow-sm ${
+                                  plan.recommended
+                                    ? "border-[#0F6660] bg-[#F4FAF8] ring-1 ring-[#0F6660]/15 dark:border-teal-500 dark:bg-slate-900"
+                                    : "border-[#E3EAE8] bg-white dark:border-slate-700 dark:bg-slate-900"
+                                }`}
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <div>
+                                    <p className="text-[14px] font-bold text-[#123533] dark:text-white">{plan.name}</p>
+                                    {plan.best_for ? (
+                                      <p className="mt-1 text-[10px] leading-4 text-[#6A7C78] dark:text-slate-400">{plan.best_for}</p>
+                                    ) : null}
+                                  </div>
+                                  {plan.recommended ? (
+                                    <span className="rounded-full bg-[#07574F] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white">Recommended</span>
+                                  ) : plan.is_free_trial ? (
+                                    <span className="rounded-full bg-[#EEF5F3] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#07574F] dark:bg-slate-700 dark:text-teal-200">Free trial</span>
+                                  ) : null}
+                                </div>
+
+                                <div className="mt-3 rounded-xl bg-[#F7FAF9] px-3 py-2 dark:bg-slate-800/80">
+                                  <div className="flex items-end gap-1">
+                                    <span className="text-[20px] font-bold leading-none text-[#123533] dark:text-white">{plan.monthly_price || "See pricing"}</span>
+                                    {plan.monthly_price && !/custom/i.test(plan.monthly_price) ? <span className="pb-0.5 text-[10px] text-[#6A7C78] dark:text-slate-400">/month</span> : null}
+                                  </div>
+                                  {plan.annual_price ? (
+                                    <p className="mt-1 text-[10px] text-[#6A7C78] dark:text-slate-400">Annual: {plan.annual_price}{!/custom/i.test(plan.annual_price) ? " /year" : ""}</p>
+                                  ) : null}
+                                  {plan.price_note ? <p className="mt-1 text-[10px] leading-4 text-[#82918D] dark:text-slate-400">{plan.price_note}</p> : null}
+                                </div>
+
+                                <div className="mt-3 space-y-1.5 text-[11px] text-[#425553] dark:text-slate-300">
+                                  {plan.users ? <p><span className="font-semibold text-[#123533] dark:text-white">Users:</span> {plan.users}</p> : null}
+                                  {plan.support ? <p><span className="font-semibold text-[#123533] dark:text-white">Support:</span> {plan.support}</p> : null}
+                                </div>
+
+                                {plan.features?.length > 0 ? (
+                                  <div className="mt-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#647872] dark:text-slate-400">Includes</p>
+                                    <ul className="mt-1.5 space-y-1">
+                                      {(turn.response.plan_cards!.length === 1 ? plan.features : plan.features.slice(0, 5)).map((feature) => (
+                                        <li key={feature} className="flex gap-1.5 text-[10px] leading-4 text-[#425553] dark:text-slate-300">
+                                          <span className="mt-[2px] text-[#0F6660] dark:text-teal-400">✓</span>
+                                          <span>{feature}</span>
+                                        </li>
+                                      ))}
+                                      {turn.response.plan_cards!.length > 1 && plan.features.length > 5 ? (
+                                        <li className="text-[10px] text-[#82918D] dark:text-slate-400">+{plan.features.length - 5} more features</li>
+                                      ) : null}
+                                    </ul>
+                                  </div>
+                                ) : (plan.limits?.length > 0 ? (
+                                  <div className="mt-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#647872] dark:text-slate-400">Limits</p>
+                                    <ul className="mt-1.5 space-y-1">
+                                      {plan.limits.slice(0, turn.response.plan_cards!.length === 1 ? 8 : 3).map((limit) => (
+                                        <li key={limit} className="flex gap-1.5 text-[10px] leading-4 text-[#425553] dark:text-slate-300">
+                                          <span className="mt-[2px] text-[#0F6660] dark:text-teal-400">•</span>
+                                          <span>{limit}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ) : null)}
+
+                                {turn.response.plan_cards!.length === 1 && plan.features?.length > 0 && plan.limits?.length > 0 && (
+                                  <div className="mt-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#647872] dark:text-slate-400">Limits</p>
+                                    <ul className="mt-1.5 space-y-1">
+                                      {plan.limits.map((limit) => (
+                                        <li key={limit} className="flex gap-1.5 text-[10px] leading-4 text-[#425553] dark:text-slate-300">
+                                          <span className="mt-[2px] text-[#0F6660] dark:text-teal-400">•</span>
+                                          <span>{limit}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                <div className="mt-3 flex flex-col gap-2">
+                                  {plan.secondary_url ? (
+                                    plan.secondary_url.startsWith("prompt:") ? (
+                                      <button
+                                        type="button"
+                                        disabled={sending}
+                                        onClick={() => {
+                                          const prompt = plan.secondary_url!.slice("prompt:".length);
+                                          void send({ text: prompt, client_message_id: crypto.randomUUID() }, prompt);
+                                        }}
+                                        className="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-[#D5E3E0] bg-white px-3 py-2 text-[11px] font-semibold text-[#07574F] transition-colors hover:bg-[#F1F7F5] disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-teal-300"
+                                      >
+                                        {plan.secondary_label || "View details"}
+                                      </button>
+                                    ) : (
+                                      <a href={plan.secondary_url} className="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-[#D5E3E0] bg-white px-3 py-2 text-[11px] font-semibold text-[#07574F] transition-colors hover:bg-[#F1F7F5] dark:border-slate-600 dark:bg-slate-800 dark:text-teal-300">
+                                        {plan.secondary_label || "View details"}
+                                      </a>
+                                    )
+                                  ) : null}
+                                  {plan.cta_url ? (
+                                    <a
+                                      href={plan.cta_url}
+                                      target={/^https?:\/\//i.test(plan.cta_url) ? "_blank" : undefined}
+                                      rel={/^https?:\/\//i.test(plan.cta_url) ? "noopener" : undefined}
+                                      className="inline-flex min-h-[36px] items-center justify-center rounded-xl bg-[#EA6043] px-3 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#D9543A]"
+                                    >
+                                      {plan.cta_label || "Choose plan"}
+                                    </a>
+                                  ) : null}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
                         {turn.response.actions?.length > 0 && (
                           <div className="mt-3 flex flex-wrap gap-2">
                             {collapseActions(turn.response).map((action) => (
